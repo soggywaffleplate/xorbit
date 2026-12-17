@@ -7,6 +7,8 @@
   ],
   "image": "app/docs/img/xorbit.png",
   "color": "#0075ff",
+  "play": "https://soggywaffleplate.github.io/xorbit/emu/",
+  "editor": "https://soggywaffleplate.github.io/xorbit/editor/",
   "sounds": "none",
   "verify": "hub-60d3c44e"
 }
