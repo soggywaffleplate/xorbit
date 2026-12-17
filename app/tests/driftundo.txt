@@ -1,0 +1,50 @@
+# 0.1.78 (the user: "drift should count towards me being able to undo what drift did"): DRIFT's changes are undo
+# steps, grouped: the first of a run saves the sound from before it, then every 4th; at most 4 a run (before + the
+# 3 newest), so UNDO walks back in big steps and always reaches the sound from before the drift
+wait 4800
+expect undo 0
+expect f_mark 0
+# DRIFT: a change every bar (2 s at 120) while a key is held (0.1.88: the DRIFT page, PRESET WANDER; was FAST)
+tap LFO
+turn PRESET 1
+tap LFO
+expect drift 1
+expect dr_when 4
+key 7 down
+wait 2300
+expect drift_total 1
+expect undo 1
+expect f_same 0
+wait 6000
+expect drift_total 4
+expect undo 1
+wait 30000
+key 7 up
+expect drift_total >15
+expect undo 4
+press LFO
+wait 700
+release LFO
+expect drift 0
+# UNDO (FUNCTION's black key) 4 times: back to before the drift
+tap EDIT
+wait 100
+tapkey 13
+wait 200
+expect f_same 0
+tapkey 13
+wait 200
+tapkey 13
+wait 200
+tapkey 13
+wait 200
+expect f_same 1
+expect undo 0
+tapkey 13
+wait 200
+expect f_same 1
+# REDO: the drift again
+tapkey 15
+wait 200
+expect f_same 0
+shot driftundo.png

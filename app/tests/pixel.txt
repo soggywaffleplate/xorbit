@@ -1,0 +1,25 @@
+wait 4800
+key 7 down
+wait 700
+shot p_play.png
+expect lib_open 0
+turn PRESET 1
+wait 200
+shot p_library.png
+expect lib_close 0
+tap EDIT
+wait 100
+shot p_function.png
+tap EDIT
+tap EDIT
+tap ENV
+turn K4 20 200
+wait 100
+shot p_env.png
+tap ENV
+turn ALGO 12 200
+shot p_slider.png
+turn SELECT 2
+wait 100
+shot p_tag.png
+key 7 up

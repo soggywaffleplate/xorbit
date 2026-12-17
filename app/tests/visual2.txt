@@ -1,0 +1,14 @@
+wait 4800
+expect lib_open 0
+turn SELECT 2
+turn PRESET 3
+expect lib_close 0
+wait 300
+key 7 down
+wait 2000
+shot v_tri.png
+key 7 up
+key 0 down
+wait 2000
+shot v_tri_low.png
+key 0 up

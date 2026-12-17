@@ -1,0 +1,45 @@
+# 0.3.16 (the user's pick): JAM's picture follows HOME: A alone shows A on top and the info under it (what you hold,
+# OCT, the trick on, the bar, the loop strip), B alone B on top, A+B as before (a thin loop strip with a loop)
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 400
+expect live 1
+expect live_eng 0
+key 7 down
+wait 200
+shot jamview_a.png
+expect ui_overlap 0
+key 7 up
+tap HOME
+wait 300
+expect live_eng 1
+shot jamview_b.png
+tap HOME
+wait 300
+expect live_eng 2
+shot jamview_ab.png
+tap HOME
+wait 300
+expect live_eng 0
+tap REC
+wait 20
+key 7 down
+wait 120
+key 7 up
+wait 300
+key 11 down
+wait 120
+key 11 up
+wait 600
+tap REC
+wait 900
+expect seq_on >0
+shot jamview_aloop.png
+tap HOME
+wait 200
+tap HOME
+wait 300
+expect live_eng 2
+shot jamview_abloop.png

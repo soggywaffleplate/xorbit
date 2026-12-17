@@ -1,0 +1,35 @@
+XORBIT for the FM1 - VERSION (test build)
+A bytebeat synth for the FM1: short lines of maths played on the keys.
+
+INSTALL
+  Install xorbit-VERSION.fwsc with M-Flasher, or from XORBIT's page on
+  The Firmware Hub (thefirmwarehub.com).
+
+THE BASICS
+  Keys         play the sound
+  HOME         tap: home (closes any page); hold: switch sound A / B
+  ALGO         blend A and B
+  K1-K4        change the sound (every turn is a new one)
+  PRESET       the presets menu: turn to try sounds, K4 to keep one,
+               HOME to close
+  EDIT         more ways to change the sound: the dice, undo, more knobs
+               (hold EDIT: type your own code)
+  ENV FX ARP LFO   envelope, time, arpeggio, drift
+  SEQ / PLAY   the sequencer / start and stop
+  REC          record what you play (hold: start a fresh take)
+  SAVE + key   save the sound to that key
+  GLO          settings (hold: JAM mode, below)
+
+  New? 26 lessons show you everything step by step: press OCT- and OCT+
+  together for the list. Lost? Tap HOME.
+
+JAM MODE (hold GLO)
+  One screen that plays by itself, for playing live. The black keys are
+  tricks (reverse, stutter, filter, crush...), REC loops what you play,
+  HOME picks A, B or both, hold SEQ + SELECT for the BPM. Hold EDIT and
+  turn PRESET to put a song in as a backing track. Hold GLO: back.
+
+SONGS
+  In the presets menu, turn SELECT right for SONGS: whole bytebeat songs,
+  31 built in. To play your own, open "XORBIT paste.html" in Chrome or Edge
+  with the FM1 on USB and paste a song from dollchan's bytebeat composer.

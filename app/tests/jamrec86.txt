@@ -1,0 +1,82 @@
+# 0.2.86 (the user: REC in JAM played FULL's pattern and PRESET opened the old menu while it recorded): JAM loops
+# its own pattern (FULL's put aside, back on leaving, still the one saved); while it records K1-K4 and PRESET stay
+# JAM's; REC held is a new loop (JAM's only)
+wait 4800
+expect live 0
+tap REC
+wait 20
+expect loop 3
+key 0 down
+wait 60
+key 0 up
+wait 400
+key 2 down
+wait 60
+key 2 up
+wait 100
+tap REC
+tap PLAY
+wait 100
+expect seq_on 2
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 1
+expect jam_loop 1
+expect seq_on 0
+expect loop 0
+tap REC
+wait 20
+expect loop 3
+turn PRESET 1
+wait 100
+expect lib_on 0
+expect rec_knobs 0
+turn K1 1
+wait 100
+expect ui_overlap 0
+key 7 down
+wait 60
+key 7 up
+wait 100
+expect seq_on 1
+expect ui_overlap 0
+shot jam_rec.png
+tap REC
+wait 20
+expect loop 2
+tap SEQ
+wait 100
+expect seq_run 0
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 0
+expect jam_loop 0
+expect seq_on 2
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 1
+expect jam_loop 1
+expect seq_on 1
+press REC
+wait 700
+expect ui_overlap 0
+shot jam_rechold.png
+release REC
+wait 100
+expect seq_on 0
+expect loop 3
+tap REC
+tap SEQ
+wait 100
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 0
+expect seq_on 2

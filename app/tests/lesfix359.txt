@@ -1,0 +1,24 @@
+# 0.3.59 (the user): a HOLD GLO step: a tap of GLO says hold it (no SETTINGS); buttons stay locked while a done step's
+# card waits; a lesson keeps QUANTIZE 1/16 till its own step; A SONG IN JAM: SQUARE LEAD's first PRESET turn is TRIO
+wait 4800
+expect les_auto=0 0
+expect les=20 0
+wait 300
+tap GLO
+wait 300
+expect settings 0
+expect live 0
+expect les=23 0
+wait 300
+press GLO
+wait 700
+release GLO
+wait 1000
+expect live 1
+expect quant 0
+tap HOME
+wait 300
+expect live_eng 1
+turn PRESET 1
+wait 600
+expect name_is=TRIO 1

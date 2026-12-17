@@ -1,0 +1,6 @@
+# 0.1.77 (the user: K1-K4 lagged the sound while it played): a picked knob's turn, the worst over every preset, knob
+# and way at a fast turn, in microseconds on the host (was 7200: e8_audible on every try; now only on the value it
+# stops on). And VELOCITY is off on a new FM1 (the user)
+wait 4800
+expect set_vel 0
+expect turn_us <2000

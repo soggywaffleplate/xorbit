@@ -1,0 +1,35 @@
+# 0.3.09 (the user: JAM's TIME settings stayed after leaving JAM and broke FULL's sounds): JAM plays on a copy;
+# leaving it, FULL's sound comes back as it was
+wait 4800
+expect fa_print 0
+expect tm_skip 1
+expect tm_sync 0
+press GLO
+wait 700
+release GLO
+wait 300
+expect live 1
+tap FX
+wait 200
+turn K1 -1
+wait 200
+turn K2 -30
+wait 200
+expect tm_skip -1
+press FX
+wait 700
+release FX
+wait 200
+tap FX
+wait 200
+turn K1 3
+wait 300
+wait 6000
+press GLO
+wait 700
+release GLO
+wait 300
+expect live 0
+expect tm_skip 1
+expect tm_sync 0
+expect fa_print 0

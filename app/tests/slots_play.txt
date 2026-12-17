@@ -1,0 +1,32 @@
+# a step with its own sound (0.1.43): A plays the slot's code on that step, the pattern's again on the next
+wait 4800
+press SAVE
+tapkey 0
+release SAVE
+expect lib_open 0
+# (0.1.89 doll: SONGS follows MINE now: a sound picked straight)
+expect lib=4 0
+expect lib_close 0
+wait 300
+tap SEQ
+key 0 down
+wait 50
+key 0 up
+key 2 down
+wait 50
+press EDIT
+turn PRESET 1
+release EDIT
+key 2 up
+key 4 down
+wait 50
+key 4 up
+expect step_slot.1 1
+tap PLAY
+wait 160
+expect seq_live 1
+wait 140
+expect seq_live 0
+wait 1000
+expect seq_live 0
+tap PLAY

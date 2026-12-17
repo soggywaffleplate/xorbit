@@ -1,0 +1,19 @@
+# 1.0 (the user): a heavy song with SONG INFO on SIMPLE or NORMAL showed only the orange TOO HEAVY line, the CPU line
+# gone; now the CPU line stays and the warning goes on the line under it (OFF: the warning alone, on the first line)
+wait 4800
+expect song_cap=40 0
+expect songlib=8 0
+wait 3300
+tap PLAY
+wait 3000
+expect song_slow <100
+expect songinfo=1 0
+wait 200
+shot infowarn_simple.png
+expect songinfo=2 0
+wait 200
+shot infowarn_normal.png
+expect songinfo=0 0
+wait 200
+shot infowarn_off.png
+expect songinfo=2 0

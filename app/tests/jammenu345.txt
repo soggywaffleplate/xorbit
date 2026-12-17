@@ -1,0 +1,43 @@
+# 0.3.45 (the user): hold HOME + turn PRESET once in JAM: the presets menu, it stays open; HOME closes it. The JAM kind
+# after FX. PLAY with a loop pauses all of it
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press HOME
+wait 200
+turn PRESET 1
+wait 300
+release HOME
+wait 1200
+expect lib_on 1
+expect live 1
+shot jm_menu.png
+turn ALGO 9
+wait 600
+turn ALGO -1
+wait 600
+shot jm_kind.png
+tap HOME
+wait 600
+expect lib_on 0
+expect live 1
+tap REC
+wait 300
+key 7 down
+wait 200
+key 7 up
+wait 300
+tap REC
+wait 1500
+expect seq_run 1
+tap PLAY
+wait 600
+expect seq_run 0
+expect live_drone 0
+tap PLAY
+wait 600
+expect seq_run 1
+expect live_drone 1

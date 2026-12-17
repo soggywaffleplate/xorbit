@@ -1,0 +1,174 @@
+# 0.1.88 (the user's list): hold SEL on a page resets its 4 K knobs (SYNC, BPM, glide, LATCH kept); no messages for
+# pages opening / closing; GLO + PRESET no longer sets glide; ENV held = the envelope on / off; the hold bars say
+# what else works held; the DRIFT page on LFO
+wait 4800
+# no page messages
+tap FX
+expect env 2
+expect tag_on 0
+tap FX
+expect tag_on 0
+tap EDIT
+expect fn 1
+expect tag_on 0
+tap EDIT
+expect tag_on 0
+tap ENV
+expect tag_on 0
+tap ENV
+# TIME: hold SEL resets SKIP / RATE / LOOP / FILTER, SYNC kept
+tap FX
+turn PRESET 1
+expect tm_sync 1
+turn K1 2
+turn K2 -4
+turn K4 -4
+expect tm_skip >1
+press SEL
+wait 300
+expect hold_sel 1
+wait 400
+release SEL
+expect tm_skip 1
+expect tm_rate 100
+expect tm_filter 100
+expect tm_sync 1
+expect bpm 120
+# a K knob with SEL held: no reset on its release
+turn K1 2
+press SEL
+wait 100
+turn K2 -2
+wait 600
+release SEL
+expect tm_skip >1
+turn PRESET -1
+tap FX
+# ENV: hold SEL resets A/D/S/R, glide kept
+tap ENV
+expect attack_set 0
+turn PRESET 3
+expect glide 1
+press SEL
+wait 700
+release SEL
+expect attack 0
+expect sustain 100
+expect glide 1
+turn PRESET -3
+expect glide 0
+tap ENV
+# GLO + PRESET: no glide
+press GLO
+turn PRESET 3
+release GLO
+expect glide 0
+tap HOME
+tap GLO
+# ENV held alone: the envelope off / on; its bar says + PRESET: GLIDE
+press ENV
+wait 300
+expect hold_also 1
+shot h_env.png
+wait 400
+release ENV
+expect env_off 1
+expect env 0
+press ENV
+wait 700
+release ENV
+expect env_off 0
+# ARP: hold SEL resets PATTERN / RATE / OCTAVES / GATE, LATCH kept
+tap ARP
+turn K1 2
+turn K3 1
+tap SEL
+expect arp_latch 1
+press SEL
+wait 700
+release SEL
+expect arp_pat 0
+expect arp_ms 167
+expect arp_latch 1
+tap SEL
+tap ARP
+# the DRIFT page: K knobs, PRESET modes, hold SEL resets, SEL KEEP
+tap LFO
+expect env 4
+expect tag_on 0
+shot d_page_off.png
+expect dr_mode 0
+turn PRESET 1
+expect dr_mode 1
+turn K1 -2
+expect dr_what 0
+turn K2 -1
+expect dr_when 3
+turn K3 1
+expect dr_far 2
+turn K4 2
+expect dr_home 50
+press SEL
+wait 700
+release SEL
+# (0.2.19, the audit C6: the reset is what a new sound has: ALL, 1 BAR, NORMAL, HOME 0 %)
+expect dr_what 2
+expect dr_when 4
+expect dr_far 1
+expect dr_home 0
+# WANDER, HOME 100 %: every other change goes home
+turn K4 4
+expect dr_home 100
+turn K2 -2
+expect dr_when 2
+expect at_home 1
+key 7 down
+wait 560
+expect at_home 0
+wait 500
+expect at_home 1
+wait 500
+expect at_home 0
+shot d_wander.png
+key 7 up
+# SEL KEEP: the code now becomes home
+tap SEL
+expect at_home 1
+# SWEEP: the first picked number walks up and back
+turn PRESET 1
+expect dr_mode 2
+key 7 down
+wait 2100
+expect sw_pos >1
+shot d_sweep.png
+key 7 up
+turn PRESET -2
+expect dr_mode 0
+tap LFO
+expect env 0
+# LFO held: DRIFT on / off anywhere (back to its last mode), its bar
+press LFO
+wait 300
+expect hold_lfo 1
+wait 400
+release LFO
+expect dr_mode 1
+press LFO
+wait 700
+release LFO
+expect dr_mode 0
+# an old save's FAST: WANDER every 2 beats, ALL, NORMAL, HOME 0
+expect drift_raw=2 0
+expect dr_mode 1
+expect dr_when 3
+expect dr_what 2
+expect dr_far 1
+expect dr_home 0
+expect drift_raw=0 0
+# SEL held on the main screen: no bar, the line says + A K KNOB: LOCK
+press SEL
+wait 300
+expect hold_also 1
+expect hold_sel 1
+shot h_sel.png
+release SEL

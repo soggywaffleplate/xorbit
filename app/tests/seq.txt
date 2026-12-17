@@ -1,0 +1,52 @@
+# the sequencer's SEQ screen (0.1.33): steps on the white keys, a code lock (a step held + K1), PLAY with sound, the
+# black keys (RATCHET), the pattern kept across a power-off
+wait 4800
+tap SEQ
+expect seq_page 1
+key 0 down
+wait 50
+key 0 up
+wait 50
+key 4 down
+wait 50
+key 4 up
+wait 50
+key 7 down
+wait 50
+key 7 up
+wait 50
+expect seq_on 3
+# step 1 held + K1: a code lock on it (the step stays on)
+key 0 down
+wait 50
+turn K1 2
+wait 50
+key 0 up
+expect seq_on 3
+expect seq_locks 1
+shot seq_edit.png
+# RATCHET on the last step touched (step 1)
+tapkey 1
+# the tempo: K1 with nothing held
+turn K1 20 100
+expect seq_bpm 140
+tap PLAY
+wait 30
+expect seq_run 1
+wav seq.wav
+wait 1500
+wavstop
+expect peak_db_min -30
+shot seq_play.png
+tap PLAY
+wait 50
+expect seq_run 0
+tap SEQ
+expect seq_page 0
+# kept across a power-off (saved 3 s after the last change, stopped)
+wait 3500
+power
+wait 4800
+expect seq_on 3
+expect seq_locks 1
+expect seq_bpm 140

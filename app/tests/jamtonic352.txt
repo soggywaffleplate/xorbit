@@ -1,0 +1,13 @@
+# 0.3.52 (the user): in the JAM lessons the first PRESET turn gave HARMONY: from a sound not in JAM's list (the lessons'
+# own codes) it is TRIO (0.3.55; was TONIC)
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 1000
+expect live 1
+expect setf=t*(t>>9&7) 1
+wait 300
+turn PRESET 1
+wait 600
+expect name_is=TRIO 1

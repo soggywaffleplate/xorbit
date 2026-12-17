@@ -1,0 +1,29 @@
+# 0.2.05 xorbit doll (the user's picks): VISUALS > SONG INFO: OFF / SIMPLE / NORMAL (the default since 0.3.43; FULL while testing before) / FULL; the orange
+# warning shows in every setting (here: a slow FM1, the host's cap)
+wait 4800
+expect songinfo 2
+expect songlib=0 0
+wait 3300
+tap PLAY
+wait 1500
+expect songinfo=2 0
+wait 100
+shot dollinfo_normal.png
+expect songinfo=1 0
+wait 100
+shot dollinfo_simple.png
+expect songinfo=3 0
+wait 100
+shot dollinfo_full.png
+expect songinfo=0 0
+wait 100
+shot dollinfo_off.png
+expect song_cap=4 0
+wait 5000
+shot dollinfo_warning.png
+# FULL shows it in its own lines, no warning; DROPS red while they come (0.2.08, the user)
+expect songinfo=3 0
+wait 300
+shot dollinfo_full_slow.png
+expect song_cap=0 0
+expect songinfo=2 0

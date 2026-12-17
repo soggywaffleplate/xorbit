@@ -1,0 +1,19 @@
+# 0.3.48 (the user): in the FUNCTION lesson the ring round the lit black key cut its tile off: the ring is round the
+# E3 tile now
+wait 4800
+expect les=4 0
+wait 500
+tap EDIT
+wait 1000
+expect fn 1
+tap OCT+
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot lr_tweak.png
+key 1 down
+wait 60
+key 1 up
+wait 1000
+expect les_step 2
+shot lr_rhythm.png

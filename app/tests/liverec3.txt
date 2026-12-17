@@ -1,0 +1,28 @@
+# (0.2.30: QUANTIZE OFF records a take (liverec4); 1/32 keeps lengths in the steps, tested here) 0.2.29, the user: QUANTIZE OFF kept notes on the grid and a held note was cut: now as long as it was held (to a
+# sixteenth of a step), and a key held while recording is not cut by the steps under it
+wait 4800
+press REC
+wait 300
+turn K2 1
+release REC
+expect quant 1
+tap REC
+wait 70
+key 0 down
+wait 400
+expect cur_note >0
+key 0 up
+wait 20
+expect step_on.1 1
+expect step_hold1 >1
+expect step_end.1 >0
+wait 100
+key 4 down
+wait 20
+key 4 up
+wait 20
+expect step_on.5 1
+expect step_hold5 0
+expect step_end.5 >0
+wait 1600
+shot lr3.png

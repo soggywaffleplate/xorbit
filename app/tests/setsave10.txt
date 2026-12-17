@@ -1,0 +1,21 @@
+# 1.0 (the user): settings changed and the FM1 switched off with SETTINGS still open were lost now and then (3 s of
+# silence first), and IMAGE (the sound's) not even after closing: kept 0.8 s after the last change now, IMAGE too
+wait 4800
+tap GLO
+turn SELECT 2
+expect set_row 14
+turn ALGO 3
+expect set_row 17
+expect set_line 0
+turn K1 2
+expect set_line 2
+turn ALGO -3
+expect set_row 14
+expect image 0
+turn K1 2
+expect image 2
+wait 1200
+reboot
+wait 4800
+expect set_line 2
+expect image 2

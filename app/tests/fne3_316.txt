@@ -1,0 +1,21 @@
+# 0.3.16 (the user's pick E3): the FUNCTION page's black keys as JAM's tiles over short white keys; a black key held
+# shows its name and what it does over it; the EDIT-held strip the same
+wait 4800
+tap EDIT
+wait 300
+expect fn 1
+expect ui_overlap 0
+shot fne3_page.png
+key 3 down
+wait 400
+shot fne3_held.png
+expect ui_overlap 0
+key 3 up
+wait 200
+tap EDIT
+wait 200
+expect fn 0
+press EDIT
+wait 400
+shot fne3_strip.png
+release EDIT

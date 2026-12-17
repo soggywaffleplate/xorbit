@@ -1,0 +1,64 @@
+# the audit's repros (2026-12-11), each must now pass
+# intro: keys, buttons, knobs do nothing; a held button does nothing after
+key 7 down
+tap REC
+turn PRESET 4
+expect lib_open 0
+wait 300
+key 7 up
+wait 4400
+expect note -1
+expect loop 0
+expect tone 0
+expect lib_close 0
+expect page 0
+# the category turn loads its sound (fa changes; 0.2.02: K1 is the category, SELECT the CODES / SONGS tabs)
+expect lib_open 0
+turn ALGO 1
+wait 100
+expect lib_close 0
+expect undo 1
+wait 1600
+# browsing several presets: one undo step for the run
+expect lib_open 0
+turn PRESET 1
+wait 100
+turn PRESET 1
+wait 100
+turn PRESET 1
+wait 100
+expect lib_close 0
+expect undo 2
+# stuck notes: SAVE held / FUNCTION on while a key is held
+key 7 down
+wait 100
+press SAVE
+key 7 up
+release SAVE
+wait 100
+expect note -1
+key 1 down
+wait 100
+tap EDIT
+key 1 up
+wait 100
+expect note -1
+tap EDIT
+tap EDIT
+# octave: once
+tap ARP
+tap ARP
+wait 300
+expect note -1
+# a library pick resets SPEED, TONE and the envelope (the user's pick)
+expect lib_close 0
+turn SELECT 3
+tap ENV
+turn K1 5
+tap ENV
+expect lib_open 0
+turn PRESET 1
+expect lib_close 0
+expect spd 5
+expect tone 0
+expect attack 0

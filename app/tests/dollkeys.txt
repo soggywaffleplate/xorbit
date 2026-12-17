@@ -1,0 +1,89 @@
+# 0.2.02 xorbit doll (the user): song mode's keys. White keys: 16 places in the song (a tap jumps there; held, its
+# stutter; the lit key shows where it plays). Black keys held: REVERSE HALF DOUBLE REPEAT CRUSH FILTER MUTE; one taps
+# the stutter's length round
+wait 4800
+expect songlib=10 0
+wait 3300
+tap PLAY
+expect song_play 1
+wait 500
+# white key 5 (index 4, key 7): a 16th of STEP SEQ's repeat (524288 / 16 = 32768) x 4
+tapkey 7
+wait 200
+expect song_t >131000
+expect song_t <145000
+# held: the stutter of its place
+key 9 down
+wait 600
+expect song_stut 1
+key 9 up
+wait 50
+expect song_stut 0
+# REVERSE held (key 1): backwards, then forwards again
+key 1 down
+wait 100
+expect song_sfx 1
+expect song_spd100 -100
+key 1 up
+wait 100
+expect song_sfx 0
+expect song_spd100 100
+# REPEAT held (key 8)
+key 8 down
+wait 300
+expect song_stut 1
+key 8 up
+wait 50
+expect song_stut 0
+# the stutter's length (0.2.05: key 10, next to REPEAT): a tap shows it, the next tap within the popup the next
+expect stut_div 2
+tapkey 10
+expect stut_div 2
+tapkey 10
+expect stut_div 3
+shot dollkeys_stutter.png
+# CRUSH held (0.2.05: key 13)
+key 13 down
+wait 100
+expect song_sfx 16
+shot dollkeys_crush.png
+key 13 up
+wait 50
+expect song_sfx 0
+expect song_peak >200
+# 0.2.03 (the user: CRUSH stayed on): held, let go: off
+key 13 down
+wait 100
+expect song_sfx 16
+key 13 up
+wait 100
+expect song_sfx 0
+# 0.2.04 (the user): with the presets menu open the keys are still the song's
+turn PRESET 1
+wait 100
+expect lib_on 1
+key 13 down
+wait 100
+expect song_sfx 16
+key 13 up
+wait 100
+expect song_sfx 0
+# key 11 (25): the row kept on / away
+wait 3300
+expect skrow 0
+tapkey 25
+expect skrow 1
+tapkey 25
+expect skrow 0
+# 0.2.13 (the user): SPEED 4 on one song, another song from the presets menu: it starts at SPEED 1 (it stayed 4 on the
+# screen and an effect key then sped it up)
+turn K3 2
+wait 100
+expect songlib=3 0
+wait 3300
+expect song_spd100 100
+key 1 down
+wait 200
+key 1 up
+wait 200
+expect song_spd100 100

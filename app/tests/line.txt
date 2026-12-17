@@ -1,0 +1,50 @@
+# LINE (0.1.73, the user): off by default, only turned on in settings; LEVEL (the level line), WAVE (the sound's
+# wave over the picture, held still and scaled to fill), BOTH
+wait 4800
+expect set_line 0
+key 10 down
+wait 600
+shot line_off.png
+key 10 up
+tap GLO
+turn SELECT -5
+turn SELECT 2
+wait 150
+turn ALGO 3
+expect set_row 17
+turn K1 1
+expect set_line 1
+wait 150
+turn K1 1
+expect set_line 2
+wait 150
+shot line_row.png
+tap GLO
+wait 300
+key 10 down
+wait 600
+expect wave_pk >300
+shot line_wave.png
+key 10 up
+tap GLO
+wait 150
+turn K1 1
+expect set_line 3
+tap GLO
+wait 300
+key 3 down
+wait 1200
+shot line_both.png
+key 3 up
+wait 3500
+power
+wait 4800
+expect set_line 3
+tap GLO
+wait 150
+turn K1 -1
+wait 150
+turn K1 -1
+wait 150
+turn K1 -1
+expect set_line 0

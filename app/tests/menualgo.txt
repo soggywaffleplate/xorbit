@@ -1,0 +1,29 @@
+# 0.2.13 (the user): in the presets menu ALGO walks the categories (as K1), beside PRESET and SELECT; A-B is left as
+# it was; out of the menu ALGO is A-B again (1.0: K4 keeps the pick and shuts the menu) (the start: mix 0, the menu on LEAD, the playing sound's)
+wait 4800
+expect lib=16 0
+wait 100
+expect mix 0
+turn PRESET 1
+wait 100
+expect lib_on 1
+expect lib_cat 1
+turn ALGO 1
+wait 100
+expect lib_cat 2
+expect mix 0
+turn ALGO 1
+wait 100
+expect lib_cat 3
+turn ALGO -2
+wait 100
+expect lib_cat 1
+expect mix 0
+turn K4 1
+wait 100
+tap HOME
+wait 150
+expect lib_on 0
+turn ALGO 2
+wait 100
+expect mix 10

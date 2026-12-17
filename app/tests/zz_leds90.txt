@@ -1,0 +1,17 @@
+wait 4800
+wait 500
+leds
+tap ENV
+wait 200
+leds
+tap HOME
+press GLO
+wait 700
+release GLO
+wait 300
+leds
+key 1 down
+wait 60
+key 1 up
+wait 200
+leds

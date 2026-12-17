@@ -1,0 +1,34 @@
+# 1.1 (the user): the sequencer's black keys 9 / 10 are UNDO / REDO (were MUTATE / CLOCK): the pattern's last changes
+wait 4800
+tap SEQ
+wait 400
+expect steps_on 0
+tapkey 0
+wait 400
+expect steps_on 1
+tapkey 17
+wait 300
+expect steps_on >3
+tapkey 20
+wait 300
+expect steps_on 1
+tapkey 22
+wait 300
+expect steps_on >3
+tapkey 20
+wait 300
+tapkey 20
+wait 300
+expect steps_on 0
+tapkey 20
+wait 300
+expect steps_on 0
+tapkey 22
+wait 300
+expect steps_on 1
+# a new change after an UNDO: what could be redone goes
+tapkey 2
+wait 400
+tapkey 22
+wait 300
+expect steps_on 2

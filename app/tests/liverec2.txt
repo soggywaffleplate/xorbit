@@ -1,0 +1,53 @@
+# live REC 0.2.28 (the user: 32 steps, where it is, QUANTIZE off, what the K knobs do): REC held K2 QUANTIZE OFF keeps
+# where in the step a note was pressed; recording, KNOBS DO SETTINGS: K1-K4 QUANTIZE / LENGTH / BPM / SOUNDS; LENGTH up
+# to 32; the SEQ page shows 17-32 on OCT+, a key there is step 17 on
+wait 4800
+expect rec_knobs 0
+# (0.2.78: KNOBS DO SOUND is the default now: this test plays with SETTINGS)
+press REC
+wait 300
+turn K1 1
+release REC
+wait 100
+expect rec_knobs 1
+expect seq_len 16
+press REC
+wait 300
+turn K2 2
+turn K3 20
+release REC
+expect quant 2
+expect seq_len 32
+shot lr_held.png
+tap REC
+wait 20
+expect loop 3
+wait 50
+key 0 down
+wait 30
+key 0 up
+wait 20
+expect nev 2
+expect step_on.0 0
+wait 200
+shot lr_off.png
+turn K1 -1
+expect quant 1
+turn K2 -2
+expect seq_len 30
+shot lr_rec.png
+tap REC
+tap PLAY
+wait 100
+tap SEQ
+expect seq_pg 0
+tap OCT+
+expect seq_pg 1
+key 0 down
+wait 50
+key 0 up
+wait 20
+expect step_on.16 1
+shot lr_seq2.png
+tap OCT-
+expect seq_pg 0

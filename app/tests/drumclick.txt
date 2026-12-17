@@ -1,0 +1,17 @@
+# 0.2.72 (the user: a click a moment after each drum ended): each drum, a tap, then 2 s: the tail is checked by tools
+wait 4800
+expect lib=22
+wav kick.wav
+tapkey 0
+wait 2500
+wavstop
+expect lib=26
+wav clap.wav
+tapkey 7
+wait 2500
+wavstop
+expect lib=27
+wav tom.wav
+tapkey 0
+wait 2500
+wavstop

@@ -1,0 +1,28 @@
+# 0.3.62 (the user): in a JAM lesson HOME + PRESET opened the presets menu, and from it SETTINGS: a lesson's menus
+# open only in lessons that teach them; OCT- held fills the card, then the lesson starts over
+wait 4800
+expect les_auto=1 0
+expect les=20 0
+wait 500
+press GLO
+wait 700
+release GLO
+wait 1000
+expect live 1
+press HOME
+wait 50
+turn PRESET 1
+wait 50
+release HOME
+wait 300
+expect lib_on 0
+expect settings 0
+press OCT-
+wait 1000
+shot lg_fill.png
+wait 700
+expect les_step 0
+release OCT-
+wait 200
+expect les 20
+expect les_step 0

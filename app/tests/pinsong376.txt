@@ -1,0 +1,45 @@
+# 0.3.76 (the user): pinned on a song: page 1 the song's own black keys, the last key: JAM's TIME, FX, then back
+wait 4800
+expect songlib=3 0
+wait 600
+tap PLAY
+wait 500
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 400
+expect trk_pin 1
+expect trk_spg 1
+key 1 down
+wait 400
+shot ps_song_rev.png
+expect song_sfx 1
+key 1 up
+wait 200
+key 25 down
+wait 80
+key 25 up
+wait 300
+expect trk_spg 0
+expect live_page 0
+shot ps_time.png
+key 25 down
+wait 80
+key 25 up
+wait 300
+expect live_page 1
+key 25 down
+wait 80
+key 25 up
+wait 300
+expect trk_spg 1
+expect live_page 0
+expect ui_overlap 0
+tap SEQ
+wait 400
+key 1 down
+wait 100
+shot ps_seq_press.png
+key 1 up

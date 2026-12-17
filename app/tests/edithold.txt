@@ -1,0 +1,18 @@
+# 0.2.09 (the user + the agent's audit): EDIT held: the panel and the FUNCTION keys at the foot; a black key with it:
+# the panel goes, the strip stays till EDIT is let go; no strip in FUNCTION, the sequencer, SAVE held
+wait 4800
+press EDIT
+wait 400
+shot edithold_panel.png
+tapkey 10
+wait 100
+shot edithold_keys.png
+release EDIT
+wait 100
+shot edithold_gone.png
+tap SEQ
+wait 100
+press EDIT
+wait 400
+shot edithold_seq.png
+release EDIT

@@ -1,0 +1,31 @@
+# 0.3.35 (the user): the bytebeat lessons: only the keyboard and HOME (FX / ENV / PRESET do nothing, a message says so);
+# BYTEBEAT ADVANCED starts in the keyboard; PLAY in the keyboard plays the code, again: stops, the keyboard closed: stops
+wait 4800
+expect les_auto=1 0
+expect les=6 0
+wait 300
+tap FX
+wait 200
+expect env_page 0
+tap ENV
+wait 200
+expect env_page 0
+turn PRESET 1
+wait 300
+expect lib_on 0
+expect les=7 0
+wait 300
+expect kb 1
+tap PLAY
+wait 300
+expect kb_play 1
+expect cur_note 60
+tap PLAY
+wait 300
+expect kb_play 0
+tap PLAY
+wait 300
+tap HOME
+wait 400
+expect kb 0
+expect kb_play 0

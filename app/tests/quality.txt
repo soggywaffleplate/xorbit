@@ -1,0 +1,27 @@
+# 0.2.22, the user: ZOOM and QUALITY (AUTO, FULL, 1/2 .. 1/16: never finer than set); 0.3.33: on FX's view K2 / K3
+wait 4800
+expect songlib=5 0
+wait 3300
+tap PLAY
+wait 500
+# (1.0: COMBINED starts at 1:64)
+expect sp_zoom 7
+tap FX
+wait 100
+turn K2 1
+wait 100
+expect sp_zoom 8
+turn K3 4
+wait 1500
+expect song_dec >3
+turn K3 -4
+wait 100
+# (0.3.45: hold SEL in the FX view resets ZOOM and QUALITY; on the song screen SPEED LOOP RATE VOLUME)
+press SEL
+wait 700
+release SEL
+wait 200
+expect sp_zoom 7
+tap FX
+wait 100
+expect sp_view 0

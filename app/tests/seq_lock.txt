@@ -1,0 +1,49 @@
+# a code lock is heard on its step only (0.1.33): step 1 held + K1 (it turns on), step 3 plain; the live table is the
+# locked one on step 1 (prefetched or made at once), the sound's own on step 3
+wait 4800
+tap SEQ
+key 0 down
+wait 50
+turn K1 2
+wait 50
+key 0 up
+wait 50
+key 4 down
+wait 50
+key 4 up
+wait 50
+expect seq_locks 1
+tap PLAY
+wait 10
+expect seq_live 1
+wait 20
+expect seq_live 1
+wait 30
+expect seq_live 1
+expect seq_step 0
+wait 60
+expect seq_step 1
+expect seq_live 1
+wait 125
+expect seq_step 2
+expect seq_live 0
+tap PLAY
+# recording on the main screen, KNOBS DO STEP (0.2.28; REC held + K1): a K twist is a code lock on the step playing (the sound itself stays)
+tap SEQ
+expect seq_page 0
+tap REC
+wait 20
+expect loop 3
+press REC
+wait 10
+turn K1 2 10
+release REC
+expect loop 3
+turn K2 1
+wait 30
+expect seq_locks 2
+expect seq_live 1
+tap PLAY
+wait 50
+expect seq_run 0
+expect seq_live 0

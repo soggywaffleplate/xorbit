@@ -1,0 +1,46 @@
+# 0.3.49 (the user): the bytebeat lessons said THE KEYBOARD AND HOME ONLY to SAVE: SAVE + a white key saves there
+# (a practice save until the last card, a real one on it), also from the keyboard
+wait 4800
+expect les_auto=1 0
+expect les=6 0
+wait 300
+press SAVE
+wait 300
+key 2 down
+wait 60
+key 2 up
+wait 60
+release SAVE
+wait 300
+expect slot_used.2 1
+expect slots_mask 0
+expect les=7 0
+wait 300
+expect kb 1
+press SAVE
+wait 300
+key 4 down
+wait 60
+key 4 up
+wait 60
+release SAVE
+wait 300
+expect kb 1
+expect slot_used.3 1
+shot ls_kbsave.png
+# the last step (its card says SAVE + A WHITE KEY KEEPS IT): a real save
+tap HOME
+wait 400
+expect les=6 0
+wait 300
+expect les_step=8 0
+wait 300
+press SAVE
+wait 300
+key 6 down
+wait 60
+key 6 up
+wait 60
+release SAVE
+wait 300
+expect slots_mask 8

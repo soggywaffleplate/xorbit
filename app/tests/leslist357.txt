@@ -1,0 +1,23 @@
+# 0.3.57 (the user's pick L1 CHAPTERS): the lessons list in 7 groups, each with its progress; the cursor walks the
+# lessons (the headers are not rows to pick), NEXT on the first not done
+wait 4800
+press OCT-
+wait 50
+press OCT+
+wait 300
+release OCT-
+release OCT+
+wait 400
+expect les_list 1
+expect ui_overlap 0
+shot ll_top.png
+turn SELECT 9
+wait 300
+expect ui_overlap 0
+shot ll_mid.png
+turn SELECT 16
+wait 300
+shot ll_end.png
+tap OCT+
+wait 600
+expect les 25

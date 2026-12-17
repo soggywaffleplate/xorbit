@@ -1,0 +1,22 @@
+# 0.3.20 (the user): in JAM, OCT stopped the note JAM plays by itself; now it plays on (the keys move under it)
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 600
+expect live 1
+peakreset
+wait 300
+expect peak_db_min -60
+tap OCT-
+wait 200
+peakreset
+wait 400
+expect peak_db_min -60
+tap OCT+
+wait 200
+tap OCT+
+wait 200
+peakreset
+wait 400
+expect peak_db_min -60

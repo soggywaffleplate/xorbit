@@ -1,0 +1,175 @@
+# 0.3.46 (the user: FREEZE, the speeds, REPEAT, STUTTER, ROLL, FILTER, RISER, TAPE STOP, SCRATCH did nothing to a song):
+# each trick on the song side sets the song's own effect (song mode's per-frame check undid them in JAM)
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 2000
+expect song_on 1
+expect live_page 0
+# HALF
+key 1 down
+wait 60
+key 1 up
+wait 400
+expect song_sfx 2
+key 1 down
+wait 60
+key 1 up
+wait 400
+expect song_sfx 0
+# DOUBLE
+key 3 down
+wait 60
+key 3 up
+wait 400
+expect song_sfx 4
+key 3 down
+wait 60
+key 3 up
+wait 400
+expect song_sfx 0
+# X4
+key 5 down
+wait 60
+key 5 up
+wait 400
+expect song_sfx 4
+key 5 down
+wait 60
+key 5 up
+wait 400
+expect song_sfx 0
+# REVERSE
+key 8 down
+wait 60
+key 8 up
+wait 400
+expect song_sfx 1
+key 8 down
+wait 60
+key 8 up
+wait 400
+expect song_sfx 0
+# FREEZE
+key 10 down
+wait 60
+key 10 up
+wait 400
+expect song_sfx 8
+key 10 down
+wait 60
+key 10 up
+wait 400
+expect song_sfx 0
+# REPEAT
+key 13 down
+wait 60
+key 13 up
+wait 400
+expect song_sfx 8
+key 13 down
+wait 60
+key 13 up
+wait 400
+expect song_sfx 0
+# STUTTER
+key 15 down
+wait 60
+key 15 up
+wait 400
+expect song_sfx 8
+key 15 down
+wait 60
+key 15 up
+wait 400
+expect song_sfx 0
+# ROLL
+key 17 down
+wait 60
+key 17 up
+wait 400
+expect song_sfx 8
+key 17 down
+wait 60
+key 17 up
+wait 400
+expect song_sfx 0
+# MUTE A
+key 20 down
+wait 60
+key 20 up
+wait 400
+expect song_sfx 64
+key 20 down
+wait 60
+key 20 up
+wait 400
+expect song_sfx 0
+key 25 down
+wait 60
+key 25 up
+wait 300
+expect live_page 1
+# TAPE STOP
+key 1 down
+wait 60
+key 1 up
+wait 400
+expect song_sfx 2
+key 1 down
+wait 60
+key 1 up
+wait 400
+expect song_sfx 0
+# RISER
+key 3 down
+wait 60
+key 3 up
+wait 400
+expect song_sfx 4
+key 3 down
+wait 60
+key 3 up
+wait 400
+expect song_sfx 0
+# CRUSH
+key 8 down
+wait 60
+key 8 up
+wait 400
+expect song_sfx 16
+key 8 down
+wait 60
+key 8 up
+wait 400
+expect song_sfx 0
+# FILTER
+key 10 down
+wait 60
+key 10 up
+wait 400
+expect song_sfx 32
+key 10 down
+wait 60
+key 10 up
+wait 400
+expect song_sfx 0
+# SCRATCH: back and forth
+key 5 down
+wait 60
+key 5 up
+wait 300
+shot jt_scratch.png
+key 5 down
+wait 60
+key 5 up
+wait 400
+expect song_sfx 0

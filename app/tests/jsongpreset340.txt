@@ -1,0 +1,24 @@
+# 0.3.40 (the user): in A SONG IN JAM, PRESET loaded a code over the song (the song was gone); now PRESET does nothing
+# there and says why
+wait 4800
+expect les_auto=1 0
+expect les=23 0
+wait 500
+press GLO
+wait 700
+release GLO
+wait 1000
+expect live 1
+expect song_on 1
+turn PRESET 2
+wait 500
+expect song_playing 1
+tap HOME
+wait 300
+turn PRESET 1
+wait 500
+tap HOME
+wait 300
+tap HOME
+wait 300
+expect song_playing 1

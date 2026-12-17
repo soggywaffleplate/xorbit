@@ -1,0 +1,24 @@
+# 0.3.50 (the user): A SONG IN JAM: the song at 40 % (it was far louder than the code), SQUARE LEAD on B, and PRESET
+# picks B's code with B in front (on A it says the song stays)
+wait 4800
+expect les_auto=1 0
+expect les=23 0
+wait 500
+expect songs_on 1
+expect jam_svol 40
+press GLO
+wait 700
+release GLO
+wait 1000
+expect live 1
+turn PRESET 1
+wait 300
+expect songs_on 1
+tap HOME
+wait 300
+expect live_eng 1
+turn PRESET 1
+wait 600
+expect songs_on 1
+expect live_eng 1
+shot jb_b.png

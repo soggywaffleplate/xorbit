@@ -1,0 +1,11 @@
+# 1.0 (the user): t*5&t>>7|t*3&t>>10 pasted as a song did not sound as on dollchan: its LOOP AUTO read the 3 of t*3
+# as a mask (3&t>>10) and repeated every 4096 samples (half a second). Pasted now: Bytebeat at 8000, no loop guessed
+# (it plays on as on dollchan); tests/songref.c checks the engine's bytes against the formula
+wait 4800
+sysex F0 7D 58 44 50 00 00 00 3E 40 74 2A 35 26 74 3E 3E 37 7C 74 2A 33 26 74 3E 3E 31 30 F7
+wait 300
+expect song_on 1
+expect song_rate 8000
+expect song_mode 0
+expect song_dec 1
+expect song_loop 0

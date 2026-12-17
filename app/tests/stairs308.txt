@@ -1,0 +1,21 @@
+# 0.3.08 (the user: STAIRS' colour picture did not fit it): its own staircase picture
+wait 4800
+expect lib=13 0
+wait 300
+turn K4 1
+wait 300
+tap HOME
+wait 300
+press HOME
+wait 100
+turn SELECT 1
+wait 100
+release HOME
+wait 200
+
+key 9 down
+wait 800
+shot stairs_a.png
+wait 1500
+shot stairs_b.png
+key 9 up

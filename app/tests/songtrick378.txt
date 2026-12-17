@@ -1,0 +1,30 @@
+# 0.3.78 (the user): JAM tricks pinned on a FULL song did nothing (song_stut_check undid them) and skipped it ahead
+wait 4800
+expect songlib=3 0
+wait 600
+tap PLAY
+wait 1500
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 400
+key 25 down
+wait 80
+key 25 up
+wait 300
+expect trk_spg 0
+key 8 down
+wait 80
+key 8 up
+wait 600
+expect live_fx 8
+expect song_sfx 1
+wait 1000
+key 8 down
+wait 80
+key 8 up
+wait 300
+expect live_fx 0
+expect song_sfx 0

@@ -1,0 +1,116 @@
+# 0.1.82 (the user: in the colour image A's picture jumped to B's where ALGO crosses the middle): from 40 to 60 % the
+# two dissolve, pixel by pixel (an 8 x 8 grain, more of B's as ALGO turns); a fractal (SQUARES, SIERPINSKI) beside a
+# fractal or the general picture. Each pixel drawn once: no slower
+wait 4800
+expect lib=4 0
+wait 100
+press HOME
+wait 700
+release HOME
+wait 100
+expect lib=6 0
+wait 100
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 0
+press HOME
+wait 100
+turn SELECT 1
+wait 100
+release HOME
+expect view 1
+expect mix 0
+key 7 down
+turn ALGO 6 300
+wait 200
+expect mix 30
+expect dz_b 0
+shot dz_30.png
+turn ALGO 2 300
+wait 200
+expect mix 40
+expect dz_b 0
+turn ALGO 1 300
+wait 200
+expect mix 45
+expect dz_b 16
+shot dz_44.png
+turn ALGO 1 300
+wait 200
+expect mix 50
+expect dz_b 32
+expect draw_us <20000
+shot dz_50.png
+turn ALGO 1 300
+wait 200
+expect mix 55
+expect dz_b 48
+shot dz_56.png
+turn ALGO 2 300
+wait 200
+expect mix 65
+expect dz_b 64
+shot dz_66.png
+# B general (ARCADE) beside A's SQUARES: dissolves too, once B's picture is made
+press HOME
+wait 700
+release HOME
+wait 100
+expect lib=0 0
+wait 600
+turn ALGO -3 300
+wait 600
+expect mix 50
+expect dz_b 32
+expect dz_gen 1
+shot dz_gen50.png
+key 7 up
+# 0.1.83 (the user: two general pictures too): ARCADE on A, FORTY TWO on B; in the middle the full picture stays with
+# the one it was made for and the other gets a half one; past the middle the other's full one grows from its half
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 0
+expect lib=0 0
+wait 100
+press HOME
+wait 700
+release HOME
+wait 100
+expect lib=1 0
+wait 100
+press HOME
+wait 700
+release HOME
+wait 100
+turn ALGO -25 300
+wait 600
+expect mix 0
+expect main_for 0
+key 7 down
+turn ALGO 9 300
+wait 600
+expect mix 45
+expect dz_two 1
+shot dz2_44.png
+expect draw_us <20000
+turn ALGO 1 300
+wait 300
+expect mix 50
+expect dz_two 1
+shot dz2_50.png
+turn ALGO 1 300
+wait 300
+expect mix 55
+expect main_for 0
+expect dz_two 1
+shot dz2_56.png
+turn ALGO 2 300
+wait 1200
+expect mix 65
+expect main_for 1
+shot dz2_66.png
+key 7 up

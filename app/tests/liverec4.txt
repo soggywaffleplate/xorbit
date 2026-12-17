@@ -1,0 +1,32 @@
+# 0.2.30, the user: QUANTIZE OFF plays what was played: presses and releases kept at their times (not in the steps),
+# played back the same way; two quick notes inside one step both kept; a held note heard to its release
+wait 4800
+press REC
+wait 300
+turn K2 2
+release REC
+expect quant 2
+tap REC
+wait 70
+key 0 down
+wait 300
+key 0 up
+wait 30
+key 4 down
+wait 20
+key 4 up
+wait 15
+key 7 down
+wait 20
+key 7 up
+wait 20
+expect nev 6
+expect step_on.0 0
+wait 1300
+shot lr4.png
+tap REC
+expect loop 2
+wait 400
+expect nev 6
+expect ev_sounding >0
+expect cur_note >0

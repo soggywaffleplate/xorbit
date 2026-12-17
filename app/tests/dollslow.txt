@@ -1,0 +1,33 @@
+# 0.1.92 / 0.1.93 xorbit doll (the user: at 44100 the song stopped, LATE climbing; then: rate 11025 at speed 4 sounds
+# just like dollchan): when the FM1 cannot make the samples in time it makes every 2nd, 3rd... sample (DETAIL 1/N),
+# the tempo kept; only past 1/8 it plays slower; never silent; back to full detail when it can
+wait 4800
+expect songlib=0 0
+expect song_rate 44100
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_slow 100
+expect song_late 0
+# 0.1.94: it starts at 1/4 and gets finer a step a second while there is room (the host has plenty)
+wait 3500
+expect song_dec 1
+expect song_peak >5000
+# a slow FM1: at most 64 samples made a fill (the host's cap): less detail, the tempo kept
+expect song_cap=64 0
+wait 3000
+expect song_dec >1
+expect song_play 1
+expect song_peak >500
+shot dollslow_page.png
+# very slow: 4 a fill: 1/16 (0.1.95), then slower, still with sound
+expect song_cap=4 0
+wait 6000
+expect song_dec 16
+expect song_slow <95
+expect song_peak >500
+# fast again: full detail and speed
+expect song_cap=0 0
+wait 20000
+expect song_slow >97
+expect song_dec 1

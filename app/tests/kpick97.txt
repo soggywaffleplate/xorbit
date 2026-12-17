@@ -1,0 +1,40 @@
+# 0.2.97 (the user: a saved code t*(t>>(t>>25|t>>13)&(146&t>>13)): K3 moved the 4th number, K4 the 3rd; the 3rd
+# would not move up (END), down it skipped many. Now: K1-K4 left to right, each turn a near number
+wait 4800
+expect seta=t*(t>>(t>>25|t>>13)&(146&t>>13)) 1
+wait 300
+expect fa_print 0
+turn K1 1
+wait 200
+expect fa_print 0
+turn K2 1
+wait 200
+expect fa_print 0
+turn K3 1
+wait 200
+expect fa_print 0
+turn K4 1
+wait 200
+expect fa_print 0
+turn K4 1
+wait 200
+expect fa_print 0
+turn K4 -1
+wait 200
+expect fa_print 0
+turn K4 -1
+wait 200
+expect fa_print 0
+turn K4 -1
+wait 200
+expect fa_print 0
+shot kpick.png
+turn K1 1
+wait 200
+expect fa_print 0
+turn K3 -1
+wait 200
+expect fa_print 0
+turn K3 -1
+wait 200
+expect fa_print 0

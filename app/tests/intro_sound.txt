@@ -1,0 +1,5 @@
+wav intro.wav
+wait 4600
+wavstop
+wait 300
+shot I1.png

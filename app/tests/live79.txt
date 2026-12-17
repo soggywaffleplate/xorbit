@@ -1,0 +1,159 @@
+# 0.2.81 (the user, after the Prismatic Spray II: one screen, nothing held, it plays by itself): LIVE mode. Hold GLO
+# flips LIVE / FULL. LIVE opens on the rune view with its sound playing (PLAY starts / stops it); a white key sets
+# its note (it plays on), SELECT = PITCH; PRESET steps the codes at once (no menu); HOME A, B, A+B; FX / ENV / ARP /
+# LFO tapped = K1-K4's page (PAGE 2-5), again or SEL = the runes, held = on / off (FX: SYNC); black keys = the tricks,
+# a tap on, again off; EDIT the keyboard (0.3.13); REC / PLAY run the pattern over it
+wait 4800
+expect live 0
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 1
+expect live_runes 1
+expect live_drone 1
+expect note 60
+expect ui_overlap 0
+shot live_view.png
+turn SELECT 2
+wait 100
+expect note 62
+key 0 down
+wait 100
+key 0 up
+wait 200
+expect note 53
+tap PLAY
+wait 200
+expect live_drone 0
+expect note -1
+tap PLAY
+wait 200
+expect note 53
+turn PRESET 1
+wait 200
+expect lib_on 0
+expect live_pop 1
+expect ui_overlap 0
+tap HOME
+wait 100
+expect live_eng 1
+expect prog 1
+tap HOME
+wait 100
+expect live_eng 2
+turn PRESET 1
+wait 200
+expect ab_same 1
+tap HOME
+wait 100
+expect live_eng 0
+tap FX
+wait 100
+expect live_k 1
+expect env 0
+turn K4 -3
+expect tm_filter <100
+expect ui_overlap 0
+shot live_time.png
+tap FX
+wait 100
+expect live_k 0
+tap ENV
+wait 100
+expect live_k 2
+shot live_env.png
+tap SEL
+wait 100
+expect live_k 0
+press FX
+wait 700
+release FX
+wait 100
+expect tm_sync 0
+expect live_k 0
+press ENV
+wait 700
+release ENV
+wait 100
+expect env_off 1
+press ENV
+wait 700
+release ENV
+wait 100
+expect env_off 0
+key 8 down
+wait 50
+key 8 up
+wait 50
+expect live_fx 8
+expect v_skip <0
+key 20 down
+wait 50
+key 20 up
+wait 200
+expect live_fx 264
+expect note 53
+expect ui_overlap 0
+shot live_tricks.png
+key 8 down
+wait 50
+key 8 up
+wait 50
+key 20 down
+wait 50
+key 20 up
+wait 50
+expect live_fx 0
+expect v_skip 1
+tap EDIT
+wait 200
+expect kb 1
+expect ui_overlap 0
+shot live_kb.png
+tap EDIT
+wait 200
+expect kb 0
+expect live 1
+expect live_runes 1
+tap REC
+wait 600
+expect ui_overlap 0
+shot live_rec.png
+tap REC
+tap SEQ
+wait 300
+expect note 53
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 0
+expect note -1
+turn PRESET 1
+wait 100
+expect lib_on 1
+# 0.2.83 (the user: LIVE should make cool stuff off the bat): its bank reads and moves; LIVE turns SYNC on; PRESET
+# starts with the bank; SEL held rolls new numbers
+expect bank_check 0
+tap HOME
+wait 200
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 1
+expect tm_sync 0
+turn PRESET 1
+wait 200
+expect tm_sync 1
+expect is_bank >-1
+expect bank_orig 1
+press SEL
+wait 700
+release SEL
+wait 100
+expect is_bank >-1
+expect bank_orig 0
+expect ui_overlap 0
+shot live_bank.png

@@ -1,0 +1,28 @@
+# XORBIT: a bytebeat firmware for the FM1. Built on fm1-base.
+name = "XORBIT"
+id_prefix = "FM-1_29"          # package identity: dev FM-1_2900, releases FM-1_29XXYYZZ (1.1: FM-1_8800 is VCS-FM1's on the hub and 88xxxxxx MIDIMON's range; 29 was free for dev, 0.2.x and 1.x, checked 2026-12-14)
+usb_manufacturer = "soggywaffleplate"
+usb_product = "XORBIT FM-1"
+o2 = ["e8eng.c", "e8plus.c", "vis.c", "dollj.c"]
+cpu2 = true                   # (0.1.90 doll: the second core fills the songs' samples; given up, one core does it)
+cpu2_fallback = true          # (a failed second core: given up, one core)
+cpu2_stack = 4096             # (0.2.00: the song engine on the second core: its calls nest)
+ble = false
+backlight = false             # always full: a dimmed backlight broke most keys on the user's FM1 (0.1.36)
+companion = false
+crash_history = true          # (1.1: crashes kept in flash across power-offs, with each stack's room)
+title = "XORBIT"                # the name the hubs show (else usb_manufacturer)
+tagline = "a bytebeat synth for the FM1"
+licence = "GPL-3.0-or-later"   # (the user, 2026-12-13: GPL 3.0; fm1-base is MPL-2.0, which allows it)
+author = "soggywaffleplate"
+credits = "built on fm1-base and felucca-bsp; songs from the dollchan bytebeat composer library, by their makers (CREDITS.md)"
+description = "XORBIT turns the FM1 into a bytebeat synth. Two bytebeat codes, A and B, play on the keys and blend on a knob: K1-K4 change their numbers, the dice make new ones, plus an envelope, arpeggiator, drift and a sequencer with live recording. JAM mode is one screen for playing live: tricks on the black keys, a loop, a song as a backing track. Song mode plays Bytebeat, Signed, Floatbeat and Funcbeat songs from dollchan's bytebeat composer, 31 built in, or your own sent over USB. Step-by-step lessons teach it all. Every sound draws its own picture."
+tags = ["synth"]
+screenshot = "app/docs/img/xorbit.png"   # the hubs' card: 1024 px (the hub: 240-1024, 300 KB at most), concept F (release/thumb-src/thumbnail.html, rendered with Edge at 1.896x); also fmhub.json image
+install = "https://github.com/soggywaffleplate/xorbit/releases"   # the page that installs it (the .fwsc, with M-Flasher)
+repo = "https://github.com/soggywaffleplate/xorbit"                # its source code
+words = "words.tsv"
+font_trim = true              # glyphs as their lit box: text draws fewer pixels (0.1.53: the windows lagged)
+ram_code_allow = ["run", "bi_call", "str_of", "call_value", "dj_eval"]   # 0.2.26: the song engine (dollj.c, RAM code) calls its cold parts
+                              # in the flash through a pointer (string joining, number text, rare Math, kept lists): flash
+                              # is off only with interrupts off, and the engine never runs then

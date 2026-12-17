@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "xorbit",
+  "name": "XORBIT",
+  "author": "soggywaffleplate",
+  "license": "GPL-3.0-or-later",
+  "tagline": "a bytebeat synth for the FM1",
+  "description": "XORBIT turns the FM1 into a bytebeat synth. Two bytebeat codes, A and B, play on the keys and blend on a knob: K1-K4 change their numbers, the dice make new ones, plus an envelope, arpeggiator, drift and a sequencer with live recording. JAM mode is one screen for playing live: tricks on the black keys, a loop, a song as a backing track. Song mode plays Bytebeat, Signed, Floatbeat and Funcbeat songs from dollchan's bytebeat composer, 31 built in, or your own sent over USB. Step-by-step lessons teach it all. Every sound draws its own picture.",
+  "tags": ["synth"],
+  "install": "https://github.com/soggywaffleplate/xorbit/releases",
+  "source": "https://github.com/soggywaffleplate/xorbit",
+  "screenshot": "app/docs/img/xorbit.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader"]
+  },
+  "credits": "built on fm1-base and felucca-bsp; songs from the dollchan bytebeat composer library, by their makers (CREDITS.md)"
+}

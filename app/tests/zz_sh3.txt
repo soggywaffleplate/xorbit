@@ -1,0 +1,141 @@
+# README / thumbnail shots (simulator only, 2026-12-17, 0.3.70): SUBWAH on B, FUNCTION and the sequencer on A, JAM with
+# A+B in front (both colours)
+wait 4800
+turn ALGO 100
+wait 200
+press HOME
+wait 700
+release HOME
+wait 200
+expect songlib=18 0
+wait 3300
+tap PLAY
+wait 12000
+shot s3_song.png
+tap PLAY
+wait 300
+turn ALGO -100
+press HOME
+wait 700
+release HOME
+wait 200
+expect lib=6 0
+wait 1500
+tap EDIT
+wait 800
+shot s3_function.png
+tap EDIT
+wait 400
+tap SEQ
+wait 800
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+key 14 down
+wait 60
+key 14 up
+wait 60
+key 18 down
+wait 60
+key 18 up
+wait 60
+key 4 down
+turn SELECT 3
+wait 100
+key 4 up
+key 11 down
+turn SELECT 5
+wait 100
+key 11 up
+key 18 down
+turn SELECT -2
+wait 100
+key 18 up
+tap PLAY
+wait 3200
+shot s3_seq.png
+tap PLAY
+tap SEQ
+wait 400
+press GLO
+wait 700
+release GLO
+wait 1500
+expect jambank=0 0
+tap HOME
+wait 300
+turn PRESET 4
+wait 300
+tap HOME
+expect mix=50 0
+wait 1500
+shot s3_jam1.png
+key 7 down
+wait 500
+shot s3_jam2.png
+key 7 up
+tap REC
+wait 200
+key 9 down
+wait 300
+key 9 up
+wait 300
+key 12 down
+wait 300
+key 12 up
+wait 300
+key 14 down
+wait 300
+key 14 up
+wait 900
+tap REC
+wait 1200
+shot s3_jam3.png
+key 25 down
+wait 60
+key 25 up
+wait 900
+shot s3_jam4.png
+key 1 down
+wait 60
+key 1 up
+wait 700
+shot s3_jam5.png
+key 1 down
+wait 60
+key 1 up
+tap HOME
+wait 300
+turn PRESET 3
+wait 300
+tap HOME
+wait 300
+turn PRESET 2
+wait 300
+tap HOME
+expect mix=50 0
+wait 1500
+shot s3_jam6.png
+key 14 down
+wait 600
+shot s3_jam7.png
+key 14 up
+wait 1500
+shot s3_jam8.png
+key 9 down
+wait 800
+shot s3_jam9.png
+key 9 up

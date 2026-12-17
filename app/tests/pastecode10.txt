@@ -1,0 +1,23 @@
+# 1.0 (the user): the paste page's Code mode: the formula goes on A, B or the sound you are on as a code (played on
+# the keys), made by the page's own encoder (tools/dolltest/page_code.cjs msg SIDE CODE): F0 7D 58 44 43 side code F7.
+# One that doesn't read as a code changes nothing. tests/codeparity.c: the page's check says what the FM1's reader does
+wait 4800
+expect lib=0 0
+wait 300
+# t*5&t>>7|t*3&t>>10 on B
+sysex F0 7D 58 44 43 01 74 2A 35 26 74 3E 3E 37 7C 74 2A 33 26 74 3E 3E 31 30 F7
+wait 300
+expect beq=t*5&t>>7|t*3&t>>10 1
+expect aeq=t*(t>>5|t>>8) 1
+# sin(t) on the sound you are on (A): not a code, A as it was
+sysex F0 7D 58 44 43 02 73 69 6E 28 74 29 F7
+wait 300
+expect aeq=t*(t>>5|t>>8) 1
+# t*-3&t>>9 on A
+sysex F0 7D 58 44 43 00 74 2A 2D 33 26 74 3E 3E 39 F7
+wait 300
+expect aeq=t*-3&t>>9 1
+key 7 down
+wait 300
+expect note 60
+key 7 up

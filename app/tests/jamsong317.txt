@@ -1,0 +1,19 @@
+# 0.3.17 (the user): JAM opened from song mode stayed under the song screen; now JAM takes the screen, and leaving
+# JAM the song screen is back
+wait 4800
+expect songlib=0 0
+wait 3300
+expect env_page 5
+press GLO
+wait 700
+release GLO
+wait 600
+expect live 1
+expect env_page 0
+shot jamsong.png
+press GLO
+wait 700
+release GLO
+wait 600
+expect live 0
+expect env_page 5

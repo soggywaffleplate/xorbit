@@ -1,0 +1,57 @@
+# 0.2.76 (the user): HOME switches A / B with the presets menu open; the side left gets its sound back if its try
+# was not kept (K4); the menu stays and tries on the new side
+wait 4800
+expect lib=16 0
+wait 300
+expect prog 0
+expect aeq=t&128 1
+turn PRESET 1
+wait 100
+expect lib_on 1
+expect lib_pend 1
+expect aeq=t&128 0
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 1
+expect lib_on 1
+expect lib_pend 0
+expect aeq=t&128 1
+shot libhome_b.png
+turn PRESET 1
+wait 100
+expect lib_pend 1
+expect prog 1
+expect aeq=t&128 1
+expect beq=t&128 0
+turn K4 1
+wait 100
+expect lib_pend 0
+tap HOME
+wait 150
+expect lib_on 0
+expect beq=t&128 0
+# K4 applied and closed the menu (as ever); HOME on its own still switches
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 0
+# a try on A, HOME, then PLAY: A back, B keeps what K4 applied
+turn PRESET 1
+wait 100
+expect lib_pend 1
+expect aeq=t&128 0
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 1
+expect lib_on 1
+expect aeq=t&128 1
+tap HOME
+wait 100
+expect lib_on 0
+expect aeq=t&128 1
+expect beq=t&128 0

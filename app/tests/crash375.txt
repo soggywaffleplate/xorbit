@@ -1,0 +1,37 @@
+# 0.3.75 (the user): SETTINGS > SYSTEM, then back to SONGS with a song playing: the FM1 crashed
+wait 4800
+expect songlib=3 0
+wait 600
+tap PLAY
+wait 500
+tap GLO
+wait 300
+turn SELECT 5
+wait 300
+expect set_cat 5
+turn ALGO 3
+wait 300
+turn SELECT -1
+wait 400
+expect set_cat 4
+shot cr_songs.png
+turn ALGO 1
+wait 300
+turn ALGO 1
+wait 300
+turn ALGO 1
+wait 300
+turn SELECT 1
+wait 300
+turn SELECT -1
+wait 300
+turn SELECT -4
+wait 300
+turn SELECT 4
+wait 300
+turn K1 1
+wait 300
+turn K1 -1
+wait 300
+expect settings 1
+expect ui_overlap 0

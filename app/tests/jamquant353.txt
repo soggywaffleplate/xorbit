@@ -1,0 +1,28 @@
+# 0.3.53 (the user): JAM had no QUANTIZE: hold REC + turn SELECT; REC let go after starts no new loop
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+expect quant 0
+press REC
+wait 200
+turn SELECT 2
+wait 200
+expect ui_overlap 0
+shot jq_card.png
+release REC
+wait 300
+expect quant 2
+expect loop 0
+tap REC
+wait 300
+expect loop 3
+key 7 down
+wait 130
+key 7 up
+wait 1500
+tap REC
+wait 500
+expect take_n 2

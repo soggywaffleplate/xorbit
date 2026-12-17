@@ -1,0 +1,13 @@
+# 0.3.77 (the user): SEQUENCER TUNES: OCT+ before its step does not move the steps; the slim card at the top
+wait 4800
+expect les_auto=1 0
+expect les=15 0
+wait 1500
+tap SEQ
+wait 1500
+expect les_step 1
+shot t77_card.png
+expect ui_overlap 0
+tap OCT+
+wait 300
+expect seq_pg 0

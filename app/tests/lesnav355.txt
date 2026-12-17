@@ -1,0 +1,19 @@
+# 0.3.55 (the user): in a lesson a button that opens a page or menu works only as the step's card names it (LFO on
+# A SONG IN JAM's EDIT step opened the drift set); CHOP puts the A-B on the song alone and says so, PLAY puts it back
+wait 4800
+expect les_auto=1 0
+expect les=23 0
+wait 500
+press GLO
+wait 700
+release GLO
+wait 1000
+expect live 1
+expect les_step 1
+tap LFO
+wait 300
+expect live_k 0
+tap EDIT
+wait 300
+expect live_k 0
+expect mix 50

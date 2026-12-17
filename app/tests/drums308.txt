@@ -1,0 +1,57 @@
+# 0.3.08 (the user: the drums made no sound): a drum preset plays on a key
+wait 4800
+expect lib=22 0
+wait 300
+turn K4 1
+wait 300
+tap HOME
+wait 300
+expect fa_print 0
+peakreset
+key 9 down
+wait 300
+key 9 up
+wait 200
+expect peak_db_max >-30
+expect lib=23 0
+wait 300
+turn K4 1
+wait 300
+tap HOME
+wait 300
+peakreset
+key 9 down
+wait 300
+key 9 up
+wait 200
+expect peak_db_max >-30
+tap FX
+wait 200
+press FX
+wait 700
+release FX
+wait 200
+expect tm_sync 1
+tap HOME
+wait 200
+peakreset
+key 9 down
+wait 300
+key 9 up
+wait 200
+expect peak_db_max >-30
+# 0.3.10: TIME carried into a preset (SKIP -1 from before): a preset loads with TIME off
+tap FX
+wait 200
+turn K1 -1
+wait 200
+tap HOME
+wait 200
+expect lib=24 0
+wait 300
+turn K4 1
+wait 300
+tap HOME
+wait 300
+expect tm_skip 1
+expect tm_sync 0

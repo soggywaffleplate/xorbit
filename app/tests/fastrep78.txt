@@ -1,0 +1,125 @@
+# 0.2.78 (the user: QUANTIZE OFF + REPLACE: fast presses skipped notes that should have been replaced): a fast phrase
+# played again a little late replaces the old one note for note (the first press also takes this REC's older notes
+# from up to a step before it); a pass with nothing played keeps it; a little early works too. A pass is 2 s
+wait 4800
+press REC
+wait 300
+turn K2 2
+release REC
+expect quant 2
+expect rec_mode 0
+tap REC
+wait 50
+key 0 down
+wait 40
+key 0 up
+wait 60
+key 0 down
+wait 40
+key 0 up
+wait 60
+key 0 down
+wait 40
+key 0 up
+wait 60
+key 0 down
+wait 40
+key 0 up
+wait 60
+key 0 down
+wait 40
+key 0 up
+wait 60
+key 0 down
+wait 40
+key 0 up
+wait 60
+key 0 down
+wait 40
+key 0 up
+wait 60
+key 0 down
+wait 40
+key 0 up
+wait 60
+expect nev 16
+# pass 2: the same 8, 20 ms late
+wait 1220
+key 4 down
+wait 40
+key 4 up
+wait 60
+key 4 down
+wait 40
+key 4 up
+wait 60
+key 4 down
+wait 40
+key 4 up
+wait 60
+key 4 down
+wait 40
+key 4 up
+wait 60
+key 4 down
+wait 40
+key 4 up
+wait 60
+key 4 down
+wait 40
+key 4 up
+wait 60
+key 4 down
+wait 40
+key 4 up
+wait 60
+key 4 down
+wait 40
+key 4 up
+wait 60
+wait 1080
+expect nev 16
+expect ev_note0 57
+# pass 3: nothing played: all kept
+wait 2000
+expect nev 16
+# pass 4: 20 ms early
+wait 80
+key 7 down
+wait 40
+key 7 up
+wait 60
+key 7 down
+wait 40
+key 7 up
+wait 60
+key 7 down
+wait 40
+key 7 up
+wait 60
+key 7 down
+wait 40
+key 7 up
+wait 60
+key 7 down
+wait 40
+key 7 up
+wait 60
+key 7 down
+wait 40
+key 7 up
+wait 60
+key 7 down
+wait 40
+key 7 up
+wait 60
+key 7 down
+wait 40
+key 7 up
+wait 60
+wait 1120
+expect nev 16
+expect ev_note0 60
+tap REC
+wait 2100
+expect nev 16

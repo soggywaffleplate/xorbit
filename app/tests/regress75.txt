@@ -1,0 +1,110 @@
+# 0.1.75's test agents' bugs, kept fixed: big numbers turn back up; FX held with a knob or a key toggles nothing; a MINE
+# slot brings back its TIME; SYNC keeps time in silence and with the ARP (32 cycles a second at 120 BPM)
+wait 4800
+# t*100 typed: K1 the 100, down then up again (it went down only)
+# (0.1.84: the keyboard is EDIT held; a tap of EDIT is FUNCTION on / off)
+press EDIT
+wait 700
+release EDIT
+press SEL
+wait 700
+release SEL
+tapkey 0
+tapkey 5
+tapkey 4
+tapkey 2
+tapkey 2
+tap EDIT
+expect kb 0
+expect picks 1
+expect pick1 100
+turn K1 -1
+wait 150
+turn K1 -1
+wait 150
+expect pick1 <100
+turn K1 1
+wait 150
+turn K1 1
+wait 150
+turn K1 1
+wait 150
+expect pick1 >99
+# (0.1.77) FX held alone: its bar (HOLD / LET GO: SYNC ON), gone once a knob or key is used
+press FX
+wait 300
+expect hold_fx 1
+wait 400
+expect hold_fx 1
+shot hold_fx.png
+release FX
+wait 100
+expect hold_fx 0
+expect tm_sync 1
+press FX
+wait 700
+release FX
+wait 100
+expect tm_sync 0
+# FX held + a K knob, + a white key: no SYNC, no TIME page
+press FX
+wait 700
+turn K1 1
+expect hold_fx 0
+release FX
+expect tm_sync 0
+expect env 0
+press FX
+wait 700
+key 7 down
+wait 50
+key 7 up
+release FX
+expect tm_sync 0
+expect env 0
+# a MINE slot keeps TIME and brings it back
+tap FX
+turn PRESET 1
+turn K1 1
+expect tm_sync 1
+expect tm_skip 2
+tap FX
+press SAVE
+wait 300
+tapkey 0
+release SAVE
+wait 300
+tap FX
+turn PRESET -1
+turn K1 -1
+expect tm_sync 0
+expect tm_skip 1
+tap FX
+press EDIT
+wait 300
+tapkey 0
+release EDIT
+wait 300
+expect tm_sync 1
+expect tm_skip 2
+# SYNC on time in silence and with the ARP: from bar 1 when it comes on
+tap FX
+turn K1 -1
+expect tm_skip 1
+turn PRESET -1
+wait 100
+turn PRESET 1
+expect tm_sync 1
+wait 1000
+expect rhythm >24
+expect rhythm <40
+expect arp_set=1 0
+wait 50
+key 7 down
+wait 1000
+expect rhythm >55
+expect rhythm <76
+key 7 up
+expect arp_set=0 0
+tap FX
+expect env 0

@@ -1,0 +1,83 @@
+# 0.3.16 (the user's pick): the keyboard's four pages on OCT- / OCT+ (CODE, SIGNS, WORDS, ABC; FX the next one too):
+# what the keys type on each, WORDS' two lists on black 1 / 2, OCT- + OCT+ together give the page back (and the lessons)
+wait 4800
+expect songlib=0 0
+wait 3300
+press EDIT
+wait 800
+release EDIT
+wait 100
+expect kb 1
+expect kb_pg 0
+turn K1 -200
+wait 300
+turn K1 -200
+wait 300
+turn K1 -200
+wait 300
+turn K1 -200
+wait 300
+expect kb_cur 0
+shot kb_code.png
+# CODE: black 1 = >>, white 1 = t
+tapkey 1
+tapkey 0
+expect kbstart=>>tt/=1.48 1
+tap OCT+
+wait 100
+expect kb_pg 1
+expect kb 1
+shot kb_signs.png
+# SIGNS: black 4 = ==, white 1 = x
+tapkey 8
+tapkey 0
+expect kbstart=>>t==xt/=1.48 1
+tap OCT+
+wait 100
+expect kb_pg 2
+shot kb_words.png
+# WORDS: white 1 = sin(, black 2 = the song list, white 1 = charCodeAt(
+tapkey 0
+expect kbstart=>>t==xsin(t/=1.48 1
+tapkey 3
+tapkey 0
+expect kbstart=>>t==xsin(charCodeAt(t/=1.48 1
+tap OCT+
+wait 100
+expect kb_pg 3
+shot kb_abc.png
+# ABC: white 1 = a, black 1 = q
+tapkey 0
+tapkey 1
+expect kbstart=>>t==xsin(charCodeAt(aqt/=1.48 1
+tap OCT+
+wait 100
+expect kb_pg 0
+tap OCT-
+wait 100
+expect kb_pg 3
+tap FX
+wait 100
+expect kb_pg 0
+expect kb 1
+# K2 deletes back (q, then a)
+turn K2 -1
+wait 60
+turn K2 -1
+wait 60
+expect kbstart=>>t==xsin(charCodeAt(t/=1.48 1
+# K3 undoes the deletes
+turn K3 -1
+wait 60
+turn K3 -1
+wait 60
+expect kbstart=>>t==xsin(charCodeAt(aqt/=1.48 1
+# OCT- + OCT+ together: the lessons, the page as it was
+press OCT+
+wait 60
+press OCT-
+wait 60
+release OCT-
+release OCT+
+wait 200
+expect kb_pg 0

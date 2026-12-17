@@ -1,0 +1,21 @@
+# the colour image keeps its look while its sound is edited (K knobs, a dice): the same map and geometry
+wait 4800
+press HOME
+wait 100
+turn SELECT 1
+wait 100
+release HOME
+key 7 down
+wait 600
+expect vmap 40
+turn K1 2
+wait 600
+expect vmap 40
+turn K2 3
+wait 600
+expect vmap 40
+key 7 up
+tap EDIT
+tapkey 1
+wait 1500
+expect vmap 40

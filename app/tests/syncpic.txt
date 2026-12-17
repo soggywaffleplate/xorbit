@@ -1,0 +1,32 @@
+# 0.1.86 (the user: the sound picture looked wrong in SYNC, the presets' fractal shapes gone): with TIME on, a column
+# per step of the rhythm in its order (it was one per note cycle, the same step repeated)
+wait 4800
+expect lib=4 0
+wait 100
+expect view 0
+key 7 down
+wait 3000
+shot sp_keys.png
+key 7 up
+wait 2500
+tap FX
+turn PRESET 1
+expect tm_sync 1
+tap FX
+expect env 0
+key 7 down
+wait 6000
+expect pic_cols >150
+shot sp_sync.png
+key 7 up
+wait 2500
+expect lib=6 0
+wait 100
+key 7 down
+wait 6000
+shot sp_sync_si.png
+key 19 down
+wait 3000
+shot sp_sync_si_hi.png
+key 19 up
+key 7 up

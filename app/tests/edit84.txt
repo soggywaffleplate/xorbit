@@ -1,0 +1,94 @@
+# 0.1.84 (the user): a tap of EDIT opens / closes FUNCTION; EDIT held opens the keyboard (a bar fills), a tap closes
+# it; EDIT held + a white key still loads a slot (no keyboard then)
+wait 4800
+tap EDIT
+expect fn 1
+expect kb 0
+tap EDIT
+expect fn 0
+expect kb 0
+press EDIT
+wait 300
+expect hold_edit 1
+wait 400
+shot e_hold.png
+release EDIT
+wait 100
+expect kb 1
+expect fn 0
+expect hold_edit 0
+tap EDIT
+expect kb 0
+expect fn 0
+press EDIT
+wait 300
+key 0 down
+wait 50
+key 0 up
+expect hold_edit 0
+wait 400
+release EDIT
+wait 100
+expect kb 0
+# the fractals only from their preset by knobs (the user: WILD made a code like SQUARES and its picture stayed).
+# Number knobs keep it and morph it however far (0.1.85, the user: 0.1.84 stopped at >>6)
+expect lib=4 0
+wait 100
+expect sq_zoom 1
+turn K1 1
+wait 300
+expect pick1 9
+expect sq_zoom 1
+turn K1 -1
+wait 300
+expect pick1 8
+turn K1 -1
+wait 300
+expect pick1 7
+expect sq_zoom 1
+turn K1 -1
+wait 300
+expect pick1 6
+expect sq_zoom 1
+turn K1 -1
+wait 300
+expect pick1 5
+expect sq_zoom 1
+turn K1 1
+wait 300
+turn K1 1
+wait 300
+expect pick1 7
+expect sq_zoom 1
+# SIERPINSKI on B: K4 (its mask) and K3 morph it too
+press HOME
+wait 700
+release HOME
+expect lib=6 0
+wait 100
+expect zoom_prog 2
+turn K4 -1
+wait 300
+turn K4 -1
+wait 300
+expect zoom_prog 2
+turn K3 1
+wait 300
+turn K3 1
+wait 300
+expect zoom_prog 2
+press HOME
+wait 700
+release HOME
+# WILD (FUNCTION's 4th black key): its own picture, whatever it sounds like
+tap EDIT
+tapkey 8
+wait 1500
+expect sq_zoom 0
+# UNDO onto the knob-made one: the fractal again
+tapkey 13
+wait 300
+expect pick1 7
+expect sq_zoom 1
+tap EDIT
+expect fn 0

@@ -1,0 +1,15 @@
+# the concept page's song mode shots (0.2.05): the key row with REVERSE held; key 11 keeps it
+wait 4800
+expect songlib=10 0
+wait 3300
+tap PLAY
+wait 1500
+key 1 down
+wait 400
+shot page_row_reverse.png
+key 1 up
+wait 200
+tapkey 25
+wait 3500
+shot page_row_kept.png
+tapkey 25

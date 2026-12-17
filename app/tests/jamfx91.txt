@@ -1,0 +1,80 @@
+# 0.2.91 (the user: JAM's REC should record the black keys' tricks): a trick turned on and off while recording plays
+# back on the same steps each time round (0.3.27: recording keeps the tricks page, no NEXT first); a new loop (REC held) forgets them; white keys still play while recording
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 300
+expect live 1
+tap REC
+wait 20
+expect loop 3
+expect live_page 0
+key 7 down
+wait 60
+key 7 up
+wait 200
+key 1 down
+wait 60
+key 1 up
+wait 20
+expect live_fx 1
+wait 600
+key 1 down
+wait 60
+key 1 up
+wait 20
+expect live_fx 0
+wait 1200
+tap REC
+wait 20
+expect loop 2
+expect seq_on 1
+expect jam_rec 1
+wait 200
+expect live_fx 1
+wait 700
+expect live_fx 0
+wait 1300
+expect live_fx 1
+press REC
+wait 700
+release REC
+wait 100
+expect jam_rec 0
+expect loop 3
+tap REC
+tap PLAY
+wait 100
+# playing (no REC): a black key works and stays (nothing recorded fights it), 0.2.91 the user
+tap REC
+wait 20
+expect loop 3
+key 7 down
+wait 60
+key 7 up
+wait 100
+tap REC
+wait 20
+expect loop 2
+expect seq_run 1
+wait 100
+expect live_page 3
+key 25 down
+wait 60
+key 25 up
+wait 50
+expect live_page 0
+key 3 down
+wait 60
+key 3 up
+wait 20
+expect live_fx 2
+wait 900
+expect live_fx 2
+key 3 down
+wait 60
+key 3 up
+wait 20
+expect live_fx 0
+tap PLAY

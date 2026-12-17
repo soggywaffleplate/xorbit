@@ -1,0 +1,176 @@
+# 0.3.20 (the user): every black key changes JAM's picture: shots of each (DIAG + WAVE look), then LED
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 400
+expect live 1
+key 7 down
+wait 200
+key 5 down
+wait 60
+key 5 up
+wait 300
+shot fx_x4.png
+key 5 down
+wait 60
+key 5 up
+wait 100
+key 10 down
+wait 60
+key 10 up
+wait 300
+shot fx_freeze.png
+key 10 down
+wait 60
+key 10 up
+wait 100
+key 20 down
+wait 60
+key 20 up
+wait 300
+shot fx_mutea.png
+key 20 down
+wait 60
+key 20 up
+wait 100
+key 15 down
+wait 60
+key 15 up
+wait 300
+shot fx_stutter.png
+key 15 down
+wait 60
+key 15 up
+wait 100
+key 25 down
+wait 60
+key 25 up
+wait 100
+expect live_page 1
+key 1 down
+wait 60
+key 1 up
+wait 700
+shot fx_tape.png
+key 1 down
+wait 60
+key 1 up
+wait 100
+key 3 down
+wait 60
+key 3 up
+wait 900
+shot fx_riser.png
+key 3 down
+wait 60
+key 3 up
+wait 100
+key 5 down
+wait 60
+key 5 up
+wait 200
+shot fx_scratch.png
+key 5 down
+wait 60
+key 5 up
+wait 100
+key 13 down
+wait 60
+key 13 up
+wait 200
+shot fx_chop.png
+key 13 down
+wait 60
+key 13 up
+wait 100
+key 15 down
+wait 60
+key 15 up
+wait 200
+shot fx_glitch.png
+key 15 down
+wait 60
+key 15 up
+wait 100
+key 17 down
+wait 60
+key 17 up
+wait 200
+shot fx_drop.png
+key 17 down
+wait 60
+key 17 up
+wait 100
+key 20 down
+wait 60
+key 20 up
+wait 40
+shot fx_reset.png
+wait 300
+key 22 down
+wait 60
+key 22 up
+wait 60
+shot fx_dice.png
+wait 400
+key 25 down
+wait 60
+key 25 up
+wait 100
+expect live_page 2
+key 1 down
+wait 60
+key 1 up
+wait 90
+shot fx_make.png
+wait 400
+key 25 down
+wait 60
+key 25 up
+wait 100
+expect live_page 0
+expect jamlook=3 0
+wait 200
+key 10 down
+wait 60
+key 10 up
+wait 300
+shot fx_led_freeze.png
+key 10 down
+wait 60
+key 10 up
+wait 100
+key 20 down
+wait 60
+key 20 up
+wait 300
+shot fx_led_mutea.png
+key 20 down
+wait 60
+key 20 up
+wait 100
+key 25 down
+wait 60
+key 25 up
+wait 100
+key 5 down
+wait 60
+key 5 up
+wait 200
+shot fx_led_scratch.png
+key 5 down
+wait 60
+key 5 up
+wait 100
+key 17 down
+wait 60
+key 17 up
+wait 200
+shot fx_led_drop.png
+key 17 down
+wait 60
+key 17 up
+wait 100
+expect jamlook=0 0
+key 7 up

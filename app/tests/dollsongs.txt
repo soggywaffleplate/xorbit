@@ -1,0 +1,108 @@
+# 0.1.95 / 0.1.96 xorbit doll: the user's dollchan picks (names, makers, rates) beside SONG 1-3: each reads, plays
+# with sound on its song screen (the home screen for a song: 0.1.96); GRANDDAD keeps every sample (a running total)
+wait 4800
+expect songlib=3 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 48000
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+shot dollsongs_3.png
+tap PLAY
+expect song_play 0
+# (0.2.34: COOL WAVEFORM taken out of the list, the user)
+expect songlib=5 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 48000
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+tap PLAY
+expect song_play 0
+expect songlib=6 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 48000
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+shot dollsongs_6.png
+tap PLAY
+expect song_play 0
+expect songlib=7 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 44100
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+tap PLAY
+expect song_play 0
+expect songlib=8 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 16000
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+tap PLAY
+expect song_play 0
+expect songlib=9 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 11025
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+tap PLAY
+expect song_play 0
+expect songlib=10 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 44100
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+shot dollsongs_10.png
+tap PLAY
+expect song_play 0
+expect songlib=11 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 39824
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+expect song_dec 1
+shot dollsongs_11.png
+tap PLAY
+expect song_play 0
+expect songlib=12 0
+wait 3300
+expect song_on 1
+expect env 5
+expect song_rate 8000
+tap PLAY
+expect song_play 1
+wait 1500
+expect song_peak >200
+tap PLAY
+expect song_play 0

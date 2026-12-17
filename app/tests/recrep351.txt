@@ -1,0 +1,46 @@
+# 0.3.51 (the user): RECORD OVER then REPLACE broke: REPLACE kept the 1/16 steps, and a key held over the loop's end
+# lost its own note (its release left alone). Now the old steps go where you play and the held note stays whole
+wait 4800
+tap REC
+wait 500
+key 0 down
+wait 100
+key 0 up
+wait 400
+key 2 down
+wait 100
+key 2 up
+wait 1500
+turn K1 2
+wait 300
+turn K4 1
+wait 300
+expect quant 2
+expect rec_mode 1
+key 4 down
+wait 130
+key 4 up
+wait 300
+key 5 down
+wait 90
+key 5 up
+wait 2500
+key 4 down
+wait 130
+key 4 up
+wait 300
+key 7 down
+wait 90
+key 7 up
+wait 2000
+turn K4 -1
+wait 300
+expect rec_mode 0
+key 9 down
+wait 3600
+key 9 up
+wait 2000
+tap REC
+wait 4000
+expect seq_on 0
+expect take_n 2

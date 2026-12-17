@@ -1,0 +1,37 @@
+# 0.1.87 (the user): the battery not in the theme's colour: STATUS green / orange / red (the default), THEME its ramp
+wait 4800
+expect set_battcol 0
+expect battcol=0 0
+expect batt=4 0
+wait 100
+shot bt_0_4.png
+expect batt=3 0
+wait 100
+shot bt_0_3.png
+expect batt=2 0
+wait 100
+shot bt_0_2.png
+expect batt=1 0
+wait 100
+shot bt_0_1.png
+expect batt=0 0
+wait 100
+shot bt_0_0.png
+expect battcol=1 0
+expect batt=4 0
+wait 100
+shot bt_1_4.png
+expect batt=3 0
+wait 100
+shot bt_1_3.png
+expect batt=2 0
+wait 100
+shot bt_1_2.png
+expect batt=1 0
+wait 100
+shot bt_1_1.png
+expect batt=0 0
+wait 100
+shot bt_1_0.png
+expect battcol=0 0
+expect batt=-9 0

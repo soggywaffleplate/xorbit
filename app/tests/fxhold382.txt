@@ -1,0 +1,33 @@
+# 0.3.82 (the user): FX held on a song shows the tricks keys; let go after a moment: no tap (the view stays)
+wait 4800
+expect songlib=3 0
+wait 600
+tap PLAY
+wait 600
+press FX
+wait 500
+release FX
+wait 300
+expect song_fx 0
+tap FX
+wait 300
+expect song_fx 1
+# FX held on a song: page 1 the song's own keys, the last key JAM's TIME page
+press FX
+wait 400
+expect trk_spg 1
+key 1 down
+wait 300
+shot fxs_song.png
+expect song_sfx 1
+key 1 up
+wait 100
+key 25 down
+wait 80
+key 25 up
+wait 300
+expect trk_spg 0
+shot fxs_time.png
+release FX
+wait 300
+expect ui_overlap 0

@@ -1,0 +1,12 @@
+{
+  "displayname": "XORBIT",
+  "author": "soggywaffleplate",
+  "what": "Bytebeat synth for the FM-1: play math codes on the keys, jam live with tricks, chop up songs. Type your own codes, run dollchan songs. Sequencer, live REC, step-by-step lessons, color visuals that move with the sound. 30+ presets, arpeggiator, envelope and drift.",
+  "kinds": [
+    "synth"
+  ],
+  "image": "app/docs/img/xorbit.png",
+  "color": "#0075ff",
+  "sounds": "none",
+  "verify": ""
+}

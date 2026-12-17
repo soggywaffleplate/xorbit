@@ -1,0 +1,104 @@
+# 0.2.97 (the user: the tricks were dull, x4 away from HALF / DOUBLE): two pages grouped as the black keys are, the
+# last key flips; page 2's new tricks: CRUSH crushes, DROP silences a bar then comes back, RISER speeds up each beat;
+# a tap latches, held the trick lasts only while held
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 300
+expect live_page 0
+key 5 down
+wait 60
+key 5 up
+wait 50
+expect live_fx 4
+key 5 down
+wait 60
+key 5 up
+wait 50
+expect live_fx 0
+key 25 down
+wait 60
+key 25 up
+wait 100
+expect live_page 1
+expect ui_overlap 0
+shot jamtricks_p2.png
+key 8 down
+wait 60
+key 8 up
+wait 50
+expect v_crush 5
+key 8 down
+wait 60
+key 8 up
+wait 50
+expect v_crush 0
+key 17 down
+wait 60
+key 17 up
+wait 100
+expect v_duck 100
+wait 2200
+expect live_fx 0
+expect v_duck 0
+key 3 down
+wait 60
+key 3 up
+wait 1100
+expect v_skip >3
+key 3 down
+wait 60
+key 3 up
+wait 50
+expect live_fx 0
+key 3 down
+wait 500
+expect live_fx 2048
+key 3 up
+wait 50
+expect live_fx 0
+key 25 down
+wait 60
+key 25 up
+wait 100
+expect live_page 2
+expect ui_overlap 0
+shot jamtricks_p3.png
+expect fa_print 0
+key 10 down
+wait 60
+key 10 up
+wait 300
+expect fa_print 0
+key 13 down
+wait 60
+key 13 up
+wait 300
+expect fa_print 0
+key 25 down
+wait 60
+key 25 up
+wait 100
+expect live_page 0
+# 0.2.98 (the user: REPEAT / STUTTER skipped to where it would have been): on from the place heard
+key 13 down
+wait 60
+key 13 up
+wait 1500
+expect v_loop 6
+key 13 down
+wait 60
+key 13 up
+wait 30
+expect v_lgap <3
+key 15 down
+wait 60
+key 15 up
+wait 50
+expect v_loop 2
+key 15 down
+wait 60
+key 15 up
+wait 50
+shot jamtricks_p1.png

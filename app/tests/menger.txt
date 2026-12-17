@@ -1,0 +1,14 @@
+wait 500
+shot M1.png
+wait 350
+shot M2.png
+wait 350
+shot M3.png
+wait 300
+shot M4.png
+wait 750
+shot M5.png
+wait 750
+shot M6.png
+wait 800
+shot M7.png

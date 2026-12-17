@@ -1,0 +1,533 @@
+XORBIT for the FM1 - the full manual
+Bytebeat on the FM1: a bytebeat synth, plus a sequencer made for it.
+
+INSTALL
+  1. Hold REC while switching the FM1 on (download mode), USB to the PC, open M-Flasher.
+  2. First time: "Back up the whole flash", and copy the backup somewhere safe too.
+  3. Install xorbit-VERSION.fwsc.
+  Back to another firmware: hold REC at power-on again, install its .fwsc (or restore the backup).
+  Your saved slots, songs, settings and pattern are kept when you install a newer
+  XORBIT; the sound on screen starts fresh, so save it first.
+  Changes are kept by themselves a few seconds after the last one (with nothing
+  playing).
+
+LESSONS (new here? start with these)
+  26 short lessons walk you through XORBIT: a card says what to press (it sits
+  where it covers nothing the step needs; the button or black key it names
+  blinks on the FM1 and is outlined on screen); its button turns green when you have
+  done it, then the next step shows. In the two bytebeat lessons the key to type next blinks on the
+  FM1, and only the keyboard and HOME work. The
+  last card: OCT+ the next lesson, OCT- the list. A first start asks once
+  (OCT+ start, HOME later).
+  OCT- + OCT+ together, anywhere: the list (SELECT or PRESET picks, OCT+ starts,
+  HOME closes; done lessons get a tick). During a lesson the list can also go
+  back to it, skip a step, or stop the lesson (OCT- stops it too).
+  After some steps the card says what you just did: OCT+ goes on (NEXT).
+  A lesson plays on a practice copy: your sound and pattern are put aside and
+  come back when it ends; nothing a lesson changes is saved.
+  The lessons: PLAY, CHANGE THE SOUND, PRESETS, A, B AND PICTURES, FUNCTION, TYPE A CODE,
+  BYTEBEAT BASICS (from t to your first code: * &t>> |t>>, undo), BYTEBEAT ADVANCED (a
+  melody, its tempo and length, a rhythm over it, ^ | &, brackets, %; it opens in the keyboard),
+  BYTEBEAT ADVANCED 2 (< - << ^ % in ready-made codes, then the words: random() sin( PI in a
+  song's code), ENVELOPE, PLUCKS AND PADS, ARP AND DRIFT (with HOLD and ONE-KEY),
+  TIME AND SYNC, RECORD A LOOP (QUANTIZE, LENGTH, BPM, REPLACE / OVER), STEP SEQUENCER (the
+  two views, a step's note and its locks), SEQUENCER TUNES (a tune from an empty pattern:
+  notes, RATCHET, CHANCE, SPEED, COPY / PASTE, UNDO / REDO, a step's own sound, SWING,
+  32 steps, the SEQ MENU), SONGS, PLAY A SONG (PLAY, SELECT, its black keys, the tricks with FX held
+  or pinned, its knobs, its EDIT page), YOUR OWN SONGS (the paste page), SAVE AND LOAD, JAM MODE,
+  JAM TRICKS (every black key, what it does),
+  JAM PAGES (every JAM tab, FX TIME / ENV / ARP / LFO, each K knob used), A SONG IN JAM
+  (PLAY, the song's beat, a loop on it, the tricks, the SONG set, FOLLOW, CHOP, CHOP REC,
+  REPLACE / OVER), TRICKS IN FULL (HOME + FX: JAM's tricks pinned on a code or a song), SETTINGS.
+  Also in SETTINGS > SYSTEM > LESSONS.
+
+JAM MODE (hold GLO, or SETTINGS > PLAY > MODE): one screen, nothing to hold, it plays by itself
+  The screen: the bar (JAM, the side, the sound and its number, BPM or PLAY / REC
+  and the step), the code going by, A's lane above a line and B's below it with
+  the play line sweeping and the note, the five sets as tabs (the open one filled),
+  K1-K4's values, the lights row (SYNC, TIME, ENV, ARP, DRIFT: lit while on), and at
+  the bottom the FM1's keys: the 11 tricks on
+  the black keys (lit: on; MUTE A / B in A's and B's colours), the white keys under
+  them (the one you press glows white, the note playing in the side's colour).
+  SETTINGS > VISUALS > JAM LOOK: DIAG + WAVE (the default: each code's diagram, a column
+  a step, its samples bright as their value, swept by the play line, with its waveform
+  over it, moving with the sound), DIAGRAM, WAVE (the waveforms alone) or LED (how loud
+  it really is, A up, B down, scrolling).
+  SETTINGS > VISUALS > KEY NAMES: ON (the default) shows a black key's name and what it
+  does when you hold it for a moment (a quick tap shows nothing); OFF never.
+  EDIT      the keyboard (on a song's side: the SONG set, below)
+  HOME + PRESET  (hold HOME, turn PRESET once) the presets menu, as in FULL mode; it
+            stays open after you let go; HOME closes it
+  PLAY      with a loop or a song: pauses / plays all of it (the loop, the song, the jam sound);
+            with neither: the jam sound (the note that plays by itself) on / off. Held: clear the loop
+  SEQ       play / pause your loop (PLAY and SEQ both off: silence). Held + SELECT: the BPM, from
+            any tab. Held: the loop
+            1 BAR / 2 BARS. (FULL's step editor stays in FULL)
+  WHITE KEY the note the jam sound plays; with the loop running or REC on: notes,
+            played and recorded
+  SELECT    PITCH (a semitone a click). Hold FX for SYNC: the rhythm on the BPM
+  SEL       held: DICE, K1-K4 to new numbers that sound
+  PRESET    the next / last code at once: first JAM's bank (19 classic bytebeats by their
+            makers, K1-K4 on the numbers that shape them), then PAD LEAD BASS DRUM FX, MINE
+  ALGO      the A-B blend
+  HOME      what the knobs move: A, B, or A+B (both: PRESET loads the code on both)
+  K1-K4     CODE: the code's 4 best numbers (SEL: the next 4, then the signs). The tabs
+            CODE  FX  ENV  ARP  LFO show what K1-K4 do now (lit): its button opens each
+  FX        tap: TIME (K1 SKIP, K2 RATE, K3 LOOP, K4 FILTER, 1 % a click; SELECT BPM);
+            held: SYNC on / off
+  ENV       tap: ENVELOPE (attack, decay, sustain, release); held: on / off
+  ARP       tap: ARP (pattern, rate, octaves, gate); held: on / off
+  LFO       tap: LFO (drift: what, when, how far, home); held: on / off
+            (the same button again, or SEL: back to CODE)
+  BLACK KEYS the tricks, in three pages grouped as the black keys are (they glow;
+            lit while on). A tap turns one on, again off; held, it lasts only while
+            held. The last black key goes to the next page (its number shows 1, 2, 3).
+            PAGE 1, TIME: HALF  DOUBLE  X4 | REVERSE  FREEZE | REPEAT (the last bar
+              looped)  STUTTER (choppy: 1/4 beat with gaps)  ROLL (a drum roll:
+              1/4, 1/8, 1/16, 1/32) | MUTE A  MUTE B.
+              When a loop ends the rhythm goes on from where you were
+            PAGE 2, FX: TAPE STOP (slows to a stop)  RISER (faster each beat)  SCRATCH
+              (back and forth) | CRUSH (fewer bits)  FILTER (a sweep) | CHOP (off / on each 1/8)
+              GLITCH (jumps around)  DROP (silent a bar, then back) | RESET (t = 0)
+              DICE (new numbers for K1-K4)
+            PAGE 3, MAKE (as FUNCTION's, on the side HOME picked: A, B or both):
+              TWEAK  RHYTHM  PITCH | WILD  NEW (a new code on the beat, from JAM's
+              own) | UNDO  REDO  BACK | A  B
+            LOOP (while the loop plays it comes first, the last key NEXT goes LOOP >
+              TIME > FX > MAKE): TRANSPOSE (on: a white key
+              moves the whole loop, its own key glows)  OCT-  OCT+ | HALF  DOUBLE
+              (its length) | SHIFT <  SHIFT >  MUTE (its notes silent) | UNDO  CLEAR
+            Hold a black key a moment: its name and what it does show over it (VISUALS > KEY NAMES). EDIT in JAM: the keyboard. SEL while recording undoes pass by pass.
+            A song into JAM: hold EDIT + turn PRESET: the songs, onto the side in front (A+B: A);
+            a plain PRESET turn puts a code back. One song at a time: with a song on the
+            other side it says ONE SONG IN JAM; two songs from FULL: B becomes a code.
+            A SONG IN JAM (one side a song): it plays as the backing as JAM opens, PLAY pauses /
+            plays it, its lane shows it as it is heard. EDIT on its side (or A+B): the SONG set
+            (EDIT:< CODE at the left): K1 KEYS PLAY (your code on the white keys) / CHOP (a
+            white key jumps to its sixteenth of the song, held a moment it stutters there),
+            K2 FOLLOW (your code pumps on the song's beat, the song dips while you play),
+            K3 SYNC (on: the song's BPM is found from its sound in a few seconds, the bar
+            shows it, the loop and the beat stay on the song's; off, or turning the BPM:
+            your own BPM), K4 the song's VOLUME. EDIT again: back.
+            In JAM the A-B slider is a crossfader: in the middle the song and the code are
+            both whole, toward one end the other fades out; adding a song puts it in the
+            middle.
+            The black keys' tricks act on the song too: REVERSE, HALF / TAPE STOP, DOUBLE / X4 /
+            RISER, REPEAT / STUTTER / FREEZE / ROLL, CRUSH, FILTER, its MUTE, DROP, CHOP; RESET
+            starts it over. A timing trick over (the speeds, REVERSE, the repeats, SCRATCH),
+            the song goes on where it would have been, on the beat. REC on the song's
+            side records the code on the other side.
+  REC       tap: loop what you play: the beat starts, the keys you play are recorded and
+            loop, and so are the black keys' tricks (turned on / off, RESET) on their
+            step; tap again to stop adding (it keeps playing), again to add more.
+            SEL while recording: undo what you just added (the notes and tricks of
+            the last pass that added any).
+            Hold REC + turn SELECT: QUANTIZE: 1/16 (notes snap to the steps), 1/32, OFF
+            (as you played them); REC let go after starts no new loop.
+            Held: a new loop (JAM's cleared). JAM has its own loop, empty at power-on:
+            your FULL pattern is kept and comes back when you go to FULL.
+            K1-K4 and PRESET stay the sound while it records
+  SAVE / EDIT + a white key: as in FULL. A song plays in JAM too (A SONG IN JAM above).
+
+KNOBS
+  ALGO      A-B blend (middle = both)
+  SELECT    SPEED (x1/4 .. x4)
+  PRESET    the presets menu: try the next sound or song (you hear it, the keys
+            play it); K4 keeps it (the menu stays open); tap HOME to close it (a
+            sound not applied goes back). In FUNCTION: TONE (SOFT - CLEAN - CRUSH)
+  K1-K4     the sound's 4 best numbers (bright in the code line): every click a new
+            sound, never silent. Every number and sign: tap SEL (4 at a time,
+            then the signs, then the 4 best again), or in FUNCTION (tap EDIT).
+            While the sequencer runs they do what LIVE REC's KNOBS DO says
+
+TAP
+  HOME  home: closes any page or menu  SEL   next 4 numbers / signs (main screen, FUNCTION)
+        (HOME held: A / B, anywhere but JAM, where a tap picks A, B or A+B)
+  EDIT  FUNCTION; again: closed         FX    TIME (skip, rate, loop, filter,
+        (hold EDIT: the keyboard)             KEYS / SYNC); again: closed
+  GLO   SETTINGS                        ENV   envelope (PRESET there: glide)
+  SEQ   the sequencer                   LFO   the DRIFT page; again: closed
+  ARP   the ARP page; again: closed     OCT-  OCT+  octave
+  PLAY  sequencer start / stop (hold: clear the pattern)
+  REC   tap: record on top (the keys go in), again: recording off
+        hold, let go: a fresh take (the pattern cleared). Hold + K1 KNOBS DO, K2 QUANTIZE,
+        K3 LENGTH (1-32), K4 BPM (turning: no fresh take)
+
+LIVE REC (tap REC on the main screen): the top shows STEP 5 / 16, the beat (4 dots),
+  BAR 1/2, and the steps as pads (two rows of 8, the note in each; 17-32 when it
+  plays there).
+  QUANTIZE  how much your timing is tidied. A step is a 16th note (4 steps a beat).
+            1/16: each note snaps to the nearest step, and a held note to whole steps
+            1/32: to the nearest half step (start and end)
+            OFF: exactly what you played: every press and release at its own
+            time, as many notes as you like (not in the 16 / 32 steps). The
+            pads become a line of the loop, each note a bar as long as you held
+            it. A key you hold while recording is heard, not cut. Hold REC for
+            a fresh take; HOLD PLAY clears it with the pattern.
+  KNOBS DO  what K1-K4 do while the sequencer plays or records:
+            AUTO      the default: the sound while it plays, SETTINGS (below) while
+                      it records
+            SOUND     they change the sound, as on the home screen
+            SETTINGS  K1 QUANTIZE, K2 LENGTH, K3 BPM, K4 RECORD: REPLACE (its
+                      default: while REC is on, the notes under what you
+                      play now go: while a key is held and a step after you
+                      let go; the rest of the take stays) or OVER (notes add up on the take). At 1/16
+                      and 1/32 a step holds one note: playing it replaces it
+            STEP      a turn is kept on the step playing (that step plays the
+                      code with that number; the others stay as they were).
+                      Only a step with a note: an empty one says NO NOTE ON
+                      THIS STEP; not with QUANTIZE OFF (its notes are no steps)
+  ARP is heard while you record, but the keys you hold go in, not the
+  arpeggio: the pattern plays them back as held notes (ARP off for that).
+  A QUANTIZE OFF take shows on the OFF line only; at 1/16 / 1/32 it still
+  plays. The SEQ page says + A TAKE OF n NOTES; its CLEAR key with no step
+  held clears the take (hold PLAY clears everything).
+  COUNT-IN: a note played just before the 1 starts the take on step 1.
+
+ENVELOPE (tap ENV): the sound's shape over a note
+  K1 ATTACK  K2 DECAY  K3 SUSTAIN  K4 RELEASE
+  PRESET     GLIDE (0 = off; hold a key, play another)
+  HOLD ENV anywhere: the envelope on / off.  Hold SEL: the 4 K knobs reset
+
+TIME (tap FX): the rhythm, apart from the pitch
+  K1 SKIP    the rhythm x1 .. x8, or backwards (-x1 .. -x8)
+  K2 RATE    slower, down to FROZEN (one cycle: a tone)
+  K3 LOOP    hold the slice playing: 1/32 .. 2 BARS (KEYS: in cycles)
+  K4 FILTER  low-pass (OPEN = off)
+  PRESET     KEYS: as ever, a higher key plays the rhythm faster
+             SYNC: the rhythm runs on the BPM (the sequencer's), the keys
+             only change the pitch (3 octaves under KEYS: middle C plays the
+             code at about its own speed); with the sequencer running it follows
+             the pattern. Kept with the sound (and in saved slots)
+  SELECT     BPM            SEL  the rhythm back to its start (hold: the 4 K knobs reset)
+  HOLD FX anywhere: SYNC on / off (FX glows while SYNC is on)
+  JAM'S TRICKS IN FULL, on a code or a song: hold FX a moment and the tricks sit on the
+  black keys while FX is held (the screen moves up over them); HOME + FX pins them (FX lit)
+  till HOME + FX again. On a song page 1 is the song's own keys (REVERSE .. MUTE), the last
+  black key turns to JAM's TIME tricks, then FX, then back. DICE and GLITCH are not on songs.
+  They stay in FULL: entering JAM ends them, and JAM starts without FULL's DRIFT,
+  envelopes, TIME effects and ARP (they come back when you leave JAM).
+
+ARP (tap ARP): the keys held play in turn
+  K1 PATTERN  UP, DOWN, UP-DOWN, RANDOM, PLAYED (the order you pressed)
+  K2 RATE     1/2 .. 1/32T of the BPM (it keeps time with the sequencer)
+  K3 OCTAVES  1 .. 3 (the chord again an octave up)
+  K4 GATE     how long each note sounds, 10 .. 100 %
+  PRESET      on / off       SELECT  BPM      SEL  HOLD (it plays on when
+              you let go; a new chord after letting go replaces it)
+  ONE-KEY     hold a chord, then hold ARP and press REC: it is saved, and any one
+              key now plays that arp from itself (C E G saved, G plays G B D).
+              ARP + REC with no key held turns ONE-KEY off / on.
+  The page shows the notes on a small keyboard (the one playing white), the
+  steps under it, the knobs as panels.
+  HOLD ARP anywhere: on / off (ARP glows while it is on). Hold SEL: the 4 K knobs reset
+
+DRIFT (tap LFO): the code changes by itself on the beat while it plays
+  K1 WHAT     PICKS (the 4 on the main K1-K4), RHYTHM (after << >>), ALL, SIGNS
+  K2 WHEN     1/4 beat .. 4 bars of the BPM
+  K3 HOW FAR  NUDGE, NORMAL, BIG, WILD
+  K4 HOME     how often it comes back to your code (0 %: it wanders off; 100 %:
+              every other change goes home)
+  PRESET      OFF / WANDER / SWEEP (SWEEP: WHAT's first number up and back)
+  SEL         KEEP: the code now becomes home      hold SEL: the 4 K knobs reset
+  SELECT      BPM.  HOLD LFO anywhere: on / off (LFO glows while it is on)
+  Locked numbers never drift. Home is your last edit of the code.
+  The page: EVERY (how often) in its header; a lane for each of the 2 numbers that
+  moved last (where it went step by step, home dashed, the side's own); NEXT MOVE
+  counting down.
+
+HOLD
+  HOME                       sound A / B, on every screen (a page stays open;
+                             HOME lit = B)
+  HOME + SELECT              sound picture / color image
+  HOME + PRESET              color image palette
+  SAVE + white key           save the sound to that slot (the 16 slots show)
+  EDIT                       the keyboard (let go when the bar is full)
+  EDIT held + a black key:   that FUNCTION now (the keys stay at the foot till
+                             you let go; not in FUNCTION or the sequencer)
+  EDIT + white key           load that slot at once (A and B)
+  SEL  + nudge a K knob      lock that number (the dice leave it)
+  SEL  on ENV / TIME / ARP / DRIFT: those 4 K knobs back to their start
+  ENV  + PRESET              GLIDE, anywhere (0 = off; hold a key, play another)
+  ENV  (nothing else)        the envelope on / off (off: the original hard gate;
+                             your settings kept; ENV glows while yours is on)
+  LFO  (nothing else)        DRIFT on / off (codes only)
+  ARP  + PRESET / SELECT     arp pattern / rate
+  ARP  (nothing else)        arp on / off
+  FX   (nothing else)        SYNC on / off (codes only: on a song's screen a
+                             tap of FX is the song's view)
+  Holding a button with more than one job shows a panel of its jobs: lit
+  first what a tap does, then from 0.6 s (the bar full) what letting go does;
+  the combos under it. A song's screen lists only what works on a song.
+
+FUNCTION (tap EDIT, EDIT lit), the black keys (their symbols on tiles over each key, as JAM's;
+  hold one and its name and what it does show over it):
+  TWEAK RHYTHM PITCH | WILD RANDOM | UNDO REDO BACK | A B | BIG
+  K1-K4 every number, 4 at a time, SEL the next 4, then the signs
+  UNDO also takes back DRIFT, a few changes at a time; it always gets back
+  to the sound from before the drift started
+
+KEYBOARD (hold EDIT): the keys sit at the bottom of the screen and show what
+  they type; one thin row over them names the K knobs. Four pages, OCT- / OCT+
+  turn them (FX the next one too), the top right says which:
+    CODE   black >> << & | ^ * + - % / ~   white t 0-9 ( ) ? :  DL (delete)
+    SIGNS  black < > = == ! , . [ ] ; =>   white x y a b c s i n { } ' " >=
+           SPACE  NEW LINE  DL
+    WORDS  16 words on the white keys, listed over the code with their numbers
+           (a white key puts its word in); black 1 = MATH (sin( cos( abs(
+           floor( sqrt( pow( ...), black 2 = FOR SONGS (charCodeAt( length =>
+           return for( if( ...)
+    ABC    white a-p, black q-z and _
+  K1 MOVE the cursor, K2 DELETE (turn left: the letter before the cursor,
+  right: the one after it), K3 UNDO (left) / REDO (right), K4 NUMBER (the
+  number at the cursor up / down). PRESET a word at a time, SELECT a line on a
+  song's text (on a code: the SPEED, as everywhere). SEL: the cursor to the start / the end (hold: clear). The top says
+  PLAYS (or ERROR) and the letters. It plays as soon as the code reads. PLAY plays your code on C4 while you type (again: stops); held: clears the pattern. Tap
+  EDIT = closed. OCT- + OCT+ together still open the lessons.
+  A code reads as C, JavaScript and dollchan read it: * / % before + -, then
+  << >>, then <, &, ^, | (a famous one-liner sounds as it does online), and a
+  minus in front works (t*-3, -t&255). Codes saved by early test builds got
+  brackets once, so they sound as they did.
+
+SEQUENCER (SEQ): two views, SEL flips them: the PIANO ROLL (the steps as bars by
+  pitch, held notes long, a ratchet split, the play head a line, the step picked
+  framed) and STEPS (the 16 as 4 x 4 pads, the step's card at the right: NOTE, A / B,
+  RATCHET, CHANCE, JUMP, SPEED, SOUND). The black keys: their symbols on tiles.
+  The 16 white keys are the steps (a quick tap = on / off; held,
+  the pad fills, and once full the step is selected: letting go keeps it as it
+  is). Up to 32 steps: OCT- shows steps 1-16, OCT+ 17-32. SAVE + a white key
+  saves there too.
+  nothing held:  K1 BPM, K2 SWING, K3 MUTATE, K4 LENGTH
+  a step held:   K1-K4 its code locks (its own numbers), ALGO its A / B,
+                 SELECT its note, PRESET its own sound (below)
+  ITS OWN SOUND: hold one or more steps and turn PRESET: every code preset by
+    kind (OWN SOUND first: the main code; your MINE slots last), the one picked
+    with its wave and its code; each plays on the step's note as you turn.
+    Then ALGO jumps a kind. Let go: the held steps keep it. A step with its own
+    sound plays it alone (the A-B blend is not used on it); its pad shows the
+    sound's first letters. The main code and the keys stay as they are.
+  black keys:    RATCHET CHANCE JUMP | COPY PASTE | SPEED CLEAR RANDOM |
+                 UNDO REDO | TAP (RATCHET to SPEED and CLEAR: the step held or
+                 the last one)
+                 (CLEAR with no step held and a QUANTIZE OFF take: the take)
+                 UNDO / REDO: the pattern's last 4 changes (a run of knob turns
+                 is one). RATCHET, CHANCE, JUMP or SPEED held half a second:
+                 the step's value back to its start. A black key held: its name
+                 and what it does over it.
+  Hold SEQ: the SEQ MENU (ALGO the row, SELECT the tab, PRESET or K1-K4 change
+    it; a tap of SEQ or GLO goes back). PLAY: BPM, CLOCK (BPM, or the code's
+    t), SWING, LENGTH, COUNT-IN, METRONOME, MIDI CLOCK. PATTERN: SHIFT (a step
+    later / earlier), DOUBLE (1-16 onto 17-32), REVERSE, RANDOM (how full),
+    RANDOM NOTES (its scale), MUTATE, CLEAR ALL; UNDO brings any of them back.
+  The pattern is saved when the sequencer stops (not while it plays: a save
+  cuts the sound for a moment).
+  Fastest: on the main screen press REC and play the keys (LIVE REC above).
+  A key held over several steps keeps its note held over them (a bar through
+  those steps on the SEQ page); a tap stays one step; the next note cuts it.
+
+SONGS: whole bytebeat songs, dollchan's JavaScript
+  THE PRESETS MENU (PRESET): two tabs (SELECT right: SONGS, left: CODES): CODES
+  (the codes; ALGO the CATEGORY: PAD LEAD BASS DRUM FX JAM MINE; JAM: JAM mode's own
+  sounds) and SONGS (the one
+  picked big with who made it, its rate, its loop; ALGO the kind: BYTE
+  (Bytebeat), SIGNED (Signed Bytebeat), FLOAT (Floatbeat), FUNC (Funcbeat) (the
+  one picked spelled out: BYTEBEAT, SIGNEDBEAT, FLOATBEAT, FUNCBEAT), and
+  MINE: songs you sent from the paste page, with their kind shown).
+  TRY, THEN APPLY: turning PRESET tries the next one on the sound you are on (HOME:
+  A or B): you hear it at once and the keys play it. Turn K4 to apply it (APPLY
+  shows ON A / ON B; the menu stays open). Tap HOME to close the menu (a song or the sequencer goes
+  on as it was); a sound not applied goes back (NOT APPLIED). PLAY/STOP starts
+  and stops as anywhere; the menu stays. The
+  menu closes by itself a while after it was last touched; GLO opens SETTINGS and GLO again comes back to it,
+  OCT- / OCT+ still work, HOME held switches A / B (a try not applied on the side
+  left goes back; the menu then tries on the other side), the other buttons wait until it is closed.
+  K1 the A-B blend (a red line says when your sound can't be heard: turn K1).
+  K2 AUTO ADD: ON applies every pick at once, no K4 (APPLY greyed); kept.
+  K3 AUTO PLAY (codes): OFF, ARPEGGIO or HOLD NOTE: the menu plays the sound by
+  itself while you browse (greyed, SEQUENCER ON, while the sequencer runs);
+  kept. On SONGS K3 is AUTO PLAY OFF / ON: the song you try plays
+  at once.
+  A pasted song's LOOP, RATE and MODE are on its own screen (K4 RATE; TAP FX:
+  K2 LOOP, K3 MODE). What you keep decides: a song makes that sound (A or B) a
+  song, a code makes it a code.
+  Built in (the menu's order): BYTE: SQUARE TECHNOLOGY, SAPPHIRE EYES, MEOWING
+  CAT, LEVAN POLKA, NOTITLE NO2, PLEASURE TO PASO, ANDROID, PYRAMID DUNGEON
+  REMIX, AM BLUE, C0D3R4V3, SIMPLE STEP SEQUENCER, GRANDDAD, VL-TONE ROCK 1, HI.
+  SIGNED: UNREAL SUPER HERO 3, WE LIKE TO PARTY!, SPACE CRITTERS, AMEN BREAK,
+  300B INFORMATION THEORY. FLOAT: SINEWAVE MELODY, HARD BUT THERE'S NO CORE,
+  UWA!!, DRONE, I THINK SHE'D RATHER SLEEP, SINUS WAVEWRAPPER JUMPSCARE,
+  INTERESTING PATTERNS, CHECKERED PATTERN. FUNC:
+  GENERIC FUNCBEAT, SUBWAH, BASIC POLYRHYTHM MACHINE, YAY!. PASTE 1-4 the ones
+  you sent. Some songs open in their own view, zoom and speed (HI: POINTS at
+  1/16X; INTERESTING PATTERNS: DIAGRAM at 1/64X, SPEED 1/2; CHECKERED PATTERN:
+  DIAGRAM at 1/64X; SUBWAH: COMBINED at 1/256X); the next song without its own
+  goes back to yours.
+
+WHICH DOLLCHAN SONGS PLAY ON THE FM1
+  Bytebeat, Signed Bytebeat, Floatbeat and Funcbeat all play. The paste page
+  checks every song with the FM1's own song engine before you send it and says
+  if it will not play, and why. What does not fit:
+  - Songs that keep very big lists from sample to sample: a song's lists have
+    about 30 KB on the FM1, less for a long code (big number lists take 2 bytes
+    a number), so echoes and delay lines up to about 14,000 numbers in all
+    play; bigger do not. SONG INFO FULL shows what a song's lists use and its
+    room: MEM 24/30 KB (0 when it keeps no lists).
+  - Some JavaScript the FM1's engine does not have yet (methods called by a
+    name in a variable: a[P](x), and others): the paste page says so (a missing
+    method may only show when it plays: USES WHAT THE FM1 DOES NOT HAVE).
+  - Very long songs: the FM1 reads about 1,000 names, numbers and signs in a
+    song (about 1.5 to 2 KB of packed code; spaces and comments do not count,
+    3829 characters in all at most). More says TOO LONG.
+  - A loop that runs more than about 8,000 times for one sample (a table built
+    at t = 0 too) stops there: A LOOP TOO LONG FOR THE FM1.
+  - Characters that are not plain ASCII (a tune written in a string of such
+    characters): the paste page says which one; in a comment just delete it.
+  - Songs too heavy for the FM1: a song that keeps running state (counters,
+    envelopes, echoes) must make every sample on one core (the second core
+    makes it alone, CPU CORE 2X); a heavy one plays slower and low. Songs
+    without it get rougher QUALITY instead and keep their speed. Tip for a
+    heavy song: a lower sample rate written into the song (its sr, or its
+    counters stepping more a sample) plays the same music with less work:
+    UWA!! (7000), SINEWAVE MELODY (6000) and C0D3R4V3 (16000) are built in that way.
+  - Songs that count for themselves (SINEWAVE MELODY: its tune steps on each
+    sample made, not on t) play on their own: the white keys, SELECT seek,
+    SPEED and the stutter move the clock, not the music (SEL starts it over).
+  - The FM1 works in 32-bit numbers: songs that use huge numbers (sin of a
+    number in the billions, t*t*14) sound a little different in those parts.
+  On the FM1 itself: a song that cannot be read says SONG ERROR and what it
+  cannot read (CAN'T READ: ..., UNKNOWN: NAME()); one that fails while playing
+  says TOO BIG FOR THE FM1 (or what it uses that the FM1 does not have).
+  SONG MODE: when the sound you are on is a song, its screen is the home screen:
+  the title and maker in the top bar, time and T, the CPU line, the scope, its
+  code scrolling, the four knobs.
+    PLAY play / pause   hold PLAY: stop, back to the start (the song only: on a
+      code side PLAY runs the sequencer, as always; SEQ on the song screen
+      while it runs)
+    PRESET the presets menu on SONGS (the next song plays at once; K4 applies it)
+    HOME held: the other sound (A / B)        SEL back to the start
+    SEL held: K1 SPEED, K2 LOOP, K3 RATE, K4 VOLUME back to their start (1, ITS
+      OWN, the rate the song came with, 100 %); in the FX view ZOOM and QUALITY;
+      the song itself goes on
+    RATE (K4 here): the usual rates
+      and the song's own (shown as e.g. 38000 OWN) when it is none of them
+    WHITE KEYS: 16 places in the song (its loop split in 16): a tap jumps there,
+      held a moment it stutters that place (the clock stays there; let go and
+      the song goes on from where it played); the lit key shows where it plays
+    BLACK KEYS: 1 REVERSE, 2 HALF SPEED, 3 DOUBLE SPEED, 4 REPEAT (held),
+      5 STUTTER: a tap shows the lengths (1, 1/2, 1/4, 1/8, 1/16 of a place) and
+      their time; tapping again picks the next. 6 CRUSH, 7 FILTER, 8 MUTE
+      (held), 9 A, 10 B, 11 the key row kept on / away.
+      THE KEY ROW: the black keys as symbols over the code line while you use
+      them (and 3 seconds after), or always with key 11: the held one lit, its
+      name, the stutter length.
+    SELECT seek (a second a turn)
+    A song with an end (SQUARE TECHNOLOGY) stops there: ENDED; PLAY starts it
+      over. (Its last half minute is nearly silent: the scope shows that
+      as one solid band, as dollchan does.)
+    ZOOM 4X .. 1/256X, named as dollchan's (its scope, swept; its look:
+      SETTINGS > VISUALS > SONG VIEW: COMBINED, DIAGRAM, WAVEFORM, POINTS).
+      Each view keeps its own zoom: DIAGRAM 1/16X, WAVEFORM 1/2X, POINTS 1/32X
+      first; COMBINED its diagram at 1/16X (K1 moves it), its waveform about
+      the same stretch of time on every song (1/2X at 44.1 / 48 kHz, closer on
+      songs with a lower rate, 4X at 6000-8000).
+    QUALITY: AUTO (rougher only when the FM1 can't keep up), FULL, 1/2 ..
+      1/16: a new sample every 2nd .. 16th, held between (dollchan's sample
+      rate divisor; lo-fi on purpose). It goes rougher still if the song is too
+      heavy, never finer. A pasted song keeps it; a built-in one starts on AUTO.
+      A song that keeps lists (UNREAL SUPER HERO 3, UWA!!) makes every sample:
+      FULL, it can't be set (turning says FULL: IT KEEPS LISTS).
+    The song screen's K1-K4: K1 SPEED (backwards too), K2 LOOP (ITS OWN / AUTO,
+      3-48 S, OFF), K3 RATE, K4 VOLUME (10-200 %, every song). A pasted song keeps
+      LOOP and MODE; a built-in one goes back to its own when another song is picked.
+    TAP FX: the view on the K knobs (TAP FX again: back): K1 VIEW (the same as
+      SETTINGS > VISUALS > SONG VIEW), K2 ZOOM, K3 QUALITY (below), K4 MODE (BYTE /
+      SIGNED / FLOAT; a funcbeat stays FUNC). EDIT: all of the song's settings.
+    SONG INFO (SETTINGS > VISUALS > SONG INFO): OFF, SIMPLE (CPU %, quality, 2X
+    for two cores), NORMAL (the default: a CPU meter, QUALITY, the cores), FULL
+    (also CPU %, DROPS (red while they come), the time a
+    sample in ms, SLOWED %, LEFT ONLY). In OFF, SIMPLE and NORMAL an orange
+    warning (TOO HEAVY: SLOWED TO 70 %, DROPS 3) shows when it struggles; FULL
+    shows it in its own lines. Turning SONG INFO in SETTINGS shows it at the top
+    for a few seconds.
+    QUALITY: the FM1 is much slower than a computer: when it cannot make every
+    sample in time it makes every 2nd (1/2), 3rd (1/3)... the tempo kept,
+    picked when the song loads. FULL = every sample. Songs that keep a running
+    total (GRANDDAD) take a bigger share of the FM1 to make every sample, and skip
+    only if they must. Past 1/16 it plays slower (SLOWED TO 70 %). DROPS = short
+    gaps where the sound ran out.
+    Heavy stereo songs (SAPPHIRE EYES) make only their left channel (LEFT ONLY
+    on FULL): half the work; the FM1 plays one channel anyway.
+    Long play: the FM1's numbers keep 7 digits (a computer's 16), so a song's
+    maths goes wrong after a few minutes. The built-in songs that repeat go back
+    one repeat on a note change before that (the clock counts on): they play
+    forever. Your songs do the same with their LOOP (AUTO, or the seconds you
+    set); OFF keeps counting.
+  SETTINGS > SONGS > CPU CORE: 2X has both of the FM1's cores make a song (the
+  second one keeps working while the screen draws): more than twice the
+  power, a finer QUALITY for heavy songs (2 CORES on the SONG
+  INFO line). It sets after a reboot: when you change it a panel says so, and
+  turning K2, K3 or K4 restarts the FM1 now (your sounds and settings are
+  kept); set it back and nothing changes; or it sets at the next power-on.
+  Songs that keep a running total stay on one core. 2X by default; if a unit's
+  second core misbehaves it is switched off by itself (1X then).
+  ALGO blends it with the other sound, so you can play your codes over it;
+  SETTINGS > SONGS > SONG: ALONE lets it play alone. Hold EDIT: the keyboard on
+  the song's whole text; it plays as soon as it reads; closing keeps your edit in
+  a PASTE slot (3829 characters at most: CODE FULL). If what you leave does not
+  read (or is empty) it says NOT SAVED: OLD CODE BACK and the saved code is in
+  the keyboard again.
+  Tap EDIT on a song: its own page. ALGO moves through LOOP, RATE, MODE,
+  QUALITY, SPEED, VOLUME, VIEW, ZOOM, OPENS IN (the view, zoom and speed it opens
+  with; a built-in song's own are fixed), SONG INFO, TIMELINE and VIEW CODE;
+  PRESET changes the row; EDIT closes it.
+  The dice and the K-knob picks are for codes only.
+  BACK UP YOUR SOUNDS: the paste page's BACK UP TO A FILE saves every MINE
+  sound (both codes, names and all their settings) to a file on the computer.
+  PUT BACK FROM A FILE sends them to the same MINE slots (say after a factory
+  reset); the FM1 says PUT BACK MINE n for each.
+  To send a song: open "XORBIT paste.html" in Chrome or Edge on a computer,
+  FM1 on USB, paste the code (or the song's dollchan link: it fills in the mode
+  and rate), pick a slot, mode and rate, Send. SETTINGS or the presets menu
+  close so you see what it says (PASTED, or why not); live REC stops (it
+  records codes); the other sound on the same PASTE slot gets the new song
+  too. The FM1 saves it and plays it
+  right away. (A code's keyboard takes codes only: songs come from the paste
+  page.)
+  To send a CODE instead (the page's Song / Code switch, Code): the formula goes
+  on A, B or the sound you are on, like a preset, and plays on the keys (the
+  dice, K1-K4 and the sequencer work on it). It must read as a code (t, whole
+  numbers, + - * / % & | ^ << >> <, brackets, 127 letters at most): the page
+  checks it with the FM1's own rules and says why not. The FM1 says PASTED CODE;
+  SAVE + a white key keeps it in MINE.
+
+SETTINGS (GLO; the version is in SYSTEM): ALGO moves through a tab's
+  rows (it stops at the first and last), SELECT (or SEL) switches the tabs
+  K1-K4 show the setting's options at the bottom; any K knob changes it.
+  PRESET turns the row as K1 does; on THEME and CUSTOM THEME it picks the side
+  K2-K4 edit: BOTH / A / B / RESET (the message says which; on CUSTOM THEME it
+  also switches THEME to CUSTOM). Changes are kept
+  under a second after the last one
+  PLAY: MODE (FULL / JAM), VELOCITY (curve, level when off), KEY PRIORITY, TRANSPOSE, TUNE,
+    BEND RANGE, LIMITER (tames loud peaks, the rest a little fuller), SPIKE CATCH (off by
+    default; on: a sound that suddenly jumps far over what just played is held down at once
+    and let up over about a second, steady loudness stays as it is).
+  VISUALS: THEME, CUSTOM THEME, BUTTON LIGHTS (turning: ON, NIGHT, LIT ONLY, OFF; GLOW;
+    NIGHT: every button softly lit, for the dark), KEY NAMES (a black key held: its name),
+    MENU BG (menu opacity), BATTERY ICON (STATUS: green, orange, red as it runs down; THEME:
+    the theme's colors).
+  PICTURE: IMAGE (this sound's colors, kept with the sound), LAYOUT (PURE CODE = the color
+    image is the code itself, t across and down the screen; PATTERNS = the code colors one of
+    the built-in layouts), LIGHT (the color image: AUTO = each sound its own, WAVE, BREATHE,
+    SCAN), LINE (the level line), XY COLOR, JAM LOOK, SONG VIEW (the song scope: COMBINED,
+    DIAGRAM, WAVEFORM, POINTS).
+  SEQ+MIDI: BPM (K2 SEQ CLOCK: BPM, or BYTEBEAT: the steps on the code's t, shown as T>>11),
+    SWING, COUNT-IN, METRONOME, MIDI IN, MIDI OUT (channel), MIDI CLOCK (out to USB).
+  SONGS: SONG (ALONE: a playing song mutes the code), SONG INFO, CPU CORE (1X / 2X), CLEAR A
+    SONG (a PASTE slot; K4 clears).
+  SYSTEM: CLEAR A SLOT, COPY A / B (songs too), LESSONS (turn: the list), VERSION, BATTERY,
+    XORBIT, and FACTORY RESET (the last row: turn K1 twice, PRESET does nothing there; it
+    clears your pasted songs too, and goes to HOME in FULL).
+  OCT- + OCT+ together: the lessons' list, any time.
+
+SAVE slots keep codes and songs. A save made in JAM says JAM on its pad and loads back
+into JAM; a song that was playing when it was saved plays again when it is loaded.

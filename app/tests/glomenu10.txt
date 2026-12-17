@@ -1,0 +1,22 @@
+# 1.0 (the user): GLO in the presets menu opens SETTINGS, as anywhere; GLO again goes back to the menu where it was
+# (the pick still waiting for K4, not applied, not undone)
+wait 4800
+turn PRESET 1
+wait 300
+expect lib_on 1
+expect lib_pend 1
+tap GLO
+wait 300
+expect settings 1
+expect lib_on 0
+shot glomenu_set.png
+tap GLO
+wait 300
+expect settings 0
+expect lib_on 1
+expect lib_pend 1
+shot glomenu_back.png
+# PLAY/STOP still closes it
+tap HOME
+wait 300
+expect lib_on 0

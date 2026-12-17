@@ -1,0 +1,43 @@
+# 1.1: the 0.2.65 audit's fixes
+wait 4800
+# drums are one-shots (the user's pick): a quick tap plays on after the key is let go, then stops by itself (no repeat)
+expect lib=27 0
+wait 300
+key 0 down
+wait 60
+key 0 up
+wait 200
+expect eg0 >500
+wait 2500
+expect eg0 0
+# a second key while one is held starts the drum again
+key 0 down
+wait 900
+key 2 down
+wait 60
+expect eg0 >500
+key 2 up
+key 0 up
+wait 2500
+# a song's own view is never saved as the player's (audit #0): DIAGRAM kept across a power-off
+expect songlib=0 0
+wait 3300
+tap PLAY
+tap FX
+turn K1 1
+tap FX
+wait 300
+expect sp_view 1
+expect songlib=30 0
+wait 3300
+expect sp_view 3
+tap FX
+turn K4 1
+turn K4 -1
+tap FX
+wait 6000
+power
+wait 4800
+expect songlib=10 0
+wait 3300
+expect sp_view 1

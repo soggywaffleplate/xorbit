@@ -1,0 +1,43 @@
+# 0.3.26 (the user): EDIT held: the saved slots blink at once, not only after a key was pressed (the slots weren't read
+# yet after a start, and EDIT's search for the sound is skipped once it is changed; in JAM, where no slot window reads them). Key 7 = white key 5, saved here, blinks (lit and dark); key 12, not saved, stays dark
+wait 4800
+press SAVE
+wait 400
+key 7 down
+wait 60
+key 7 up
+wait 200
+release SAVE
+wait 500
+expect lib=3 0
+wait 3500
+turn K1 2
+wait 300
+expect slots_unread 0
+press EDIT
+wait 500
+expect led_lit=7 1
+expect led_dark=7 1
+expect led_lit=12 0
+wait 600
+expect led_lit=7 1
+expect led_dark=7 1
+release EDIT
+wait 300
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+expect slots_unread 0
+press EDIT
+wait 500
+expect led_lit=7 1
+expect led_dark=7 1
+expect led_lit=12 0
+wait 600
+expect led_lit=7 1
+expect led_dark=7 1
+expect led_lit=12 0
+release EDIT
+wait 300

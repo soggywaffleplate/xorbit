@@ -1,0 +1,77 @@
+# 0.2.07 (the user: a song on A, a live REC pattern on B: PLAY on B paused A's song and the pattern ran on): PLAY is
+# the side in front's: a song side plays / pauses the song, a code side the sequencer; the song screen shows SEQ
+wait 4800
+# B: a code, a pattern recorded
+press HOME
+wait 700
+release HOME
+expect prog 1
+tap REC
+wait 100
+key 0 down
+wait 100
+key 0 up
+wait 400
+tap REC
+expect seq_run 1
+# A: a song (the pattern runs on)
+press HOME
+wait 700
+release HOME
+expect prog 0
+expect songlib=0 0
+wait 3300
+expect env 5
+tap PLAY
+wait 300
+expect song_play 1
+expect seq_run 1
+shot dollplay_seqchip.png
+# on B, PLAY: the sequencer stops, the song plays on
+press HOME
+wait 700
+release HOME
+expect prog 1
+tap PLAY
+wait 100
+expect seq_run 0
+expect song_play 1
+tap PLAY
+wait 100
+expect seq_run 1
+expect song_play 1
+# on A, PLAY: the song pauses, the sequencer runs on
+press HOME
+wait 700
+release HOME
+expect prog 0
+tap PLAY
+wait 100
+expect song_play 0
+expect seq_run 1
+# a code's main screen: CODE in the bar (0.2.07)
+press HOME
+wait 700
+release HOME
+expect prog 1
+expect env 0
+wait 200
+shot dollplay_code.png
+# the song plays on A, B in front, ALGO to B: a key draws B's own picture, not the song's (the user: it was a mess)
+press HOME
+wait 700
+release HOME
+expect prog 0
+tap PLAY
+wait 100
+expect song_play 1
+press HOME
+wait 700
+release HOME
+expect prog 1
+turn ALGO 60
+wait 100
+key 7 down
+wait 1500
+shot dollplay_bpic.png
+key 7 up

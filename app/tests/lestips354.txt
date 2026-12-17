@@ -1,0 +1,28 @@
+# 0.3.54 (the user): AUTO ADD already on skipped the SONGS lesson's step: a lesson starts with the menu's AUTO ADD off,
+# AUTO PLAY off (codes) and on (songs); the user's own come back when it ends
+wait 4800
+turn PRESET 1
+wait 300
+turn K2 1
+wait 200
+turn K3 2
+wait 200
+tap HOME
+wait 300
+expect les_auto=1 0
+expect les=16 0
+wait 300
+expect ap_mode 0
+turn PRESET 1
+wait 1000
+turn SELECT 1
+wait 1000
+turn PRESET 1
+wait 1000
+turn K4 1
+wait 1000
+expect les_step 4
+turn K2 1
+wait 1500
+expect les_step 5
+expect ap_mode 0

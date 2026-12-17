@@ -1,0 +1,29 @@
+# 0.3.52 (the user): a bytebeat step that names keys to type: the keyboard goes to the page with them (CODE) and
+# OCT- / OCT+ don't turn it till the step is done
+wait 4800
+expect les=6 0
+wait 300
+press EDIT
+wait 800
+release EDIT
+wait 600
+expect les_step 0
+tap OCT+
+wait 600
+expect les_step 1
+tap OCT+
+wait 300
+expect kb_pg 1
+tap PLAY
+wait 600
+tap OCT+
+wait 600
+expect les_step 2
+expect kb_pg 0
+tap OCT+
+wait 300
+expect kb_pg 0
+tap OCT-
+wait 300
+expect kb_pg 0
+shot lp_pin.png

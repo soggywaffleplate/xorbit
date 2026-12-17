@@ -1,0 +1,19 @@
+# 1.0 (the user): the paste page sends a song's OPENS IN after its code (01, view + 1 << 4 | zoom + 1, SPEED's
+# place + 1): the song is kept with it and opens in it (POINTS at 1/2X, SPEED 1/2 here); the code itself unchanged
+wait 4800
+sysex F0 7D 58 44 50 01 00 00 3E 40 74 2A 28 74 3E 3E 35 7C 74 3E 3E 38 29 01 44 07 F7
+wait 300
+expect song_on 1
+expect song_rate 8000
+expect song_pv 196
+expect song_ps 135
+expect sp_view 3
+expect sp_zoom 3
+expect sp_spd 6
+# 1.0 (the user): the page's A / B: a song sent "to B" (slot byte bits 2-3: 1 A, 2 B, 0 the sound you are on)
+# plays on B, and B is shown
+expect prog 0
+sysex F0 7D 58 44 50 09 00 00 3E 40 74 26 74 3E 3E 38 F7
+wait 300
+expect prog 1
+expect song_on 1

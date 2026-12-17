@@ -1,0 +1,53 @@
+# 1.0 (the user's pick, concepts A + B, with C and D in it): tap EDIT on a song: its card, its settings in a list
+# (ALGO moves, PRESET changes the row, K1-K4 LOOP RATE MODE QUALITY at once); TIMELINE and VIEW CODE open with SEL,
+# SEL back; EDIT closes; hold EDIT: the keyboard on its code
+wait 4800
+expect songlib=6 0
+wait 3300
+expect env 5
+tap PLAY
+wait 500
+tap EDIT
+wait 100
+expect sedit 1
+expect sedit_row 0
+shot sedit_list.png
+turn ALGO 1
+expect sedit_row 1
+expect song_rate 48000
+turn PRESET -1
+wait 100
+expect song_rate <48000
+turn PRESET 1
+wait 100
+expect song_rate 48000
+# (1.0: an OPENS IN row before SONG INFO: TIMELINE is row 10)
+turn ALGO 9
+expect sedit_row 10
+tap SEL
+wait 100
+expect sedit 2
+shot sedit_timeline.png
+tap SEL
+expect sedit 1
+turn ALGO 1
+expect sedit_row 11
+tap SEL
+wait 100
+expect sedit 3
+turn ALGO 3
+wait 100
+shot sedit_code.png
+tap EDIT
+wait 100
+expect sedit 0
+expect env 5
+# hold EDIT on the page: the keyboard, the page gone
+tap EDIT
+expect sedit 1
+press EDIT
+wait 800
+release EDIT
+wait 100
+expect sedit 0
+expect kb 1

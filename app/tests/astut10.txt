@@ -1,0 +1,52 @@
+# 1.0 (the user): STUTTER / REPEAT did nothing on UWA!! / SINEWAVE MELODY: a song that keeps its own state can't make a
+# stretch of t again; its stutter now plays the sound already made again (rpos held there), let go: on from there
+wait 4800
+expect songlib=28 0
+wait 3300
+tap PLAY
+wait 1500
+expect astut 0
+key 8 down
+wait 200
+expect astut 1
+expect song_rpos >0
+wait 400
+key 8 up
+wait 100
+expect astut 0
+# 1.1 (the user: SINEWAVE's stutter was buggy on the FM1): short of time little is made ahead; the stretch is still its
+# full length, from the sound just heard (it was cut to what was ahead: a 64-sample buzz)
+expect song_cap=4 0
+wait 1500
+key 8 down
+wait 200
+expect astut 1
+expect astut_len >500
+expect astut_back >0
+wait 400
+key 8 up
+wait 100
+expect astut 0
+expect song_cap=0 0
+# 1.1 (the user: SINEWAVE / UWA!! stuck stuttering after a white key was let go): a white key held, let go: over
+wait 1000
+key 7 down
+wait 500
+expect astut 1
+shot astut_w1.png
+wait 300
+shot astut_w2.png
+key 7 up
+wait 100
+expect astut 0
+wait 500
+expect astut 0
+# a light song that repeats t: the old way (no audio stutter)
+expect songlib=10 0
+wait 3300
+tap PLAY
+wait 1000
+key 8 down
+wait 200
+expect astut 0
+key 8 up

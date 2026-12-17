@@ -1,0 +1,150 @@
+diff --git a/boards/fm1/fm1_input.h b/boards/fm1/fm1_input.h
+index 4f614a6..e6eb9ac 100644
+--- a/boards/fm1/fm1_input.h
++++ b/boards/fm1/fm1_input.h
+@@ -559,14 +559,14 @@ static void fm1__an_take(void)
+         fm1_an.timeouts++;
+     }
+ }
+-/* column n is latched: light it (lit) and start its conversion, to be taken at the next tick */
+-static void fm1__an_start(uint32_t n, uint32_t lit)
++/* column n is latched: light it (lit) and start its conversion, to be taken at the next tick; the lines it lit */
++static uint32_t fm1__an_start(uint32_t n, uint32_t lit)
+ {
+     uint32_t ch, rowbit;
+     if (fm1_an.phase == 2u) {                      /* the probe frame: the top row through PA10, keys only */
+         if (n >= FM1_PROBE_COLS) {
+             fm1__led_lines(lit);
+-            return;
++            return lit;
+         }
+         fm1__led_lines(lit & ~(1u << 2));
+         fm1__pa10_probe(1);
+@@ -576,7 +576,7 @@ static void fm1__an_start(uint32_t n, uint32_t lit)
+         fm1_an.probing = 1;
+         fm1_adc_start(FM1_ADC_LED_PA10, fm1_an.con);
+         fm1_an.pend = 1;
+-        return;
++        return lit & ~(1u << 2);
+     }
+     if (fm1_an.phase && n == 0u) {                 /* the pot's slot (now and then the battery's) */
+         ch = FM1_ADC_MASTER;
+@@ -602,6 +602,7 @@ static void fm1__an_start(uint32_t n, uint32_t lit)
+     }
+     fm1_adc_start(ch, fm1_an.con);
+     fm1_an.pend = 1;
++    return lit;
+ }
+ 
+ #define FM1__DIM_T(ns) (((ns) * FM1_TICKS_PER_US + 500u) / 1000u)   /* a pulse in TIMER4 ticks */
+@@ -615,6 +616,9 @@ static const uint32_t FM1__BR_K[2][4] = {FM1__BR(FM1_LED_BREATH_PK, FM1_LED_DIM_
+                                          FM1__BR(FM1_LED_BREATH_PK_LO, FM1_LED_DIM_LO_NS)};
+ static uint8_t fm1__br_sel;                       /* FM1__BR_K[it]: 0 DIM HI (OFF, INV), 1 DIM LO */
+ static uint8_t fm1__mid_n = FM1_LED_MID_N, fm1__mid_ph;   /* the mid level: 1 frame lit in fm1__mid_n; this frame's */
++static uint8_t fm1__mid_owe[FM1_NCOL];          /* mid LEDs whose lit frame the readings kept dark (the probe's row, a held
++                                                 * key's column): lit on the column's next frame instead, so the level
++                                                 * never loses a frame (XORBIT 0.1.72: NIGHT flickered) */
+ /* the glow (main loop, any time; fm1__dim_k follows it in a few frames): 0 FM1_LED_DIM_NS, 1 FM1_LED_DIM_LO_NS;
+  * and the breath's peak with it: 0 FM1_LED_BREATH_PK, 1 FM1_LED_BREATH_PK_LO */
+ static void fm1_led_dim_level(uint32_t lo)
+@@ -732,7 +736,7 @@ static void fm1__anim_begin(uint32_t glow, uint32_t idle)
+     for (i = 0; i < FM1_NKEY; i++)
+         fm1__an_acc[i] = FM1_ANIM_FULL / 2u;
+     for (c = 0; c < FM1_NCOL; c++)
+-        fm1_led[c] = fm1_led_dim[c] = fm1_led_breath[c] = fm1_led_mid[c] = 0;
++        fm1_led[c] = fm1_led_dim[c] = fm1_led_breath[c] = fm1_led_mid[c] = fm1__mid_owe[c] = 0;
+     fm1__an_glow = glow != 0u;
+     fm1__an_idle = (uint8_t)idle;
+     fm1__an_f = 1;
+@@ -807,10 +811,13 @@ static void fm1_input_tick(void)
+         fm1__mid_ph = (uint8_t)(fm1__mid_ph + 1u >= fm1__mid_n ? 0u : fm1__mid_ph + 1u);
+         fm1_an.phase = (uint8_t)(fm1_an.phase + 1u >= 2u + (fm1_an.probe != 0u) ? 0u : fm1_an.phase + 1u);   /* the rows' turn */
+     }
+-    if (fm1_an.con)
+-        fm1__an_start(n, FM1__LIT(n));             /* lights column n and samples it until the next tick */
+-    else
+-        fm1__led_lines(FM1__LIT(n));
++    if (fm1_an.con) {                              /* lights column n and samples it until the next tick */
++        uint32_t want = FM1__LIT(n) | fm1__mid_owe[n];
++        fm1__mid_owe[n] = (uint8_t)(want & ~fm1__an_start(n, want) & fm1_led_mid[n]);
++    } else {
++        fm1__led_lines(FM1__LIT(n) | fm1__mid_owe[n]);
++        fm1__mid_owe[n] = 0;
++    }
+     fm1__tick_col = (uint8_t)n;
+     fm1__keys(p);                                  /* its keys now: no wait for the frame's end */
+     if (n == 0u) {
+diff --git a/tests/input_rate_test.c b/tests/input_rate_test.c
+index 768e83b..9a8f044 100644
+--- a/tests/input_rate_test.c
++++ b/tests/input_rate_test.c
+@@ -16,9 +16,11 @@
+  *     level lit 1 frame in FM1_LED_MID_N, the breath's period (~1.1 s) and the power-on sweep's length (~0.7 s) in
+  *     time, the refresh of each printed; the UI's levels (fm1_led_levels_start) lit q frames in 64, a key held.
+  * Not the look of the LEDs (only an FM-1 shows that), nor the analog rows. */
++#define _DEFAULT_SOURCE                            /* (mmap's MAP_ANONYMOUS: the converter's registers, below) */
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/mman.h>
+ #include "fm1_time.h"
+ #include "fm1_gpio.h"
+ 
+@@ -32,6 +34,8 @@ static void led_trace(uint32_t rowmask);
+ static void latch_trace(void);
+ #define FM1_LED_TRACE(rowmask) led_trace(rowmask)
+ #define FM1_SR_LATCH_TRACE() latch_trace()
++static uint32_t held_col = 0xFFu, held_row;        /* a held key (the readings on): its column dark when it is read */
++#define FM1_INPUT_LED_OK(col, rowbit) ((col) != held_col || (rowbit) != held_row)
+ #include "fm1_input.h"
+ 
+ #define T4_TICK (FM1_TICK_US * FM1_TICKS_PER_US)    /* a tick, TIMER4 ticks */
+@@ -474,6 +478,48 @@ static void leds(void)
+     want(b, mid_lit == 120u && !mid_bad);
+     fm1_led_mid[c0] = 0;
+ 
++    /* the mid level with the keys' readings on (fm1_an.con, the probe): the probe frame keeps the top row of columns
++     * 0..6 dark, a held key's column is dark while it is read; the lit frame they take comes on the next frame */
++    {
++        static const uint32_t CASE[2][4] = {{2, 2, 0xFFu, 0}, {4, 1, 4, 3}};   /* column, row; held column, row */
++        uint32_t q;
++        /* the converter's registers are fixed addresses (fm1_adc.h): a page there, where the system allows one */
++        void *adc = mmap((void *)0x11000u, 0x3000u, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_PRIVATE | MAP_ANONYMOUS,
++                         -1, 0);
++        if (adc != (void *)0x11000u)
++            printf("  (skipped: the mid level with the readings on, no page at the converter's address)\n");
++        for (q = 0; q < 2u && adc == (void *)0x11000u; q++) {
++            uint32_t c = CASE[q][0], r = CASE[q][1];
++            fm1_an.con = 1;
++            fm1_an.probe = 1;
++            held_col = CASE[q][2];
++            held_row = CASE[q][3];
++            fm1_led_mid[c] = (uint8_t)(1u << r);
++            frame_sync();
++            (void)take_on(c, r);
++            mid_lit = mid_bad = 0;
++            for (f = 0; f < 120u * FM1_LED_MID_N; f++) {
++                uint32_t i, on;
++                for (i = 0; i < FM1_NCOL; i++)
++                    tick();
++                on = take_on(c, r);
++                if (on > T4_TICK / 2u)
++                    mid_lit++;
++                else if (on)
++                    mid_bad++;
++            }
++            snprintf(b, sizeof b, "the mid level, the readings on (%s): lit %u of %u frames", q ? "a held key's column" :
++                     "the probe's row", (unsigned)mid_lit, (unsigned)(120u * FM1_LED_MID_N));
++            want(b, mid_lit >= 119u && mid_lit <= 120u && !mid_bad);
++            fm1_led_mid[c] = 0;
++            held_col = 0xFFu;
++            fm1_an.con = 0;
++            fm1_an.probe = 0;
++            run_ms(5.0);
++            (void)take_on(c, r);
++        }
++    }
++
+     /* the breath: from its peak (lit frames), dark at half a period, back at its peak a period on */
+     {
+         uint32_t lit_frames[4] = {0}, q, nfr = FM1_LED_BREATH_FRAMES, dark_run = 0, run = 0, max_run_hi = 0;

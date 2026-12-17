@@ -1,0 +1,22 @@
+# 0.3.51 (the user): in the bytebeat lessons OCT+ on a done card also turned the keyboard's page: a card waiting takes
+# OCT+ for itself; otherwise OCT- / OCT+ turn the pages
+wait 4800
+expect les=6 0
+wait 300
+press EDIT
+wait 800
+release EDIT
+wait 600
+expect kb 1
+expect kb_pg 0
+expect les_step 0
+tap OCT+
+wait 600
+expect kb_pg 0
+expect les_step 1
+tap OCT+
+wait 300
+expect kb_pg 1
+tap OCT-
+wait 300
+expect kb_pg 0

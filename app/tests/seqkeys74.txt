@@ -1,0 +1,13 @@
+# 0.2.74 (the user): the black keys RATCHET CHANCE JUMP | COPY PASTE | SPEED CLEAR RANDOM | UNDO REDO | TAP
+wait 4800
+tap SEQ
+wait 400
+tapkey 0
+wait 300
+shot keys.png
+tapkey 10
+wait 200
+expect steps_on 1
+tapkey 13
+wait 300
+shot keys2.png

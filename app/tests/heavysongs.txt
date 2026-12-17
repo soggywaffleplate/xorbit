@@ -1,0 +1,18 @@
+# 0.2.31, the user: UWA!! (4000) and SINEWAVE MELODY (6000) as FM1 editions (0.2.33: SKRILLEX out) (a quarter of the work, made by the second core alone: they keep running state), MEOWING CAT; each plays
+wait 4800
+expect songlib=27 0
+wait 3300
+tap PLAY
+wait 3000
+expect song_play 1
+expect song_peak >3000
+expect songlib=28 0
+wait 3300
+tap PLAY
+wait 3000
+expect song_peak >3000
+expect songlib=26 0
+wait 3300
+tap PLAY
+wait 2000
+expect song_peak >3000

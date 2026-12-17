@@ -1,0 +1,19 @@
+# 0.3.30 (the user): SQUARES with a number typed past its range (t&t>>800): K1 said (TOP) up and (END) down, the
+# number stuck. Now it moves both ways
+wait 4800
+expect seta=t&t>>800 1
+wait 600
+expect aeq=t&t>>800 1
+turn K1 -1
+wait 400
+expect aeq=t&t>>800 0
+expect seta=t&t>>800 1
+wait 600
+turn K1 1
+wait 400
+expect aeq=t&t>>800 0
+expect seta=t&t>>8 1
+wait 600
+turn K1 1
+wait 400
+expect aeq=t&t>>8 0

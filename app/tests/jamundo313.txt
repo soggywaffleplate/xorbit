@@ -1,0 +1,30 @@
+# 0.3.13 (the user: undo went back once only): SEL undoes pass by pass
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 300
+tap REC
+wait 50
+key 7 down
+wait 120
+key 7 up
+wait 9000
+key 9 down
+wait 120
+key 9 up
+wait 9000
+key 11 down
+wait 120
+key 11 up
+wait 9000
+expect seq_on 3
+tap SEL
+wait 100
+expect seq_on 2
+tap SEL
+wait 100
+expect seq_on 1
+tap SEL
+wait 100
+expect seq_on 0

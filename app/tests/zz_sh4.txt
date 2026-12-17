@@ -1,0 +1,53 @@
+wait 4800
+turn PRESET 1
+wait 400
+turn SELECT 6
+wait 800
+turn PRESET 2
+wait 900
+shot s4_presets.png
+tap HOME
+wait 400
+expect lib=6 0
+wait 1500
+press HOME
+wait 100
+turn SELECT 1
+wait 100
+release HOME
+wait 300
+tap REC
+wait 300
+key 7 down
+wait 200
+key 7 up
+wait 300
+key 11 down
+wait 200
+key 11 up
+wait 300
+key 14 down
+wait 200
+key 14 up
+wait 300
+key 9 down
+wait 400
+shot s4_liverec.png
+key 9 up
+wait 600
+tap REC
+wait 300
+press HOME
+wait 100
+turn SELECT 2
+wait 100
+release HOME
+expect lib=20 0
+wait 600
+tap GLO
+wait 300
+turn SELECT 1
+wait 300
+turn ALGO 1
+wait 400
+shot s4_settings.png

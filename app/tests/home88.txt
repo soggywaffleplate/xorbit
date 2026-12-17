@@ -1,0 +1,140 @@
+# 0.2.88 / 0.2.90 (the user's friend: "why can't HOME take me home"; the user: one rule on every screen): a tap on HOME
+# closes what is open (back to the main screen), on the main screen it only says how to switch; held, HOME switches
+# A / B everywhere (a page stays open); HOME + SELECT flips the picture; each page's own button closes it again; the
+# presets menu: a tap closes it, held tries on the other side; PLAY/STOP there only plays / stops
+wait 4800
+expect prog 0
+tap HOME
+wait 100
+expect prog 0
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 1
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 0
+press HOME
+wait 100
+turn SELECT 1
+wait 100
+release HOME
+wait 100
+expect prog 0
+tap ENV
+wait 100
+expect env_page 1
+expect ui_overlap 0
+shot home_env.png
+press HOME
+wait 400
+expect ui_overlap 0
+shot home_holdpage.png
+wait 300
+release HOME
+wait 100
+expect env_page 1
+expect prog 1
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 0
+tap HOME
+wait 100
+expect env_page 0
+expect prog 0
+tap FX
+wait 100
+expect env_page 2
+tap HOME
+expect env_page 0
+tap ARP
+tap HOME
+expect env_page 0
+tap LFO
+tap HOME
+expect env_page 0
+tap EDIT
+wait 100
+expect fn 1
+tap HOME
+expect fn 0
+press EDIT
+wait 700
+release EDIT
+wait 100
+expect kb 1
+tap HOME
+expect kb 0
+tap SEQ
+wait 100
+expect seq_page 1
+tap HOME
+expect seq_page 0
+press SEQ
+wait 700
+release SEQ
+wait 100
+tap HOME
+expect seq_page 0
+tap GLO
+wait 100
+expect settings 1
+expect ui_overlap 0
+shot home_set.png
+tap HOME
+expect settings 0
+expect prog 0
+# each page's own button closes it
+tap ENV
+tap ENV
+expect env_page 0
+tap FX
+tap FX
+expect env_page 0
+tap ARP
+tap ARP
+expect env_page 0
+tap LFO
+tap LFO
+expect env_page 0
+tap EDIT
+tap EDIT
+expect fn 0
+tap SEQ
+tap SEQ
+expect seq_page 0
+tap GLO
+tap GLO
+expect settings 0
+# the presets menu: held HOME tries on the other side, a tap closes; PLAY/STOP plays, the menu stays
+turn PRESET 1
+wait 200
+expect lib_on 1
+expect ui_overlap 0
+shot home_lib.png
+press HOME
+wait 400
+expect ui_overlap 0
+shot home_libhold.png
+wait 300
+release HOME
+wait 100
+expect lib_on 1
+expect prog 1
+tap PLAY
+wait 200
+expect lib_on 1
+expect seq_run 1
+expect ui_overlap 0
+tap PLAY
+wait 100
+expect seq_run 0
+tap HOME
+wait 100
+expect lib_on 0
+expect prog 1

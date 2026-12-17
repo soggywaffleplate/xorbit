@@ -1,0 +1,37 @@
+# 1.1 (the user's picks): TOM B, a floor tom (a triangle 120 to 75 Hz) and COWBELL A, 808-style (540 / 800 Hz); their
+# knobs: TOM pitch, bend, bend time, length; COWBELL its two tones, length, level. Drums glow, never flash dark
+wait 4800
+expect hand_ok 0
+expect lib=27 0
+wait 300
+expect pick1 7
+expect pick2 4096
+expect pick3 16384
+expect pick4 24000
+expect lib=29 0
+wait 300
+expect pick1 31
+expect pick2 46
+expect pick3 16384
+expect pick4 7
+# CLAP B (the user's pick): 8-bit, gritty: its knobs grit, burst spacing, tail length, tail level
+expect lib=26 0
+wait 300
+expect pick1 3
+expect pick2 450
+expect pick3 12000
+expect pick4 48
+# SNARE A (the user's pick): NES-style: its knobs grit, noise fall, noise length, snap pitch
+expect lib=23 0
+wait 300
+expect pick1 2
+expect pick2 11
+expect pick3 12000
+expect pick4 11
+# CLOSED HAT (the user's pick A, was HAT): its knobs grit, fade, level, length (left to right)
+expect lib=24 0
+wait 300
+expect pick1 8
+expect pick2 4
+expect pick3 15
+expect pick4 2600

@@ -1,0 +1,11 @@
+# shot (2026-12-16): the TIME page (FX) as it is, for its redesign
+wait 4800
+tap FX
+wait 300
+key 12 down
+wait 400
+shot time_now.png
+key 12 up
+turn ALGO 2
+wait 300
+shot time_now2.png

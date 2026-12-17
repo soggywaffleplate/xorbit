@@ -1,0 +1,72 @@
+# 0.2.37, fixer 2 of the 0.2.32 audit: behaviour fixes that a script can see
+wait 4800
+# D3 / F7: LENGTH 32 playing, shortened to 16 at step ~20: step 1 next, not (s + 1) % 16
+press REC
+wait 300
+turn K3 16
+turn K1 1
+release REC
+expect seq_len 32
+tap SEQ
+key 0 down
+wait 30
+key 0 up
+tap SEQ
+tap PLAY
+wait 2550
+expect seq_step >17
+turn K2 -16 3
+expect seq_len 16
+wait 170
+expect seq_step <2
+tap PLAY
+wait 200
+# D8: KNOBS DO STEP on a step with no note: no lock kept (it says NO NOTE ON THIS STEP)
+press REC
+wait 300
+turn K1 1
+release REC
+expect rec_knobs 2
+press PLAY
+wait 700
+release PLAY
+wait 200
+tap REC
+wait 400
+turn K1 2
+wait 30
+expect seq_locks 0
+expect tag_on 1
+tap PLAY
+wait 200
+press REC
+wait 300
+turn K1 -2
+release REC
+wait 200
+# C9: a paste with SETTINGS open closes it, so PASTED shows
+tap GLO
+wait 300
+expect settings 1
+sysex F0 7D 58 44 50 00 00 00 3E 40 74 2A 28 74 3E 3E 35 7C 74 3E 3E 38 29 F7
+wait 800
+expect settings 0
+expect song_on 1
+expect tag_on 1
+shot audit32_paste.png
+# B19: UWA!! from its end, then REVERSE held at the start: held at 0, then on from 0
+expect songlib=27 0
+wait 3300
+expect song_play 1
+tap SEL
+wait 300
+key 1 down
+wait 1500
+expect song_t <200
+key 1 up
+wait 500
+expect song_t <6000
+# C12 / B17: a code cut off at its end says why, not a blank CAN'T READ
+sysex F0 7D 58 44 50 01 00 00 3E 40 74 2A 28 F7
+wait 800
+shot audit32_cantread.png

@@ -1,0 +1,39 @@
+# the sounds list (0.1.50): PRESET opens it and steps the sounds, SELECT their type, the keys play while it is open,
+# it closes with K4 (keep) or any button (1.0: a pick not kept goes back); TONE is PRESET with FX on; the picture's colours follow ALGO
+wait 4800
+expect lib_on 0
+turn PRESET 1
+expect lib_on 1
+key 7 down
+wait 300
+expect note 60
+key 7 up
+expect lib_on 1
+turn SELECT -2
+wait 100
+shot pr_list.png
+expect lib_on 1
+turn K4 1
+wait 100
+tap HOME
+wait 150
+expect lib_on 0
+turn PRESET 1
+expect lib_on 1
+press HOME
+wait 700
+release HOME
+expect lib_on 1
+tap HOME
+expect lib_on 0
+tap EDIT
+turn PRESET -2
+expect tone -10
+expect lib_on 0
+tap EDIT
+tap EDIT
+turn ALGO 25 200
+key 7 down
+wait 1500
+shot pr_mix.png
+key 7 up

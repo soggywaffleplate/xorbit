@@ -1,0 +1,39 @@
+# 0.3.25 (the user's picks): a song in JAM: it plays as the backing as JAM opens (PLAY pauses / plays it); EDIT on
+# its side opens the SONG set (K1 KEYS PLAY / CHOP, K2 FOLLOW, K4 VOLUME); CHOP: a white key jumps to its cut; the
+# song's lane shows it as it is heard
+wait 4800
+expect songlib=0 0
+wait 3300
+expect song_on 1
+press GLO
+wait 700
+release GLO
+wait 800
+expect live 1
+expect song_playing 1
+expect ui_overlap 0
+shot js_play.png
+tap EDIT
+wait 200
+expect live_k 5
+expect kb 0
+turn K1 1
+wait 100
+turn K2 5
+wait 100
+expect ui_overlap 0
+shot js_set.png
+key 14 down
+wait 150
+key 14 up
+wait 300
+shot js_chop.png
+tap PLAY
+wait 200
+expect song_playing 0
+tap PLAY
+wait 200
+expect song_playing 1
+tap EDIT
+wait 200
+expect live_k 0

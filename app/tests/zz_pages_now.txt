@@ -1,0 +1,26 @@
+# shots (2026-12-16): home's other pages as they are, to judge what to update
+wait 4800
+tap ENV
+wait 300
+shot pg_env.png
+tap ENV
+wait 200
+tap ARP
+wait 300
+shot pg_arp.png
+tap ARP
+wait 200
+tap LFO
+wait 300
+shot pg_lfo.png
+tap LFO
+wait 200
+shot pg_home.png
+tap SEQ
+wait 300
+shot pg_seq.png
+tap SEQ
+wait 200
+turn ALGO 1
+wait 300
+shot pg_lib.png

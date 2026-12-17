@@ -1,0 +1,59 @@
+# the settings (GLO; 0.1.47: SELECT moves a cursor (ALGO since 0.1.70; SELECT the tabs) through them, K1-K4 = that setting's options, any K knob its main
+# one; SEL the next tab), saved after 3 s, kept across a power-off
+wait 4800
+tap GLO
+expect settings 1
+expect set_cat 0
+expect set_row 0
+turn ALGO 3
+expect set_row 3
+turn K3 2
+expect transpose 2
+turn SELECT 1
+expect set_row 8
+expect set_cat 1
+expect pic_pal 6
+turn K1 3
+expect pic_pal 2
+turn ALGO 4
+turn K4 -2
+expect menu_bg 30
+turn SELECT -1
+expect set_row 0
+expect set_cat 0
+turn SELECT 1
+expect set_cat 1
+# 0.1.71: six tabs; a tap of SEL opens the next
+tap SEL
+expect set_cat 2
+expect set_row 14
+turn SELECT -2
+expect set_row 0
+expect set_cat 0
+turn ALGO 1
+turn K2 1
+expect vel_curve 1
+wait 100
+shot s_vel.png
+turn SELECT 1
+turn ALGO 2
+expect set_row 10
+turn K2 1
+expect glow 1
+wait 100
+shot s_lights.png
+wait 3500
+tap GLO
+expect settings 0
+key 7 down
+wait 300
+expect note 62
+key 7 up
+# kept across a power-off
+power
+wait 4800
+expect transpose 2
+expect pic_pal 2
+expect menu_bg 30
+expect vel_curve 1
+expect glow 1

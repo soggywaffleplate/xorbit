@@ -1,0 +1,44 @@
+# 0.2.74 (the user: QUANTIZE OFF + RECORD REPLACE kept stacking; 0.2.83: only where you play): in one REC, a pass where a key is pressed replaces
+# the older notes from that press to the pass's end (this REC's earlier passes too); a pass with no press keeps all.
+# LENGTH 16 at 120 BPM: a pass is 2 s
+wait 4800
+press REC
+wait 300
+turn K2 2
+release REC
+expect quant 2
+expect rec_mode 0
+tap REC
+wait 70
+key 0 down
+wait 300
+key 0 up
+wait 30
+key 4 down
+wait 100
+key 4 up
+wait 20
+expect nev 4
+# pass 2, same REC: a key pressed at its start: pass 1's note under it goes (0.2.83: only where you play, held and a
+# step after; the note after that stays)
+wait 1490
+key 2 down
+wait 100
+key 2 up
+wait 20
+expect nev 4
+wait 600
+expect nev 4
+# pass 3, nothing played: all kept
+wait 2000
+expect nev 4
+# pass 4: a press half way, over nothing: adds
+wait 900
+key 7 down
+wait 100
+key 7 up
+wait 1200
+expect nev 6
+tap REC
+wait 2100
+expect nev 6

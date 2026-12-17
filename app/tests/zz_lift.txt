@@ -1,0 +1,41 @@
+wait 4800
+tap EDIT
+wait 400
+shot lf_fn.png
+tap EDIT
+wait 300
+tap ENV
+wait 400
+shot lf_env.png
+tap ARP
+wait 300
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 400
+shot lf_arp_pin.png
+tap HOME
+wait 400
+expect trk_pin 1
+shot lf_home_pin.png
+expect songlib=3 0
+wait 600
+tap PLAY
+wait 500
+shot lf_song_pin.png
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 400
+expect trk_pin 0
+shot lf_song.png
+tap SEQ
+wait 400
+key 1 down
+wait 400
+shot lf_seqpop.png
+key 1 up

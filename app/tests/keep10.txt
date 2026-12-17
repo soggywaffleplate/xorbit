@@ -1,0 +1,84 @@
+# 1.0 (the user): codes read in C's order of signs (as dollchan), with a minus in front; the presets menu: a pick is a
+# preview until K4 keeps it, any button puts the sound from before back; K1 the A-B blend; K3 AUTO PLAY (OFF,
+# ARPEGGIO, HOLD NOTE); a MINE slot saved in the old order is converted once, the same sound
+wait 4800
+# the new order, the minus in front
+expect seta=t*-3 1
+expect aeq=t*-3 1
+expect seta=t>>4+1 1
+expect seta=-t&255 1
+# a preview, then a button: the sound from before is back
+expect lib=0 0
+wait 300
+expect aeq=t*(t>>5|t>>8) 1
+turn PRESET -1
+wait 100
+expect lib_on 1
+expect lib_pend 1
+expect aeq=t*(t>>5|t>>8) 0
+shot keep_preview.png
+tap HOME
+wait 100
+expect lib_on 0
+expect lib_pend 0
+expect aeq=t*(t>>5|t>>8) 1
+# K4 keeps it, the menu shuts (ARCADE is LEAD's last: the one before it)
+turn PRESET -1
+wait 100
+expect lib_pend 1
+turn K4 1
+wait 100
+tap HOME
+wait 150
+expect lib_on 0
+expect lib_pend 0
+expect aeq=t*(t>>5|t>>8) 0
+# K1 is the blend in the menu (ALGO the category); B muted: the menu says so
+turn PRESET 1
+wait 100
+expect mix 0
+turn K1 4
+wait 100
+expect mix 20
+expect lib_on 1
+tap HOME
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 1
+turn PRESET 1
+wait 100
+turn K1 -4
+wait 100
+expect mix 0
+shot keep_muted.png
+turn K4 1
+wait 2100
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 0
+# AUTO PLAY: an arpeggio while the menu is open on CODES, a held note, gone when it shuts
+turn PRESET 1
+wait 100
+turn K3 1
+wait 300
+expect ap_note >59
+shot keep_autoplay.png
+turn K3 1
+wait 100
+expect ap_note 60
+expect note 60
+turn K4 1
+wait 100
+tap HOME
+wait 150
+expect lib_on 0
+expect ap_note -1
+# a MINE slot saved in the old order (& and | one level, left to right): converted at the next start
+expect slot_old=t*5&t>>7|t*3&t>>10 0
+reboot
+wait 4800
+expect slot1a=(t*5&t>>7|t*3)&t>>10 1

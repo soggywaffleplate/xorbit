@@ -1,0 +1,31 @@
+# 0.3.78 (the user): pinned on a song, the keyboard: its black keys type, the tricks stay as they are
+wait 4800
+expect songlib=3 0
+wait 600
+tap PLAY
+wait 600
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 400
+expect trk_pin 1
+press EDIT
+wait 900
+release EDIT
+wait 500
+expect kb 1
+key 8 down
+wait 80
+key 8 up
+wait 300
+shot kbp.png
+expect live_fx 0
+expect song_sfx 0
+key 25 down
+wait 80
+key 25 up
+wait 300
+expect trk_spg 1
+expect live_fx 0

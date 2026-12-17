@@ -1,0 +1,48 @@
+# 1.0 (the user): presets menu K2 AUTO ADD (codes and songs): on, a pick is kept at once, K4 greyed; K3 AUTO PLAY is
+# codes only
+wait 4800
+expect lib=0 0
+wait 300
+expect aeq=t*(t>>5|t>>8) 1
+turn PRESET -1
+wait 100
+expect lib_pend 1
+turn K2 1
+wait 100
+expect auto_add 1
+expect lib_pend 0
+turn PRESET -1
+wait 100
+expect lib_pend 0
+shot autoadd_codes.png
+tap HOME
+wait 100
+expect lib_on 0
+expect aeq=t*(t>>5|t>>8) 0
+# songs: K3 AUTO PLAY, ON first: a paused song tried plays; OFF: it stays paused
+expect songlib=10 0
+wait 3300
+expect song_play 0
+expect song_ap 1
+turn PRESET 1
+wait 300
+expect lib_cat 6
+expect song_play 1
+shot autoadd_songs.png
+turn K3 -1
+wait 100
+expect song_ap 0
+tap HOME
+wait 100
+tap PLAY
+wait 100
+expect song_play 0
+turn PRESET 1
+wait 300
+expect song_play 0
+turn K3 1
+wait 100
+expect song_ap 1
+turn K2 -1
+wait 100
+expect auto_add 0

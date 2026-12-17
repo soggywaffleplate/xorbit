@@ -1,0 +1,73 @@
+# 0.3.73 / 0.3.82: FX held + a black key: JAM tricks in FULL (on a song the last key first: its own keys are page 1)
+wait 4800
+expect songlib=3 0
+wait 600
+expect song_on 1
+tap PLAY
+wait 500
+press FX
+wait 300
+key 25 down
+wait 80
+key 25 up
+wait 100
+key 5 down
+wait 80
+key 5 up
+wait 300
+shot s73_fxtrick.png
+expect live_fx 4
+release FX
+wait 300
+expect live_fx 4
+press FX
+wait 300
+key 25 down
+wait 80
+key 25 up
+wait 100
+key 5 down
+wait 80
+key 5 up
+wait 200
+release FX
+wait 200
+expect live_fx 0
+press FX
+wait 200
+key 25 down
+wait 80
+key 25 up
+wait 100
+key 5 down
+wait 80
+key 5 up
+release FX
+wait 200
+expect live_fx 4
+expect lib=2 0
+wait 800
+expect live_fx 4
+# a code in FULL: FX held, the tricks too
+press FX
+wait 200
+key 5 down
+wait 80
+key 5 up
+release FX
+wait 200
+expect live_fx 0
+press FX
+wait 200
+key 5 down
+wait 80
+key 5 up
+release FX
+wait 200
+expect live_fx 4
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+expect live_fx 0

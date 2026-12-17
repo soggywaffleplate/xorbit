@@ -1,0 +1,27 @@
+# 0.3.77 (the user): the SEQ page's foot compact as FUNCTION's: short white keys at the bottom, the tiles on them, the K row on the tiles
+wait 4800
+tap SEQ
+wait 400
+key 0 down
+wait 60
+key 0 up
+key 7 down
+wait 60
+key 7 up
+wait 300
+shot sq_roll.png
+expect ui_overlap 0
+tap SEL
+wait 300
+shot sq_steps.png
+expect ui_overlap 0
+key 7 down
+wait 600
+shot sq_held.png
+expect ui_overlap 0
+key 7 up
+wait 200
+key 1 down
+wait 500
+shot sq_pop.png
+key 1 up

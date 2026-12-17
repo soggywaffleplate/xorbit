@@ -1,0 +1,25 @@
+# 0.3.55 (the user): CHOP puts the A-B on the song alone (and says so) so the cuts are heard; PLAY puts it back
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 1000
+expect mix 50
+tap EDIT
+wait 300
+expect live_k 5
+turn K1 1
+wait 300
+expect mix 0
+expect code_gain 0
+shot jc_chop.png
+turn K1 -1
+wait 300
+expect mix 50

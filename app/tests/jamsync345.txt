@@ -1,0 +1,17 @@
+# 0.3.45 (the user): a song in JAM: its BPM found, the loop and beat locked to it
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 9000
+expect song_playing 1
+expect song_bpm 88
+
+shot js_found.png

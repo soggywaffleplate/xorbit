@@ -1,0 +1,53 @@
+# 1.0 (the user): a built-in song can bring its own view / zoom / speed: HI (Maxi) opens on POINTS at 1:64,
+# INTERESTING PATTERNS (PrincessPriscillaPT, floatbeat 32000) on DIAGRAM at 1/64X (1:256; 0.2.75, was 1/128X: it stood still), SPEED 1/2; a song without
+# its own goes back to the view and zooms the user had (the user)
+wait 4800
+expect sp_view 0
+expect sp_zoom 7
+expect songlib=30 0
+wait 3300
+expect song_rate 32000
+expect song_mode 0
+expect sp_view 3
+expect sp_zoom 6
+tap PLAY
+wait 2500
+expect song_peak >5000
+shot songprefs_hi.png
+tap PLAY
+expect songlib=29 0
+wait 3300
+expect song_rate 32000
+expect song_mode 2
+expect sp_view 1
+expect sp_zoom 8
+expect sp_spd 6
+tap PLAY
+wait 2500
+expect song_peak >500
+shot songprefs_patterns.png
+tap PLAY
+# a song without its own view: back to the user's (COMBINED 1:64), SPEED 1
+expect songlib=0 0
+wait 3300
+expect sp_view 0
+expect sp_zoom 7
+expect sp_spd 7
+# CHECKERED PATTERN (Zackx, floatbeat 32000): the 32nd song, its id past 'P' (a paste's letter): DIAGRAM at 1/64X
+tap PLAY
+expect songlib=31 0
+wait 3300
+expect song_on 1
+expect song_rate 32000
+expect song_mode 2
+expect sp_view 1
+expect sp_zoom 8
+tap PLAY
+wait 2000
+expect song_peak >5000
+# SUBWAH (the user): COMBINED, its diagram at 1/256X
+tap PLAY
+expect songlib=18 0
+wait 3300
+expect sp_view 0
+expect sp_zoom 10

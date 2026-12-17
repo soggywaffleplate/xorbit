@@ -1,0 +1,45 @@
+# 1.1 (the user's design): hold steps, turn PRESET: the step sound picker; ALGO a kind; let go: they keep it
+wait 4800
+tap SEQ
+wait 400
+expect steps_snd 0
+key 0 down
+wait 500
+turn PRESET 3
+wait 200
+expect steps_snd 1
+expect eg0 >0
+shot pick_open.png
+turn ALGO 1
+wait 300
+shot pick_kind.png
+key 0 up
+wait 300
+expect steps_snd 1
+shot pick_closed.png
+# two steps at once
+key 2 down
+key 4 down
+wait 500
+turn PRESET 2
+wait 300
+key 2 up
+key 4 up
+wait 300
+expect steps_snd 3
+# OWN SOUND (first) takes a step back to the main code
+key 2 down
+wait 500
+turn PRESET -60
+wait 300
+key 2 up
+wait 300
+expect steps_snd 2
+# UNDO brings it back
+tapkey 20
+wait 300
+expect steps_snd 3
+# a quick tap still switches a step
+tapkey 7
+wait 300
+shot pick_tap.png

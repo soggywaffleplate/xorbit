@@ -1,0 +1,12 @@
+# shots: the FUNCTION page's black keys and JAM's, for the EDIT key concepts (0.3.15)
+wait 4800
+tap EDIT
+wait 400
+shot fnkeys_full.png
+tap EDIT
+wait 300
+press GLO
+wait 700
+release GLO
+wait 400
+shot fnkeys_jam.png

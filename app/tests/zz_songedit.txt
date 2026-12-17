@@ -1,0 +1,10 @@
+wait 4800
+expect songlib=1 0
+wait 2500
+expect song_on 1
+press EDIT
+wait 400
+shot songedit_a.png
+wait 400
+shot songedit_b.png
+release EDIT

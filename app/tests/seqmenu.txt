@@ -1,0 +1,48 @@
+# 1.1 (the user): hold SEQ: the SEQ MENU (PLAY / PATTERN); ALGO the row, SELECT the tab, PRESET changes it
+wait 4800
+tap SEQ
+wait 400
+tapkey 0
+tapkey 2
+wait 300
+expect steps_on 2
+tap SEQ
+wait 300
+press SEQ
+wait 800
+release SEQ
+wait 300
+expect seq_page 1
+shot sm_play.png
+expect seq_bpm 120
+turn PRESET 5
+wait 200
+expect seq_bpm >120
+turn ALGO 3
+turn PRESET 4
+wait 200
+expect seq_len 20
+turn SELECT 1
+wait 300
+shot sm_pattern.png
+turn ALGO -10
+turn ALGO 1
+turn PRESET 1
+wait 200
+expect seq_len 32
+expect steps_on 4
+turn ALGO 10
+turn PRESET 1
+wait 200
+expect steps_on 0
+tapkey 20
+wait 300
+expect steps_on 4
+# a tap of SEQ: back to the sequencer; again: closed
+tap SEQ
+wait 300
+expect seq_page 1
+shot sm_back.png
+tap SEQ
+wait 300
+expect seq_page 0

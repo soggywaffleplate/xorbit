@@ -1,0 +1,15 @@
+# BUTTON LIGHTS NIGHT (0.1.45): every button not lit at the mid level; the first-start card's lines (SEL, the knobs)
+wait 4800
+expect tips_on 0
+wait 100
+shot n_card.png
+tap EDIT
+tap GLO
+turn ALGO 5
+turn K1 1
+expect set_rev 1
+wait 100
+shot n_set.png
+tap GLO
+wait 100
+leds

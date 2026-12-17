@@ -1,0 +1,30 @@
+# 0.1.99 xorbit doll (the user: SIMPLE STEP SEQUENCER glitched more and more after 2:50, the floats' 7 digits): a
+# built-in song that repeats goes back one repeat on a note change, the clock counting on; a heavy stereo song makes
+# its left channel alone
+wait 4800
+expect songlib=10 0
+wait 3300
+expect song_on 1
+tap PLAY
+expect song_play 1
+# seek to just before its repeat (524288 = 11.9 s at 44100): back one repeat once past it
+turn SELECT 11 600
+wait 1500
+expect song_wraps 1
+expect song_t <524288
+expect song_peak >200
+shot dollloop_page.png
+# SAPPHIRE EYES as heavy as on the FM1: left channel alone, still plays
+expect song_heavy=1 0
+expect songlib=6 0
+wait 3300
+expect song_left 1
+expect song_on 1
+wait 1500
+expect song_play 1
+expect song_peak >200
+# a mono song: never
+expect songlib=3 0
+wait 3300
+expect song_left 0
+expect song_heavy=0 0

@@ -1,0 +1,37 @@
+# 0.3.47 (the user): DOUBLE / X4 on a synced song took the BPM with them and the code went off as it came back: the
+# synced BPM stays the song's own while a speed trick is on and after
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 15000
+expect song_bpm 88
+key 5 down
+wait 60
+key 5 up
+wait 1500
+expect song_sfx 4
+expect song_bpm 88
+key 5 down
+wait 60
+key 5 up
+wait 300
+expect song_sfx 0
+expect song_bpm 88
+key 3 down
+wait 60
+key 3 up
+wait 1500
+expect song_bpm 88
+key 3 down
+wait 60
+key 3 up
+wait 1000
+expect song_bpm 88

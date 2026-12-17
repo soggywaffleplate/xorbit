@@ -1,0 +1,33 @@
+# 1.0 (the user): each song view keeps its own zoom: first COMBINED 1:64 (its diagram; its waveform 1:8 always),
+# DIAGRAM 1:64, WAVEFORM 1:8, POINTS 1:128 (0.3.33: ZOOM is the FX view's K2)
+wait 4800
+expect songlib=0 0
+tap PLAY
+wait 600
+expect sp_view 0
+expect sp_zoom 7
+tap FX
+wait 200
+turn K1 1
+wait 200
+expect sp_view 1
+expect sp_zoom 7
+turn K1 1
+wait 200
+expect sp_view 2
+expect sp_zoom 3
+turn K1 1
+wait 200
+expect sp_view 3
+expect sp_zoom 7
+turn K2 -2
+wait 200
+expect sp_zoom 5
+turn K1 -1
+wait 200
+expect sp_view 2
+expect sp_zoom 3
+turn K1 1
+wait 200
+expect sp_view 3
+expect sp_zoom 5

@@ -1,0 +1,54 @@
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 300
+turn PRESET 1
+wait 300
+tap HOME
+wait 100
+turn PRESET 5
+wait 300
+tap HOME
+wait 100
+tap HOME
+wait 100
+turn ALGO 10
+wait 2500
+expect ui_overlap 0
+shot look0.png
+tap GLO
+wait 100
+turn SELECT 2
+wait 100
+turn ALGO 6
+wait 100
+expect set_row 20
+turn K1 1
+wait 100
+tap HOME
+wait 1500
+expect ui_overlap 0
+shot look1.png
+tap GLO
+wait 100
+turn K1 1
+wait 100
+tap HOME
+wait 1500
+expect ui_overlap 0
+shot look2.png
+tap GLO
+wait 100
+turn K1 1
+wait 100
+tap HOME
+wait 1500
+expect ui_overlap 0
+shot look3.png
+tap GLO
+wait 100
+turn K1 -3
+wait 100
+tap HOME
+wait 300

@@ -1,0 +1,20 @@
+# 0.3.17 (the user): SPIKE CATCH (SOUND, off by default): a full-blast square hit out of silence is held down at once
+# and let up over about a second; off, it comes through as it is (this preset's note is short: only its start is
+# measured, -30 dB caught against -24 dB)
+wait 4800
+expect set_spike 0
+expect seta=-(t>>3&1) 1
+wait 1500
+expect spike=1 0
+peakreset
+key 7 down
+wait 80
+expect peak_db_max -27
+key 7 up
+wait 4000
+expect spike=0 0
+peakreset
+key 7 down
+wait 80
+expect peak_db_min -26
+key 7 up

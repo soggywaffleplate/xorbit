@@ -1,0 +1,6 @@
+# THE INTRO'S SOUND NEVER CHANGES (the user, 2026-12-12): its output hashed, the same as every build from 0.1.36 to
+# 0.1.74 made it (their WAVs byte for byte, the simulator). Nothing of the sound or the settings reaches it (TIME, the
+# LIMITER: time_apply / app_render skip it while isnd_on). A cold boot with LIMITER on and TIME saved was checked by hand
+# (FM1B_FLASH): the same bytes. If this fails, the intro's sound changed: put it back, never the number here
+wait 5200
+expect intro_hash 285937107

@@ -1,0 +1,17 @@
+# 0.3.06 (the user: the lessons went by too fast, a friend got lost): a step with "what it did" waits for OCT+ (the
+# card says OCT+: NEXT); a step without one goes on by itself
+wait 4800
+expect les=1 0
+wait 500
+expect les_step 0
+turn K1 4
+wait 2500
+expect les_step 0
+expect ui_overlap 0
+shot les_why.png
+tap OCT+
+wait 300
+expect les_step 1
+turn K2 4
+wait 1500
+expect les_step 2

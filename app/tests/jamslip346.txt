@@ -1,0 +1,44 @@
+# 0.3.46 (the user): a song on A in JAM: REC records the code on B (it said ON A CODE SIDE); after a timing trick the
+# song goes on where it would be (REPEAT held 2 s: the song's time still went on), its beat where the loop is
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 3000
+expect song_on 1
+tap REC
+wait 20
+expect loop 3
+key 7 down
+wait 100
+key 7 up
+wait 300
+tap REC
+wait 500
+expect seq_on 1
+expect live_page 3
+key 25 down
+wait 60
+key 25 up
+wait 200
+expect live_page 0
+key 13 down
+wait 60
+key 13 up
+wait 2000
+expect song_sfx 8
+key 13 down
+wait 60
+key 13 up
+wait 300
+expect song_sfx 0
+# (about 7 s played: 48000 a second; without catching up it would be 2 s less, ~240000)
+expect song_t >300000
+expect song_t <370000

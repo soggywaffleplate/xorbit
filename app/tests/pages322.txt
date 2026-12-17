@@ -1,0 +1,36 @@
+# 0.3.22 (the user's picks): the TIME page (TIME 3), ENV, ARP and DRIFT in the new style: a solid background, the
+# header big, the picture in the middle, the knob panels (name, value, a meter), the hints at the foot
+wait 4800
+tap FX
+wait 300
+expect ui_overlap 0
+shot pg_time.png
+tap FX
+wait 200
+tap ENV
+wait 300
+expect ui_overlap 0
+shot pg_env.png
+tap ENV
+wait 200
+press ARP
+wait 800
+release ARP
+wait 200
+tap ARP
+wait 300
+key 7 down
+key 11 down
+key 14 down
+wait 400
+expect ui_overlap 0
+shot pg_arp.png
+key 7 up
+key 11 up
+key 14 up
+tap ARP
+wait 200
+tap LFO
+wait 300
+expect ui_overlap 0
+shot pg_drift.png

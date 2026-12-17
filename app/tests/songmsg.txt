@@ -1,0 +1,7 @@
+# 0.2.25, the user: a song that cannot be read says what; one that fails while playing says why (once)
+wait 4800
+sysex F0 7D 58 44 50 00 00 00 3E 40 61 3D 6E 6F 69 73 65 28 74 29 2C 61 26 74 3E 3E 34 F7
+wait 400
+expect paste_mask 0
+expect tag_on 1
+shot songmsg_unknown.png

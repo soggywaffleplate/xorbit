@@ -1,0 +1,44 @@
+# 0.2.09 (the user's keyboard page): K1 MOVE, K2 DELETE (left / right), K3 UNDO / REDO, K4 NUMBER, SEL tap: start /
+# end, held: clear; the top: PLAYS / ERROR, the letters, A / B. ARCADE: t*(t>>5|t>>8), 13 letters
+wait 4800
+expect lib=0 0
+wait 200
+press EDIT
+wait 700
+release EDIT
+expect kb 1
+expect kb_len 13
+expect kb_cur 13
+# K2 left: the letter left of the cursor goes
+turn K2 -1
+wait 50
+expect kb_len 12
+expect kb_undo 1
+# K3 left: undo; right: redo; left again: undo
+turn K3 -1
+wait 50
+expect kb_len 13
+turn K3 1
+wait 50
+expect kb_len 12
+turn K3 -1
+wait 50
+expect kb_len 13
+# SEL tap: the start; K1 to just after the 5; K4 up 3: 8
+tap SEL
+wait 50
+expect kb_cur 0
+turn K1 7 1400
+wait 50
+expect kb_cur 7
+turn K4 3
+wait 50
+expect kb_num 8
+# K2 right: the letter right of the cursor (|) goes; undo
+turn K2 1
+wait 50
+expect kb_len 12
+turn K3 -1
+wait 50
+expect kb_len 13
+shot kbpage.png

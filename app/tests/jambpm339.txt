@@ -1,0 +1,19 @@
+# 0.3.39 (the user's pick): JAM: hold SEQ + turn SELECT: the BPM from any tab; SEQ let go after: no 1 / 2 bars switch
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+expect live_k 0
+press SEQ
+wait 200
+turn SELECT 5
+wait 200
+release SEQ
+wait 300
+expect bpm 125
+expect seq_len 16
+turn SELECT 1
+wait 200
+expect bpm 125

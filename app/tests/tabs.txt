@@ -1,0 +1,165 @@
+# 0.1.71 (the user: all of them): settings in six tabs (GENERAL VISUALS SEQ SOUND SAVES ABOUT); K2 turns a row's
+# second option (1.0: PRESET is K1, TUNE 0.5 Hz) (VELOCITY's CURVE, TUNE's FINE, LIGHT's TRAIL); MENU BG shows the picture undimmed while it changes;
+# SEQ: COUNT-IN, METRONOME, MIDI CLOCK; SOUND: BEND RANGE, KEY PRIORITY, LIMITER; SAVES: CLEAR A SLOT, COPY A / B,
+# FACTORY RESET (turned twice); ABOUT: VERSION, BATTERY, TIPS
+wait 4800
+press SAVE
+wait 300
+tapkey 0
+release SAVE
+expect slots_mask 1
+tap GLO
+turn ALGO 1
+turn K2 1
+expect vel_curve 1
+wait 100
+shot tb_gen.png
+turn K2 -1
+expect vel_curve 0
+turn ALGO 3
+turn PRESET 1
+expect a4x10 4405
+wait 150
+turn PRESET -1
+expect a4x10 4400
+turn SELECT 2
+expect set_row 14
+turn ALGO 2
+expect set_row 16
+turn K2 -1
+expect set_trail 2
+wait 150
+turn K2 1
+expect set_trail 3
+wait 100
+shot tb_pic.png
+turn SELECT -1
+turn ALGO 4
+expect set_row 12
+turn K1 1
+expect menu_bg 60
+wait 200
+shot tb_menubg.png
+turn K1 -1
+wait 1700
+shot tb_vis.png
+turn SELECT 2
+expect set_cat 3
+expect set_row 21
+wait 100
+shot tb_seq.png
+turn ALGO 2
+turn K1 1
+turn ALGO 1
+turn K1 1
+wait 150
+turn K1 1
+expect set_metro 2
+turn ALGO 3
+turn K1 1
+turn SELECT -3
+expect set_cat 0
+expect set_row 0
+turn ALGO 2
+turn K1 1
+expect set_prio 1
+turn ALGO 4
+turn K1 1
+expect set_limiter 1
+wait 100
+shot tb_sound.png
+turn SELECT 4
+expect set_cat 4
+wait 100
+shot tb_saves.png
+turn SELECT 1
+expect set_cat 5
+wait 100
+shot tb_about.png
+tap GLO
+# COUNT-IN (a bar of clicks at 120 BPM: 2 s), then REC with the METRONOME on, MIDI clock out
+expect clicks 0
+tap REC
+wait 1250
+expect clicks 3
+expect count_left >0
+expect seq_run 0
+wait 1000
+expect clicks 5
+expect count_left 0
+expect seq_run 1
+wait 1000
+expect clocks_out >40
+tap PLAY
+wait 100
+expect seq_run 0
+tap PLAY
+wait 100
+tap PLAY
+# KEY PRIORITY LOWEST: the lower key keeps playing; let go, the other
+key 7 down
+wait 50
+key 9 down
+wait 50
+expect note 60
+key 7 up
+wait 50
+expect note 62
+key 9 up
+# pitch bend (BEND RANGE 2): up all the way, then the middle
+midi USB E0 7F 7F
+wait 50
+expect bend_x1000 1122
+midi USB E0 00 40
+wait 50
+expect bend_x1000 1000
+# SAVES: CLEAR slot 1, COPY A > B, FACTORY RESET
+tap GLO
+expect set_cat 5
+expect set_row 32
+turn K4 1
+expect slots_mask 0
+turn ALGO 1
+turn K4 1
+wait 200
+expect fa 1125027237
+expect fb 1125027237
+# (0.2.08, the user: FACTORY RESET in ABOUT, the last row)
+turn ALGO 5
+expect set_row 38
+turn K1 1
+wait 100
+shot tb_factory_armed.png
+expect set_metro 2
+# (one quick turn of two detents only arms it: the test agents)
+turn K1 1
+expect set_metro 2
+wait 500
+turn K1 1
+wait 300
+expect set_metro 0
+expect set_prio 0
+expect set_limiter 0
+expect pic_pal 6
+expect settings 0
+expect slots_mask 0
+# REC again in the count-in stops it (the test agents: it armed REC while stopped)
+tap GLO
+wait 150
+turn SELECT -5
+turn SELECT 3
+expect set_row 21
+turn ALGO 2
+expect set_row 23
+turn K1 1
+tap GLO
+tap REC
+wait 500
+tap REC
+wait 100
+expect count_left 0
+expect seq_run 0
+key 7 down
+wait 100
+key 7 up
+expect steps_on 0

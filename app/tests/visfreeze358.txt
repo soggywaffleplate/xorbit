@@ -1,0 +1,16 @@
+# 0.3.58 (the user): the colour image's change: no chunky old picture (it grows in from black); silent, the new one is
+# simply there; TRAIL FREEZE (the new default): after the sound the picture holds still
+wait 4800
+expect set_trail 3
+key 7 down
+wait 1500
+key 7 up
+wait 200
+shot vf_a.png
+wait 1500
+shot vf_b.png
+turn PRESET 1
+wait 1500
+tap HOME
+wait 1200
+shot vf_c.png

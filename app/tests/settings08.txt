@@ -1,0 +1,40 @@
+# 0.2.08 (the user): SONG INFO turned in SETTINGS: a preview at the top (gone after 3 s, on another row, at once on
+# (0.3.19: KEY NAMES is VISUALS' last row now: the cursor stops at 18, three back is SONG INFO)
+# OFF); CPU CORE 1X / 2X: changed, a panel and K2-K4 RESTART / TURN; the cursor stops at a tab's ends
+wait 4800
+tap GLO
+turn SELECT -5
+turn SELECT 4
+expect set_cat 4
+expect set_row 28
+turn ALGO 1
+expect set_row 29
+turn ALGO 8
+expect set_row 31
+turn ALGO -2
+expect set_row 29
+turn K1 -1
+wait 100
+expect songinfo 1
+shot set08_preview.png
+wait 3200
+shot set08_preview_gone.png
+turn ALGO 1
+expect set_row 30
+turn K1 -1
+wait 100
+expect cpu2_set 0
+shot set08_cpu_panel.png
+turn K1 1
+wait 100
+expect cpu2_set 1
+# PRESET on CPU CORE changes its value, never restarts (0.2.09, the user: it restarted)
+turn PRESET -1
+wait 100
+expect cpu2_set 0
+expect settings 1
+expect set_row 30
+turn PRESET 1
+wait 100
+expect cpu2_set 1
+expect settings 1

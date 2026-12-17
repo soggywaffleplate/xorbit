@@ -1,0 +1,12 @@
+# 0.2.26, the user: UNREAL SUPER HERO 3's start was slow and glitchy: a song that keeps lists makes every sample (QUALITY
+# FULL), even made heavy (song_cap): no skipped samples
+wait 4800
+expect songlib=25 0
+wait 3300
+tap PLAY
+wait 1500
+expect song_dec 1
+expect song_cap=1 0
+wait 3000
+expect song_dec 1
+expect song_cap=0 0

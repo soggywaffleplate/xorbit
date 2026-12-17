@@ -1,0 +1,11 @@
+# 0.2.26: songs that keep big lists from sample to sample play in a song's room (kept lists): UNREAL SUPER HERO 3
+# (12288), SQUSINSAW (13824), UWA!! SO TEMPERATE (12288 queue): no TOO BIG, sound, MEM shown
+wait 4800
+expect songlib=25 0
+wait 3300
+tap PLAY
+wait 3000
+expect song_play 1
+expect song_peak >2000
+shot kept_unreal.png
+# (0.2.27: UWA!! and SINEWAVE MELODY out of the list: too heavy for the FM1)

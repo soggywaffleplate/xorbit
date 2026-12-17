@@ -1,0 +1,12 @@
+# 0.2.23: Signed Bytebeat as dollchan plays it: 0 is silence (the + 128 flipped every sample's top bit: 0 played as -128)
+wait 4800
+sysex F0 7D 58 44 50 00 01 00 3E 40 74 26 30 F7
+wait 600
+expect song_play 1
+wait 1000
+expect song_peak <200
+sysex F0 7D 58 44 50 01 01 00 3E 40 28 74 26 36 34 29 2D 33 32 F7
+wait 600
+wait 1000
+expect song_peak >7000
+expect song_peak <9000

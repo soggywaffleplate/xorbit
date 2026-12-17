@@ -1,0 +1,26 @@
+# the boot screen (APP_SPLASH): black, no name on paper (0.1.35, the user's ask)
+expect splash_lit.0.240 0
+splashshot i_splash.png
+expect backlight 16
+# the lights bloom with it (0.1.36): the glow growing, everything lit at the logo, gone by the end
+wait 400
+expect dim_ns 780
+wait 1100
+shot i_intro1.png
+wait 1100
+shot i_intro2.png
+wait 900
+shot i_intro3.png
+wait 1200
+shot i_main.png
+press FX
+tapkey 22
+release FX
+wait 50
+key 14 down
+wait 1500
+shot i_bubbles.png
+key 14 up
+tap EDIT
+wait 100
+shot i_function.png

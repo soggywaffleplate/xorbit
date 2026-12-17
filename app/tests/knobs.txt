@@ -1,0 +1,110 @@
+# 0.1.75 (the user's design): the main screen's K1-K4 are the sound's picked numbers (no pages; a turn only to values
+# that play and sound different); EDIT taps FUNCTION (every number and sign, 4 a page, as ever), then the keyboard,
+# then closed; FX is TIME (a tap the page, held anywhere KEYS / SYNC; SELECT there the BPM, SEL resets the rhythm);
+# ENV only the envelope
+wait 4800
+expect hand_ok 0
+# (0.1.76: K1-K4 left to right in the code on every sound; SIERPINSKI had K2 on its 3rd number)
+expect picks_order 0
+expect fn 0
+expect picks 2
+expect pick1 5
+expect pick2 8
+turn K1 1
+wait 150
+expect pick1 6
+turn K1 -1
+wait 150
+turn K1 -1
+wait 150
+expect pick1 4
+# (K1 onto K2's value: still its own number, K2 stays)
+turn K1 1
+wait 150
+turn K1 1
+wait 150
+turn K1 1
+wait 150
+turn K1 1
+wait 150
+expect pick1 8
+expect picks 2
+turn K1 -1
+wait 150
+turn K1 -1
+wait 150
+turn K1 -1
+wait 150
+turn K1 -1
+wait 150
+expect pick1 4
+expect pick2 8
+shot k_main.png
+press SEL
+turn K1 1
+release SEL
+expect locks 1
+press SEL
+turn K1 1
+release SEL
+expect locks 0
+# EDIT: FUNCTION, then the keyboard, then closed
+tap EDIT
+expect fn 1
+expect kb 0
+shot k_function.png
+tap EDIT
+expect fn 0
+expect kb 0
+# (0.1.84: the keyboard is EDIT held; a tap of EDIT is FUNCTION on / off)
+press EDIT
+wait 700
+release EDIT
+expect kb 1
+expect fn 0
+tap EDIT
+expect kb 0
+expect fn 0
+expect fn 0
+# ENV: one tap open, one closed
+tap ENV
+expect env 1
+tap ENV
+expect env 0
+# FX: TIME; SELECT the BPM; SEL a reset
+tap FX
+expect env 2
+turn SELECT 1
+wait 150
+expect bpm 121
+turn SELECT -1
+wait 150
+expect bpm 120
+key 5 down
+wait 700
+expect rhythm >60
+tap SEL
+expect rhythm <30
+key 5 up
+shot k_time.png
+tap FX
+expect env 0
+# held FX anywhere: SYNC on / off
+expect tm_sync 0
+press FX
+wait 700
+release FX
+expect tm_sync 1
+expect env 0
+press FX
+wait 700
+release FX
+expect tm_sync 0
+# EDIT held + a black key: that FUNCTION key at once (A / B), no keyboard (0.2.02: was FX)
+press EDIT
+wait 700
+tapkey 22
+release EDIT
+wait 50
+expect prog 1
+expect tm_sync 0

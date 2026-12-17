@@ -1,0 +1,70 @@
+# 0.1.79 (the user): in the colour image the two first sounds keep their own picture when their knobs turn, and the
+# knobs bend that picture (SQUARES' shift: taller / wider squares; SIERPINSKI's numbers: rows, mask, line width,
+# colours); was: a turn fell back to the general look, a new pattern each value
+wait 4800
+expect lib=4 0
+wait 200
+press HOME
+wait 100
+turn SELECT 1
+wait 100
+release HOME
+expect view 1
+expect prog 0
+expect sq_zoom 1
+key 7 down
+wait 600
+expect zoom_x100 >95
+expect zoom_x100 <105
+shot ci_sq8.png
+key 7 up
+turn K1 -1
+wait 300
+expect sq_zoom 1
+expect pick1 7
+key 7 down
+wait 600
+shot ci_sq7.png
+key 7 up
+turn K1 2
+wait 300
+expect pick1 >8
+expect sq_zoom 1
+key 7 down
+wait 600
+shot ci_sq9.png
+key 7 up
+# SIERPINSKI on B: B louder, B edited
+turn ALGO 100
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 1
+expect lib=6 0
+wait 200
+expect sq_zoom 2
+key 7 down
+wait 600
+# (0.1.80, the user: SIERPINSKI too slow in the first octave: 3x; 0.3.66, the user: choppy on fast notes: 1.2x, up high by its root; key 7 = C4)
+expect zoom_x100 >210
+expect zoom_x100 <230
+# (0.1.81, the user: editing SIERPINSKI in colour lagged: the general picture was remade each turn and lit each
+# frame though not shown; was ~1240 us a frame on the host, now ~2)
+expect pw_us <200
+shot ci_si.png
+key 7 up
+turn K4 -1
+wait 300
+expect sq_zoom 2
+key 7 down
+wait 600
+shot ci_si_k4.png
+key 7 up
+turn K3 1
+wait 300
+expect sq_zoom 2
+key 7 down
+wait 600
+shot ci_si_k3.png
+key 7 up

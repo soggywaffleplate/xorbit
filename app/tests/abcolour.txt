@@ -1,0 +1,23 @@
+wait 4800
+turn ALGO 8
+press HOME
+wait 700
+release HOME
+key 7 down
+wait 800
+shot m_a.png
+press FX
+tapkey 22
+release FX
+wait 300
+shot m_b.png
+tap EDIT
+wait 300
+shot f_b.png
+tap EDIT
+tap EDIT
+tap ENV
+wait 300
+shot e_b.png
+tap ENV
+key 7 up

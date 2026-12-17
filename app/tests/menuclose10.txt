@@ -1,0 +1,81 @@
+# 1.0 (the user's pick): the presets menu never shuts by itself; PLAY/STOP shuts it and does only that (a song or the
+# sequencer left as they were); a pick not kept goes (NOT KEPT), unless AUTO ADD kept it. K4 keeps and shuts at once;
+# after that K4 rests 2 s (it ran into the screen's K4: a song's RATE)
+wait 4800
+expect lib=0 0
+wait 300
+turn PRESET -1
+wait 100
+expect lib_on 1
+expect lib_pend 1
+wait 15000
+expect lib_on 1
+shot menuclose_open.png
+tap HOME
+wait 100
+expect lib_on 0
+expect lib_pend 0
+expect loop 0
+expect aeq=t*(t>>5|t>>8) 1
+# AUTO ADD on: kept at once, PLAY/STOP shuts it, the pick stays
+turn PRESET -1
+wait 100
+turn K2 1
+wait 100
+expect auto_add 1
+turn PRESET -1
+wait 6000
+expect lib_on 1
+tap HOME
+wait 100
+expect lib_on 0
+expect aeq=t*(t>>5|t>>8) 0
+turn PRESET 1
+wait 100
+turn K2 -1
+wait 100
+tap HOME
+wait 100
+# a song playing: tried another, PLAY/STOP: the first back, playing on from where it was
+expect songlib=10 0
+wait 3300
+tap PLAY
+wait 1000
+expect song_play 1
+turn PRESET 1
+wait 300
+tap HOME
+wait 300
+expect lib_on 0
+expect song_play 1
+expect song_rate 44100
+expect song_t >40000
+# paused: stays paused
+tap PLAY
+wait 100
+expect song_play 0
+turn PRESET 1
+wait 300
+tap HOME
+wait 300
+expect song_play 0
+# K4 keeps a song; K4 then rests 2 s on the song screen (its RATE unmoved), then RATE again
+turn PRESET 1
+wait 200
+turn PRESET -1
+wait 200
+turn K4 1
+wait 100
+tap HOME
+wait 150
+expect lib_on 0
+expect k4_grace 0
+expect song_rate 44100
+turn K4 1
+wait 100
+expect song_rate 44100
+wait 2100
+expect k4_grace 0
+turn K3 1
+wait 100
+expect song_rate >44100

@@ -1,0 +1,22 @@
+# 1.0 (the user): on the song screen a white key (a jump) no longer brings up the black keys' row; a black key does
+# (for 3 s), key 11 keeps it on
+wait 4800
+expect songlib=10 0
+wait 3300
+tap PLAY
+wait 500
+expect skrow_shown 0
+tapkey 7
+wait 200
+expect skrow_shown 0
+tapkey 10
+wait 200
+expect skrow_shown 1
+wait 3200
+expect skrow_shown 0
+tapkey 25
+expect skrow_shown 1
+tapkey 7
+expect skrow_shown 1
+tapkey 25
+expect skrow_shown 0

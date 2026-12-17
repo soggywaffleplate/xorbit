@@ -1,0 +1,107 @@
+# 0.3.27: the audit's bugs fixed. The SAVE lesson's save is pretend (the real slots untouched); JAM REC keeps the
+# tricks page (LOOP first once it plays); A+B drifts both sides; SKIP moves one a click; the message band clear of
+# the pages' headers; the lesson card above the K boxes; t and | drawn in the card
+wait 4800
+expect les_auto=1 0
+expect slots 0
+expect les=19 0
+wait 300
+press SAVE
+wait 400
+key 7 down
+wait 60
+key 7 up
+wait 400
+release SAVE
+wait 1000
+expect les_step 1
+expect slots 0
+press EDIT
+wait 400
+key 7 down
+wait 60
+key 7 up
+wait 300
+release EDIT
+wait 1000
+expect les_fin 1
+expect slots 0
+tap OCT-
+wait 300
+tap HOME
+wait 300
+expect les -1
+expect slots 0
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+tap REC
+wait 300
+expect live_page 0
+key 7 down
+wait 200
+key 7 up
+wait 300
+tap REC
+wait 600
+expect live_page 3
+shot fx_holding.png
+tap HOME
+wait 300
+expect live_eng 1
+expect setf=t*(t>>9|t>>13)&16 1
+wait 300
+tap HOME
+wait 300
+expect live_eng 2
+expect beq=t*(t>>9|t>>13)&16 1
+press LFO
+wait 700
+release LFO
+wait 5000
+expect beq=t*(t>>9|t>>13)&16 0
+press LFO
+wait 700
+release LFO
+wait 300
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 0
+tap FX
+wait 300
+expect tm_skip 1
+turn K1 1
+wait 30
+turn K1 1
+wait 30
+turn K1 1
+wait 30
+turn K1 1
+wait 30
+expect tm_skip 5
+turn PRESET 1
+wait 300
+shot fx_timeband.png
+tap ARP
+wait 300
+turn PRESET 1
+wait 300
+expect ui_overlap 0
+shot fx_arpband.png
+tap HOME
+wait 300
+expect les=1 0
+wait 300
+tap SEL
+wait 200
+tap SEL
+wait 200
+tap SEL
+wait 200
+tap SEL
+wait 200
+shot fx_card8.png

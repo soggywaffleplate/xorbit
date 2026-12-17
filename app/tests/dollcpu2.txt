@@ -1,0 +1,26 @@
+# 0.2.00 xorbit doll (the user): both cores make a song, alternate stretches, each its own copy of the engine; the
+# samples as the browser's (SONG 1 at 8000, node's); a song with a running total: one core
+wait 4800
+expect set_cpu2=1 0
+reboot
+wait 4800
+expect cpu2_on 1
+expect songlib=0 0
+wait 3300
+expect song_two 1
+turn K3 -5
+expect song_rate 8000
+tap PLAY
+expect song_play 1
+wait 1600
+expect song_ring=15000 -30208
+# (1.0: the ring keeps ~3000 heard samples for the scope, so less is made ahead: 20000 a moment later)
+wait 300
+expect song_ring=20000 -30720
+expect song_peak >5000
+# GRANDDAD (a running total): this core alone
+expect songlib=11 0
+wait 3300
+expect song_two 0
+expect song_peak >200
+expect set_cpu2=0 0

@@ -1,0 +1,52 @@
+# live REC (0.1.52; 0.2.28: REC held K1-K4 KNOBS DO, QUANTIZE, LENGTH, BPM; recording K4 SOUNDS): tap REC records on top, the keys go in; REC held + K1-K4 (no new
+# take); SOUNDS on: PRESET mid-take writes that sound into the next notes; REC held and let go: a fresh take
+wait 4800
+# (0.2.78: KNOBS DO SOUND is the default now: this test plays with SETTINGS)
+press REC
+wait 300
+turn K1 1
+release REC
+wait 100
+expect rec_knobs 1
+expect steps_on 0
+tap REC
+wait 100
+expect loop 3
+key 7 down
+wait 150
+key 7 up
+wait 300
+expect steps_on 1
+shot r_rec.png
+press REC
+wait 400
+shot r_held.png
+turn K2 2
+expect quant 2
+turn K2 -2
+turn K3 -8
+turn K4 10
+release REC
+expect rec_mode 0
+turn K4 1
+expect rec_mode 1
+turn K4 -1
+expect rec_mode 0
+expect loop 3
+expect steps_on 1
+key 9 down
+wait 150
+key 9 up
+wait 200
+shot r_sounds.png
+wait 3000
+press REC
+wait 800
+release REC
+wait 100
+expect steps_on 0
+expect loop 3
+tap REC
+wait 100
+expect loop 2
+shot r_play.png

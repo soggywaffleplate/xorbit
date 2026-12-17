@@ -1,0 +1,25 @@
+# 0.3.46 (the user): in JAM the A-B slider mutes the code beside a song again: a crossfader (both whole in the middle,
+# the far end silent); a song added puts the slider in the middle
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 2000
+expect song_on 1
+expect mix 50
+expect code_gain 100
+turn ALGO -20
+wait 500
+expect mix 0
+expect code_gain 0
+turn ALGO 20
+wait 500
+expect mix 100
+expect code_gain 100

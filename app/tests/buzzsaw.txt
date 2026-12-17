@@ -1,0 +1,8 @@
+# 0.2.72 (the user): the old BUZZSAW off LEAD (hidden, its number kept); TWINKLE renamed BUZZSAW, in PAD
+wait 4800
+expect lib=20 0
+wait 100
+expect lib_cat 0
+turn PRESET 1
+wait 200
+shot buzz_menu.png

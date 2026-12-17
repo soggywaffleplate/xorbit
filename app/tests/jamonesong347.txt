@@ -1,0 +1,47 @@
+# 0.3.47 (the user): JAM can't do two songs: hold EDIT + PRESET on B with a song on A is refused; FULL with two songs
+# into JAM: B becomes a code
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 1500
+expect songs_on 1
+tap HOME
+wait 300
+expect live_eng 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 1000
+expect songs_on 1
+shot jo_refused.png
+press GLO
+wait 700
+release GLO
+wait 800
+expect live 0
+expect songlib=5 0
+wait 1500
+press HOME
+wait 700
+release HOME
+wait 300
+expect songlib=6 0
+wait 1500
+expect songs_on 3
+press GLO
+wait 700
+release GLO
+wait 1000
+expect live 1
+expect songs_on 1
+shot jo_entry.png

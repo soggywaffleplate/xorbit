@@ -1,0 +1,44 @@
+# 0.2.73 (the user: a step's picked sound still sounded as the main one, then a glitch; 3 held, one outlined)
+wait 4800
+tap SEQ
+wait 400
+tapkey 0
+tapkey 2
+tapkey 4
+tapkey 6
+tapkey 7
+tapkey 9
+tapkey 11
+tapkey 12
+wait 200
+# three held: each pad fills, then all three outlined
+key 0 down
+key 2 down
+key 4 down
+wait 150
+shot three_fill.png
+wait 400
+shot three_held.png
+turn PRESET 3
+wait 600
+expect steps_snd 3
+expect live_lib >0
+key 0 up
+key 2 up
+key 4 up
+wait 300
+# the picked sound is what plays: no step begins on another sound's table, at a slow FM1's table speed
+key 6 down
+wait 500
+turn PRESET 6
+wait 300
+key 6 up
+wait 500
+expect tab_cap=25 0
+expect seq_tab_late 0
+tap PLAY
+wait 8000
+expect seq_tab_late <2
+tap PLAY
+wait 300
+expect tab_cap=0 0

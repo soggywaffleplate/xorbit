@@ -1,0 +1,28 @@
+# 0.3.49 (the user): the song's VOLUME set in JAM (40 %) made songs quiet outside JAM: JAM's SONG set has its own
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 1000
+tap EDIT
+wait 300
+expect live_k 5
+turn K4 -6
+wait 300
+expect jam_svol 40
+expect song_vol 0
+tap EDIT
+wait 300
+press GLO
+wait 700
+release GLO
+wait 800
+expect live 0
+expect song_vol 0

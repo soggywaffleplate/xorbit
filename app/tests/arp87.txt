@@ -1,0 +1,89 @@
+# 0.1.87 (the user: the ARP needed its own page, simple): tap ARP the page (K1 PATTERN, K2 RATE on the BPM, K3 OCTAVES,
+# K4 GATE; PRESET ON / OFF, SELECT BPM, SEL LATCH); held alone anywhere ON / OFF (the bar); old saves read as before
+wait 4800
+expect arp 0
+tap ARP
+expect env 3
+shot arp_off.png
+turn PRESET 1
+expect arp 1
+expect arp_pat 0
+expect arp_ms 167
+key 7 down
+key 11 down
+key 14 down
+wait 700
+expect arp_k 3
+shot arp_on.png
+# OCTAVES 2: the chord again an octave up
+turn K3 1
+wait 300
+expect arp_k 6
+# RATE faster: 1/16 at 120 = 125 ms
+turn K2 1
+expect arp_ms 125
+# PATTERN: PLAYED (the 5th)
+turn K1 1
+turn K1 1
+turn K1 1
+turn K1 1
+expect arp_pat 4
+turn K1 1
+expect arp_pat 4
+# GATE to 100
+turn K4 5
+wait 400
+shot arp_play.png
+key 7 up
+key 11 up
+key 14 up
+wait 300
+expect arp_k 0
+# LATCH (SEL): it plays on after letting go
+tap SEL
+expect arp_latch 1
+key 7 down
+key 11 down
+wait 300
+key 7 up
+key 11 up
+wait 500
+expect arp_k 4
+expect arp_note >0
+# a new chord after letting go replaces it
+key 14 down
+wait 300
+key 14 up
+wait 300
+expect arp_k 2
+tap SEL
+expect arp_latch 0
+wait 300
+expect arp_k 0
+# SELECT on the page: the BPM, the rates follow
+turn SELECT 10
+expect bpm >120
+expect arp_ms <125
+turn SELECT -10
+# ARP closes the page; held alone: ON / OFF anywhere (the bar)
+tap ARP
+expect env 0
+expect arp 1
+press ARP
+wait 300
+expect hold_arp 1
+wait 400
+release ARP
+expect arp 0
+press ARP
+wait 700
+release ARP
+expect arp 1
+press ARP
+wait 300
+key 7 down
+wait 50
+key 7 up
+wait 400
+release ARP
+expect arp 1

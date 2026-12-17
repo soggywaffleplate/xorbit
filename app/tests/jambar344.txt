@@ -1,0 +1,27 @@
+# 0.3.44 (the user): JAM's bar: the BPM shows while the loop plays (PLAY n/16 hid it), the beat's chip one width
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+shot jb_idle.png
+tap REC
+wait 300
+key 7 down
+wait 200
+key 7 up
+wait 300
+tap REC
+wait 1500
+expect ui_overlap 0
+shot jb_play.png
+press SEQ
+wait 200
+turn SELECT 12
+wait 200
+release SEQ
+wait 300
+expect bpm 132
+expect ui_overlap 0
+shot jb_bpm.png

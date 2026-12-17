@@ -1,0 +1,20 @@
+# 0.2.33, the audit D1 / F1: QUANTIZE OFF, a key still down when REC goes off: its release goes in then; no note hangs
+wait 4800
+press REC
+wait 300
+turn K2 2
+release REC
+tap REC
+wait 70
+key 0 down
+wait 200
+tap REC
+wait 50
+key 0 up
+wait 20
+expect nev 2
+wait 2000
+expect ev_sounding <0
+tap PLAY
+wait 100
+expect cur_note <0

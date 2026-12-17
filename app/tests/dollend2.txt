@@ -1,0 +1,52 @@
+# 0.2.17, the user: a cleared song closed says NOT SAVED; a song with an end stops there (ENDED, clock and picture);
+# a held stutter keeps the clock where it plays and carries on from there
+wait 4800
+expect songlib=0 0
+wait 3300
+press EDIT
+wait 700
+release EDIT
+wait 200
+press SEL
+wait 700
+release SEL
+wait 300
+tap EDIT
+wait 150
+expect tag_on 1
+# reopened: the code is back (the cursor at its end), not the empty text; undo none needed
+wait 2500
+press EDIT
+wait 700
+release EDIT
+wait 300
+expect kb_cur >40
+tap EDIT
+wait 300
+expect song_on 1
+expect songlib=5 0
+wait 3300
+tap PLAY
+wait 300
+turn SELECT 60 600
+wait 3000
+expect song_play 0
+expect song_t >3900000
+expect song_t <3940000
+shot dollend2_end.png
+tap PLAY
+wait 500
+expect song_play 1
+expect song_t <48000
+wait 3000
+key 4 down
+wait 300
+expect song_t >480000
+expect song_t <530000
+wait 2500
+expect song_t >480000
+expect song_t <530000
+key 4 up
+wait 100
+expect song_t >480000
+expect song_t <540000

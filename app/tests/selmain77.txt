@@ -1,0 +1,44 @@
+# 0.2.77 (the user): SEL on the main screen (FUNCTION closed) pages K1-K4 too: the picked 4 > every number 4 at a time
+# > the signs > the picked 4. A new sound or HOME: the picked 4 again
+wait 4800
+expect lib=1 0
+wait 300
+expect aeq=t*(42&t>>10) 1
+expect page 0
+tap SEL
+wait 100
+expect main_pg 1
+expect page 0
+expect kset 0
+turn K2 1
+wait 100
+expect aeq=t*(42&t>>10) 0
+shot selmain_numbers.png
+tap SEL
+wait 100
+expect kset 1
+expect page 0
+shot selmain_signs.png
+tap SEL
+wait 100
+expect main_pg 0
+expect kset 0
+tap SEL
+wait 100
+expect main_pg 1
+expect kset 0
+expect lib=1 0
+wait 300
+expect main_pg 0
+expect kset 0
+tap SEL
+wait 100
+tap SEL
+wait 100
+expect kset 1
+press HOME
+wait 700
+release HOME
+wait 100
+expect kset 0
+expect main_pg 0

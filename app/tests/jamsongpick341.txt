@@ -1,0 +1,39 @@
+# 0.3.41 (the user): a song into JAM: hold EDIT + turn PRESET: the songs onto the side in front, it plays; EDIT let go
+# after: no keyboard; a plain PRESET turn puts a code back
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 500
+expect live 1
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 3300
+expect kb 0
+expect song_on 1
+expect song_playing 1
+shot jsp_song.png
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 3300
+expect song_on 1
+turn PRESET 1
+wait 600
+expect song_on 0
+press EDIT
+wait 200
+turn PRESET 1
+wait 300
+release EDIT
+wait 3000
+shot jsp_diag.png
+expect jamlook=3 0
+wait 1500
+shot jsp_led.png
+expect jamlook=0 0

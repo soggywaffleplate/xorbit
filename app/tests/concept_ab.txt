@@ -1,0 +1,33 @@
+# A / B in colour (concept): FUNCTION on A; on B with every accent pink (2) or only the labels (1); the main screen
+wait 4800
+press HOME
+wait 700
+release HOME
+turn ALGO 8
+key 7 down
+wait 900
+expect concept_ab2 0
+tap EDIT
+wait 300
+shot ab_fx_a.png
+press FX
+tapkey 22
+release FX
+wait 300
+shot ab_fx_b2.png
+expect concept_ab1 0
+wait 200
+shot ab_fx_b1.png
+tap EDIT
+tap EDIT
+wait 300
+shot ab_main_b1.png
+expect concept_ab2 0
+wait 200
+shot ab_main_b2.png
+expect lib_open 0
+wait 400
+shot ab_lib_b2.png
+expect lib_close 0
+expect concept_ab2 0
+key 7 up

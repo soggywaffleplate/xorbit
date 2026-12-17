@@ -1,0 +1,4 @@
+wait 4800
+tap ENV
+wait 200
+shot dock.png

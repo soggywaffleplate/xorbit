@@ -1,0 +1,71 @@
+# 0.2.16: the 0.2.15 audit's blockers (batch 1): each the way the audit found it
+wait 4800
+# B3: a paste that does not read is not stored
+sysex F0 7D 58 44 50 00 00 00 3E 40 74 2A 28 F7
+wait 400
+expect paste_mask 0
+# H1: a song whose loop never ends: the FM1 no longer hangs (each sample stops after 8192 turns back)
+sysex F0 7D 58 44 50 01 00 00 3E 40 52 3D 28 29 3D 3E 7B 66 6F 72 28 69 3D 30 3B 69 3E 3D 30 3B 69 2B 2B 29 7B 7D 72 65 74 75 72 6E 20 30 7D 2C 52 28 29 2B 74 F7
+wait 400
+expect paste_mask 2
+tap PLAY
+wait 1500
+expect song_on 1
+# A1: a song cleared in the keyboard and closed: not saved
+expect songlib=0 0
+wait 3300
+press EDIT
+wait 700
+release EDIT
+wait 200
+press SEL
+wait 700
+release SEL
+wait 300
+tap EDIT
+wait 400
+expect paste_mask 2
+# A4 / H2: an edit, then HOME: saved first
+expect songlib=0 0
+wait 3300
+press EDIT
+wait 700
+release EDIT
+wait 200
+tap SEL
+wait 100
+turn K1 5
+wait 200
+turn K4 -1
+wait 600
+tap HOME
+wait 400
+tap EDIT
+wait 400
+expect paste_mask 3
+tap HOME
+wait 200
+# E1: a white key held, A / B switched, let go: the stutter ends on the song's side
+expect songlib=1 0
+wait 3300
+tap PLAY
+wait 300
+key 4 down
+wait 600
+tap HOME
+wait 100
+key 4 up
+wait 100
+tap HOME
+wait 100
+expect prog 0
+expect song_stut 0
+# B1: SAVE + white key with a song on a side: saved too (0.3.66, the user: saves keep songs)
+expect slots_mask 0
+press SAVE
+wait 400
+tapkey 0
+wait 100
+release SAVE
+wait 200
+expect slots_mask 1

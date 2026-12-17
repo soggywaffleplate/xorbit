@@ -1,0 +1,59 @@
+# 1.0 (the user): a song's info shows what it opens in (its own view / zoom / speed): a built-in song's is fixed,
+# a pasted one's is set on its EDIT page (OPENS IN: turn right = the view on screen now, saved with it; left = yours)
+wait 4800
+expect songlib=30 0
+wait 3300
+tap PLAY
+wait 300
+# HI: POINTS (4 << 4), 1/16X (zoom 6: 7): 128 + 64 + 7
+expect song_pv 199
+tap EDIT
+wait 100
+turn ALGO -20
+turn ALGO 8
+expect sedit_row 8
+shot opens_hi.png
+turn PRESET 1
+wait 100
+expect song_pv 199
+tap EDIT
+tap PLAY
+# a pasted song: none (yours back: COMBINED), then WAVEFORM 1/2X kept as its own
+sysex F0 7D 58 44 50 00 00 00 3E 40 74 2A 28 74 3E 3E 35 7C 74 3E 3E 38 29 F7
+wait 300
+expect song_pv 128
+expect sp_view 0
+tap EDIT
+wait 100
+turn ALGO -20
+turn ALGO 6
+expect sedit_row 6
+turn PRESET 1
+wait 150
+turn PRESET 1
+wait 150
+expect sp_view 2
+turn ALGO 2
+expect sedit_row 8
+turn PRESET 1
+wait 200
+# WAVEFORM (3 << 4), 1/2X (zoom 3: 4): 128 + 48 + 4; SPEED 1 (place 7: 8)
+expect song_pv 180
+expect song_ps 136
+shot opens_mine.png
+tap EDIT
+# the view back to COMBINED (FX: K1 VIEW), then a restart: the pasted song opens in its own again
+tap FX
+wait 150
+turn K1 1
+wait 150
+turn K1 1
+wait 150
+tap FX
+expect sp_view 0
+wait 2000
+power
+wait 4800
+expect song_pv 180
+expect sp_view 2
+expect sp_zoom 3

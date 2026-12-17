@@ -1,0 +1,37 @@
+# 0.2.06 (the user: notes went on forever on B after song mode): a key pressed on B (a code) and let go back in song
+# mode on A must end its note; and the other way round
+wait 4800
+expect songlib=0 0
+wait 3300
+tap PLAY
+wait 500
+expect env 5
+# B (black key 10 in song mode = key 22)
+tapkey 22
+wait 100
+expect prog 1
+key 0 down
+wait 200
+expect keys_sounding 1
+# back to A: the song screen (song mode) while the key is held
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 0
+expect env 5
+key 0 up
+wait 200
+expect keys_sounding 0
+# the other way: a key pressed in song mode, let go on B: nothing stuck, the song's stutter off
+key 2 down
+wait 400
+press HOME
+wait 700
+release HOME
+wait 100
+expect prog 1
+key 2 up
+wait 300
+expect keys_sounding 0
+expect song_stut 0

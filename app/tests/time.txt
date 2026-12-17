@@ -1,0 +1,74 @@
+# TIME (0.1.74, after the Prismatic Spray II; 0.1.75: FX opens it). K1 SKIP, K2 RATE, K3 LOOP, K4 FILTER; PRESET KEYS /
+# SYNC (the rhythm on the BPM: 120 = 32 cycles a second; the keys only the pitch). "rhythm" = the table's high byte now
+wait 4800
+tap FX
+wait 100
+expect env 2
+expect tm_sync 0
+expect tm_skip 1
+expect tm_rate 100
+expect tm_loop 0
+expect tm_filter 100
+# RATE 0: the rhythm frozen where the note starts it
+turn K2 -100
+expect tm_rate 0
+key 3 down
+wait 600
+expect rhythm 0
+key 3 up
+turn K2 100
+expect tm_rate 100
+# SYNC: the same rhythm speed on two notes an octave apart (half a second: one beat, 16 cycles)
+turn PRESET 1
+expect tm_sync 1
+wait 300
+key 0 down
+wait 500
+expect rhythm >11
+expect rhythm <21
+key 0 up
+wait 200
+key 12 down
+wait 500
+expect rhythm >11
+expect rhythm <21
+shot time_sync.png
+key 12 up
+# SKIP -1: backwards
+turn K1 -1
+expect tm_skip -1
+wait 200
+key 5 down
+wait 500
+expect rhythm >234
+key 5 up
+turn K1 1
+expect tm_skip 1
+# LOOP: caught at the slice playing (12-16 cycles in, on its own length's grid), 1/16 = 4 cycles held
+wait 200
+key 5 down
+wait 500
+turn K3 1
+wait 150
+turn K3 1
+expect tm_loop 2
+wait 700
+expect rhythm >11
+expect rhythm <20
+shot time_loop.png
+key 5 up
+turn K3 -1
+wait 150
+turn K3 -1
+expect tm_loop 0
+# FILTER
+turn K4 -6
+expect tm_filter <100
+wait 6000
+power
+wait 4800
+expect tm_sync 1
+expect tm_filter <100
+expect env 2
+tap FX
+expect env 0

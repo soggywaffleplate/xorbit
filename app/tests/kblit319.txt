@@ -1,0 +1,13 @@
+# 0.3.19 (the user): a key pressed on the keyboard stayed lit after it was let go: drawn again till it is let go
+wait 4800
+press EDIT
+wait 800
+release EDIT
+wait 200
+expect kb 1
+key 0 down
+wait 150
+shot kblit_down.png
+key 0 up
+wait 150
+shot kblit_up.png

@@ -1,0 +1,10 @@
+wait 700
+shot g_200.png
+wait 500
+shot g_700.png
+wait 600
+shot g_1300.png
+wait 900
+shot g_2200.png
+wait 1200
+shot g_3400.png

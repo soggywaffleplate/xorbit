@@ -1,0 +1,55 @@
+# 0.3.49 (the user: RECORD A LOOP was too short): it teaches QUANTIZE OFF, LENGTH, BPM, REPLACE / OVER while recording
+wait 4800
+expect les_auto=1 0
+expect les=13 0
+wait 300
+tap REC
+wait 1000
+expect les_step 1
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 1000
+expect les_step 2
+shot lrc_k.png
+turn K1 2
+wait 1000
+expect quant 2
+expect les_step 3
+key 7 down
+wait 130
+key 7 up
+wait 170
+key 9 down
+wait 90
+key 9 up
+wait 110
+key 11 down
+wait 70
+key 11 up
+wait 1000
+expect les_step 4
+turn K2 1
+wait 1000
+expect les_step 5
+turn K3 2
+wait 1000
+expect les_step 6
+turn K4 1
+wait 1000
+expect les_step 7
+tap REC
+wait 1000
+expect les_step 8
+tap PLAY
+wait 1000
+expect les_step 9
+press PLAY
+wait 700
+release PLAY
+wait 1200
+expect les_fin 1

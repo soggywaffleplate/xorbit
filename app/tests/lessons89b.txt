@@ -1,0 +1,98 @@
+# 0.2.89: the first start's card: HOME = later (no A / B switch); OCT- + OCT+ opens the list anywhere; in a lesson
+# the list skips a step or stops the lesson; 0.3.61 (the user): in the list OCT- + OCT+ or HOME quit all the way, its
+# START IT OVER row and OCT- held start the lesson over
+wait 4800
+expect les_auto=1 0
+expect lesw=1 0
+wait 100
+tap HOME
+wait 100
+expect les_welcome 0
+expect prog 0
+expect les -1
+press OCT-
+wait 50
+press OCT+
+wait 100
+release OCT+
+release OCT-
+wait 100
+expect les_list 1
+expect octave 0
+expect ui_overlap 0
+turn SELECT 2
+wait 100
+tap OCT+
+wait 200
+expect les 2
+expect les_list 0
+press OCT-
+wait 50
+press OCT+
+wait 100
+release OCT+
+release OCT-
+wait 100
+expect les_list 1
+shot les_listrun.png
+expect ui_overlap 0
+turn SELECT 2
+tap OCT+
+wait 1100
+expect les_list 0
+expect les_step 1
+press OCT-
+wait 50
+press OCT+
+wait 100
+release OCT+
+release OCT-
+wait 100
+press OCT-
+wait 50
+press OCT+
+wait 100
+release OCT+
+release OCT-
+wait 300
+expect les -1
+expect les_list 0
+expect les_prac 0
+# OCT- held in a lesson: from the start
+press OCT-
+wait 50
+press OCT+
+wait 100
+release OCT+
+release OCT-
+wait 100
+expect les_list 1
+turn SELECT 4
+tap OCT+
+wait 300
+expect les 4
+expect les_step 0
+expect les_step=2 0
+wait 200
+expect les_step 2
+press OCT-
+wait 1700
+release OCT-
+wait 300
+expect les 4
+expect les_step 0
+expect octave 0
+# HOME on the list: closed all the way
+press OCT-
+wait 50
+press OCT+
+wait 100
+release OCT+
+release OCT-
+wait 100
+expect les_list 1
+tap HOME
+wait 300
+expect les_list 0
+expect les -1
+expect les_prac 0

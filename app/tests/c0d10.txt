@@ -1,0 +1,13 @@
+# 1.0 (the user: C0D3R4V3 distorted, then slow and low): a song with a running total (x += y += ...) skipped is another
+# sound; it makes every sample now and, short of time, drags a little instead; its FM1 edition at 16000 (pitch step
+# twice a sample) needs ~85 % of the second core. The host's slow-FM1
+# cap makes it short of time here
+wait 4800
+expect song_cap=40 0
+expect songlib=8 0
+wait 3300
+expect song_rate 16000
+tap PLAY
+wait 3000
+expect song_dec 1
+expect song_slow <100

@@ -1,0 +1,22 @@
+# 0.3.16 (the user's picks): JAM's sets row T5 (CODE far left, FX ENV ARP LFO caps far right; a set open: FX:< CODE),
+# G1 (the message line under the K numbers only with a message, the lights by the keys), the beat on the BPM chip
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 400
+expect live 1
+expect ui_overlap 0
+shot jamui_code.png
+tap FX
+wait 300
+expect live_k 1
+expect ui_overlap 0
+shot jamui_fx.png
+tap FX
+wait 300
+expect live_k 0
+key 7 down
+wait 150
+shot jamui_beat.png
+key 7 up

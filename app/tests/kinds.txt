@@ -1,0 +1,43 @@
+# 0.2.24, the user: songs by kind (BYTEBEAT / SIGNED / FLOATBEAT / FUNCBEAT / MINE); the new built-ins play (funcbeat too);
+# a pasted funcbeat is FUNC; a description slides under who made it
+wait 4800
+expect songlib=13 0
+wait 3300
+expect song_sub 1
+tap PLAY
+wait 1500
+expect song_play 1
+expect song_peak >3000
+expect songlib=20 0
+wait 3300
+expect song_sub 3
+tap PLAY
+wait 1500
+expect song_peak >3000
+expect songlib=15 0
+wait 3300
+expect song_sub 2
+tap PLAY
+wait 1500
+expect song_peak >3000
+turn PRESET 1
+wait 300
+shot kinds_func.png
+expect desc_test=1 0
+turn PRESET 1
+wait 300
+shot kinds_desc.png
+wait 900
+shot kinds_desc2.png
+expect desc_test=0 0
+tap HOME
+wait 300
+sysex F0 7D 58 44 50 02 03 02 58 44 72 65 74 75 72 6E 28 74 2C 73 29 3D 3E 2E 33 2A 73 69 6E 28 28 2E 32 34 2A 28 61 62 73 28 31 2D 32 2A 74 2A 28 6E 3D 73 2F 35 30 30 29 25 32 29 2A 32 2D 31 29 2B 2E 30 35 32 2A 28 53 3D 28 78 2C 74 29 3D 3E 73 69 6E 28 28 54 3D 32 2A 50 49 29 2A 74 2A 78 29 29 28 6E 2A 33 32 2C 74 29 29 2A 28 31 2B 53 28 31 2E 31 33 33 37 2C 74 29 29 2A 28 32 2B 28 31 2B 53 28 2E 34 32 2C 74 29 29 2A 31 35 29 2B 54 2A 74 29 F7
+wait 800
+expect song_play 1
+wait 1500
+expect song_peak >3000
+turn PRESET 1
+wait 300
+expect song_sub 4
+shot kinds_mine.png

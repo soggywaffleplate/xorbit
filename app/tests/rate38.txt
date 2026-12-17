@@ -1,0 +1,28 @@
+# 0.2.20, the user: a song made at 38000: its own rate is a RATE stop (K4 on the song screen); SEL held puts RATE back
+wait 4800
+sysex F0 7D 58 44 50 00 00 02 28 70 74 2A 28 74 3E 3E 35 7C 74 3E 3E 38 29 F7
+wait 600
+expect song_rate 38000
+turn K3 1
+wait 100
+expect song_rate 44100
+turn K3 -1
+wait 100
+expect song_rate 38000
+turn K3 -1
+wait 100
+expect song_rate 32000
+turn K3 1
+wait 100
+turn K3 1
+wait 100
+turn K3 1
+wait 100
+expect song_rate 48000
+press SEL
+wait 700
+release SEL
+wait 200
+expect song_rate 38000
+expect tag_on 1
+shot rate38.png

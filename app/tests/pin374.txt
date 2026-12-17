@@ -1,0 +1,63 @@
+# 0.3.74 (the user): HOME + FX pins JAM's tricks in FULL; the lesson TRICKS IN FULL
+wait 4800
+expect les=24 0
+wait 1500
+expect les 24
+expect les_step 0
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 1300
+expect les_step 0
+tap OCT+
+wait 600
+expect les_step 1
+shot pin_code.png
+key 5 down
+wait 80
+key 5 up
+wait 1300
+expect les_step 2
+key 5 down
+wait 80
+key 5 up
+wait 1300
+tap OCT+
+wait 600
+expect les_step 3
+key 25 down
+wait 80
+key 25 up
+wait 1300
+tap OCT+
+wait 600
+expect les_step 4
+key 8 down
+wait 80
+key 8 up
+wait 1300
+expect les_step 5
+expect live_fx 8192
+key 8 down
+wait 80
+key 8 up
+wait 1300
+expect les_step 6
+tap OCT+
+wait 1300
+expect les_step 7
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 1300
+tap OCT+
+wait 600
+expect les_step 8
+expect trk_pin 0
+tap HOME
+wait 1300
+expect les_fin 1

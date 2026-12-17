@@ -1,0 +1,34 @@
+# MINE slots (0.1.43): SAVE held shows the grid, a white key saves; EDIT held + a white key loads; a step's own sound
+wait 4800
+press SAVE
+wait 300
+shot sl_save.png
+tapkey 0
+release SAVE
+expect slot_used.1 1
+tap EDIT
+tapkey 10
+wait 300
+tap EDIT
+tap EDIT
+press EDIT
+tapkey 0
+wait 300
+shot sl_load.png
+release EDIT
+expect fa 1125027237
+# the sequencer: step 3 gets MINE 1 (step held + EDIT + PRESET)
+tap SEQ
+key 4 down
+wait 100
+press EDIT
+turn PRESET 1
+wait 100
+shot sl_pick.png
+release EDIT
+key 4 up
+expect step_slot.2 1
+tap PLAY
+wait 2000
+shot sl_seq.png
+tap PLAY

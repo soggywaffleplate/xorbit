@@ -1,0 +1,39 @@
+# 0.3.01 (the user: SEL's undo in JAM did nothing, the lesson stuck on "undo"): undo across passes; the take's events
+# (QUANTIZE OFF) are in the undo copies too; the lesson's undo step counts undos
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 300
+expect live 1
+tap REC
+wait 50
+expect loop 3
+key 7 down
+wait 120
+key 7 up
+wait 300
+key 9 down
+wait 120
+key 9 up
+wait 300
+expect seq_on 2
+tap SEL
+wait 100
+expect seq_on 0
+key 11 down
+wait 120
+key 11 up
+wait 9000
+key 12 down
+wait 120
+key 12 up
+wait 200
+expect seq_on 2
+tap SEL
+wait 100
+expect seq_on 1
+wait 9000
+tap SEL
+wait 100
+expect seq_on 0

@@ -1,0 +1,25 @@
+# 0.3.26 (the user): the knob boxes on TIME / ARP / DRIFT: a box per choice (DRIFT WHEN 7, WHAT 4, TIME LOOP 8, SKIP 16),
+# so each click moves one box
+wait 4800
+tap FX
+wait 200
+turn K3 2
+wait 100
+turn K1 1
+wait 300
+expect ui_overlap 0
+shot kb_time.png
+tap LFO
+wait 200
+turn K2 2
+wait 100
+turn K1 1
+wait 300
+expect ui_overlap 0
+shot kb_drift.png
+tap ARP
+wait 200
+turn K1 2
+wait 300
+expect ui_overlap 0
+shot kb_arp.png

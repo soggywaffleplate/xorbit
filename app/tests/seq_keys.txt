@@ -1,0 +1,22 @@
+# the SEQ screen's black keys (0.1.33): RANDOM (key 17) makes a pattern, MUTATE (K3: every bar) adds code locks while
+# it plays, CLOCK (key 22) and back, TAP (key 25) sets the tempo
+wait 4800
+tap SEQ
+tapkey 17
+expect seq_any 1
+turn K3 1
+turn K1 120 30
+tap PLAY
+wait 4000
+expect seq_any 2
+tap PLAY
+tapkey 22
+tapkey 22
+tapkey 25
+wait 410
+tapkey 25
+wait 410
+tapkey 25
+wait 50
+expect seq_bpm 120
+tap SEQ

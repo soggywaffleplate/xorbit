@@ -1,0 +1,64 @@
+# 0.2.95 (the user's pick, concept N): JAM's tricks on keys drawn as the FM-1's, a white key pressed glows, the note
+# playing glows in the side's colour; SETTINGS > GENERAL > JAM LOOK: WAVE (default) / LED
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 300
+expect live 1
+expect ui_overlap 0
+shot jam95.png
+key 9 down
+wait 100
+expect ui_overlap 0
+shot jam95_key.png
+key 9 up
+key 1 down
+wait 60
+key 1 up
+wait 100
+expect ui_overlap 0
+shot jam95_trick.png
+key 1 down
+wait 60
+key 1 up
+tap GLO
+wait 100
+expect settings 1
+turn SELECT 2
+wait 100
+turn ALGO 6
+wait 100
+expect set_row 20
+turn K1 3
+wait 100
+tap HOME
+wait 300
+expect ui_overlap 0
+shot jam95_led.png
+tap GLO
+wait 100
+turn K1 -3
+wait 100
+tap HOME
+# SAVE held in JAM: the slots' grid alone (0.2.95, the user: it blended with JAM's screen)
+press SAVE
+wait 400
+expect ui_overlap 0
+shot jam95_save.png
+release SAVE
+wait 200
+expect ui_overlap 0
+# a sound loaded from the saves stays as it is in JAM (0.2.95, the user: JAM turned SYNC on and changed it)
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 0
+expect tm_sync 0
+press GLO
+wait 700
+release GLO
+wait 200
+expect live 1
+expect tm_sync 0

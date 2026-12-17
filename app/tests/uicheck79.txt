@@ -1,0 +1,108 @@
+# 0.2.79 (the user: "make sure you have checkers for the UI": the A-B slider over everything): every main screen, and
+# ALGO turned on it, with no text drawn over other text (ui_overlap prints any pair)
+wait 4800
+expect ui_overlap 0
+turn ALGO 2
+wait 100
+expect ui_overlap 0
+wait 3000
+tap EDIT
+wait 200
+expect ui_overlap 0
+turn ALGO 1
+wait 100
+expect ui_overlap 0
+tap EDIT
+wait 3000
+tap ENV
+wait 200
+expect ui_overlap 0
+turn ALGO -1
+wait 100
+expect ui_overlap 0
+tap ENV
+tap FX
+wait 200
+expect ui_overlap 0
+tap FX
+tap ARP
+wait 200
+expect ui_overlap 0
+tap ARP
+tap LFO
+wait 200
+expect ui_overlap 0
+tap LFO
+tap SEQ
+wait 200
+expect ui_overlap 0
+turn ALGO 1
+wait 100
+expect ui_overlap 0
+tap SEQ
+wait 3000
+turn PRESET 1
+wait 200
+expect ui_overlap 0
+tap HOME
+wait 200
+tap GLO
+wait 200
+expect ui_overlap 0
+tap GLO
+wait 200
+tap REC
+wait 500
+expect ui_overlap 0
+turn ALGO 1
+wait 100
+expect ui_overlap 0
+tap REC
+tap PLAY
+wait 3000
+# LIVE
+press GLO
+wait 700
+release GLO
+wait 3200
+expect live 1
+expect ui_overlap 0
+turn K1 1
+wait 100
+expect ui_overlap 0
+turn ALGO 1
+wait 100
+expect ui_overlap 0
+wait 3000
+turn PRESET 1
+wait 100
+expect ui_overlap 0
+wait 3000
+tap EDIT
+wait 200
+expect ui_overlap 0
+turn ALGO -1
+wait 100
+expect ui_overlap 0
+turn K2 1
+wait 100
+expect ui_overlap 0
+tap EDIT
+wait 3000
+press FX
+wait 300
+expect ui_overlap 0
+key 1 down
+wait 100
+expect ui_overlap 0
+key 1 up
+release FX
+press ENV
+wait 300
+expect ui_overlap 0
+release ENV
+tap REC
+wait 500
+expect ui_overlap 0
+tap REC
+tap PLAY

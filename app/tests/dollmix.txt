@@ -1,0 +1,28 @@
+# 0.2.08 (the user's pick A): a code in front, the other side's song playing: by ALGO as two codes dissolve, 40-60 %
+# a grain of both, past 60 % toward the song its picture, under 40 % the code's
+wait 4800
+expect songlib=0 0
+wait 3300
+tap PLAY
+wait 200
+expect song_play 1
+press HOME
+wait 700
+release HOME
+expect prog 1
+# ALGO at 50 %: a grain of both (B a code in front, its key held)
+turn ALGO -20
+turn ALGO 10
+wait 100
+expect mix 50
+key 7 down
+wait 1500
+shot dollmix_50.png
+key 7 up
+wait 1500
+shot dollmix_50_silent.png
+# ALGO toward A (the song) past 60 % of it: mix 35 = A 65 %: the song's picture
+turn ALGO -3
+wait 1200
+expect mix 35
+shot dollmix_song.png

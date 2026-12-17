@@ -1,0 +1,54 @@
+# 0.3.51 (the user): ARP AND DRIFT: holding ARP before its page left the arp off for the rest: it stays on while the
+# lesson needs it; ONE-KEY off with HOLD still on works (it saved HOLD's chord again)
+wait 4800
+expect les_auto=1 0
+expect les=11 0
+wait 300
+press ARP
+wait 700
+release ARP
+wait 1000
+expect arp 1
+key 7 down
+wait 60
+key 7 up
+key 9 down
+wait 60
+key 9 up
+wait 1000
+expect les_step 2
+press ARP
+wait 700
+release ARP
+wait 600
+expect arp 1
+tap ARP
+wait 1000
+expect les_step 3
+turn K2 2
+wait 1000
+tap SEL
+wait 1000
+key 7 down
+key 11 down
+wait 300
+key 7 up
+key 11 up
+wait 1000
+press ARP
+wait 1000
+tap REC
+wait 300
+release ARP
+wait 1000
+expect one_on 1
+# HOLD still on: ARP + REC with no keys turns ONE-KEY off (at its own step: 0.3.55 holds ARP to the steps that name it)
+expect les_step=9 0
+wait 300
+press ARP
+wait 300
+tap REC
+wait 300
+release ARP
+wait 500
+expect one_on 0

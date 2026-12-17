@@ -1,0 +1,13 @@
+# 0.2.72 (the user: SINEWAVE MELODY's wave lagged till a stutter): a song the second core makes alone does not hold the
+# screen back (5 frames a second) while its ring is under a third; only near empty
+wait 4800
+expect songlib=28 0
+wait 3300
+tap PLAY
+expect cpu2_on 1
+expect song_two 0
+expect song_low 0
+wait 300
+expect song_low 0
+wait 2000
+expect song_low 0

@@ -1,0 +1,1905 @@
+# 0.2.89 (the user: a course like SmileyFace's): every lesson walked with real presses and turns; the card's
+# steps go on, the last card's OCT+ starts the next; the practice copy: the sound, octave and pattern come back
+wait 4800
+expect les_auto=1 0
+tap OCT+
+tap OCT+
+wait 100
+expect octave 2
+tap SEQ
+wait 100
+key 0 down
+wait 60
+key 0 up
+wait 60
+tap SEQ
+wait 100
+expect seq_on 1
+expect lesw=1 0
+wait 100
+expect les_welcome 1
+expect ui_overlap 0
+shot les_welcome.png
+tap OCT+
+wait 200
+expect les 0
+expect les_step 0
+expect les_prac 1
+expect octave 0
+expect seq_on 0
+expect ui_overlap 0
+shot les_card.png
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 60
+wait 1000
+expect les_step 1
+tap OCT+
+wait 1000
+expect les_step 2
+tap OCT-
+wait 1000
+expect les_step 3
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+shot les_fin.png
+tap OCT+
+wait 200
+expect les 1
+expect les_step 0
+turn K1 4
+wait 1000
+expect les_step 1
+turn K2 4
+wait 1000
+expect les_step 2
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+wait 1000
+expect les_step 3
+expect ui_overlap 0
+shot les_knobs.png
+tap SEL
+wait 1000
+expect les_step 4
+turn K1 3
+wait 1000
+expect les_step 5
+tap SEL
+wait 1000
+expect les_step 6
+turn K4 3
+wait 1000
+expect les_step 7
+tap SEL
+wait 1000
+expect les_step 8
+turn K1 2
+wait 1000
+expect les_step 9
+tap SEL
+wait 300
+tap SEL
+wait 300
+tap SEL
+wait 300
+tap SEL
+wait 1000
+expect les_fin 1
+tap OCT+
+wait 200
+expect les 2
+turn PRESET 1
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot les_lib.png
+turn PRESET 1
+wait 50
+turn PRESET 1
+wait 50
+turn PRESET 1
+wait 1000
+expect les_step 2
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+wait 1000
+expect les_step 3
+turn ALGO 1
+wait 1000
+expect les_step 4
+turn K3 1
+wait 1500
+expect les_step 5
+expect ap_mode 1
+turn PRESET 1
+wait 400
+turn PRESET 1
+wait 1500
+expect les_step 6
+turn K3 1
+wait 1500
+expect les_step 7
+turn K3 -2
+wait 1500
+expect les_step 8
+expect ap_mode 0
+turn K4 1
+wait 1000
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 3
+press HOME
+wait 700
+release HOME
+wait 1000
+expect les_step 1
+expect prog 1
+turn K1 4
+wait 1000
+expect les_step 2
+turn ALGO 4
+wait 1000
+expect les_step 3
+press HOME
+wait 700
+release HOME
+wait 1000
+expect les_step 4
+expect prog 0
+tap ENV
+wait 1000
+expect les_step 5
+tap HOME
+wait 1000
+expect les_step 6
+press HOME
+wait 100
+turn SELECT 1
+wait 100
+release HOME
+wait 1000
+expect les_step 7
+expect prog 0
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 4
+tap EDIT
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot les_fn.png
+key 1 down
+wait 60
+key 1 up
+wait 1000
+expect les_step 2
+key 3 down
+wait 60
+key 3 up
+wait 1000
+expect les_step 3
+key 10 down
+wait 60
+key 10 up
+wait 1000
+expect les_step 4
+key 13 down
+wait 60
+key 13 up
+wait 1000
+expect les_step 5
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 5
+press EDIT
+wait 700
+release EDIT
+wait 100
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot les_kb.png
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 2 down
+wait 60
+key 2 up
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+wait 1000
+expect les_step 2
+tap PLAY
+wait 1000
+expect les_step 3
+turn K1 1
+wait 100
+turn K1 1
+wait 1000
+expect les_step 4
+turn K2 1
+wait 1000
+expect les_step 5
+turn K3 -1
+wait 1000
+expect les_step 6
+turn K3 1
+wait 1000
+expect les_step 7
+turn K4 1
+wait 100
+turn K4 1
+wait 1000
+expect les_step 8
+tap OCT+
+wait 1000
+expect kb_pg 1
+expect les_step 9
+tap OCT+
+wait 1000
+expect kb_pg 2
+expect les_step 10
+shot les_kbwords.png
+key 0 down
+wait 60
+key 0 up
+wait 1000
+expect les_step 11
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 6
+press EDIT
+wait 700
+release EDIT
+wait 1000
+expect les_step 1
+expect kb 1
+tap PLAY
+wait 1000
+expect les_step 2
+expect kb_play 1
+turn K1 5
+wait 100
+key 13 down
+wait 60
+key 13 up
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 60
+wait 1000
+expect les_step 3
+turn K4 2
+wait 1000
+expect les_step 4
+key 5 down
+wait 60
+key 5 up
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 1 down
+wait 60
+key 1 up
+wait 60
+key 16 down
+wait 60
+key 16 up
+wait 60
+wait 1000
+expect les_step 5
+turn K4 2
+wait 1000
+expect les_step 6
+key 8 down
+wait 60
+key 8 up
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 1 down
+wait 60
+key 1 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+wait 1000
+expect les_step 7
+turn K3 -1
+wait 100
+turn K3 1
+wait 1000
+expect les_step 8
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 7
+wait 300
+expect kb 1
+expect les_step 0
+tap PLAY
+wait 1000
+expect les_step 1
+turn K4 2
+wait 1000
+expect les_step 2
+turn K4 -2
+wait 1000
+expect les_step 3
+turn K1 9
+wait 100
+key 5 down
+wait 60
+key 5 up
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 1 down
+wait 60
+key 1 up
+wait 60
+key 6 down
+wait 60
+key 6 up
+wait 60
+wait 1000
+expect les_step 4
+turn K4 2
+wait 1000
+expect les_step 5
+key 10 down
+wait 60
+key 10 up
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 60
+wait 1000
+expect les_step 6
+turn K3 -1
+wait 100
+turn K3 1
+wait 1000
+expect les_step 7
+key 13 down
+wait 60
+key 13 up
+wait 60
+key 19 down
+wait 60
+key 19 up
+wait 60
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 1 down
+wait 60
+key 1 up
+wait 60
+key 16 down
+wait 60
+key 16 up
+wait 60
+key 21 down
+wait 60
+key 21 up
+wait 60
+wait 1000
+expect les_step 8
+key 20 down
+wait 60
+key 20 up
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 60
+wait 1000
+expect les_step 9
+turn K4 2
+wait 1000
+expect les_step 10
+tap PLAY
+wait 300
+tap PLAY
+wait 1000
+expect les_step 11
+expect kb_play 1
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+expect les=9 0
+wait 200
+expect les 9
+tap ENV
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot les_env.png
+turn K1 4
+wait 1000
+expect les_step 2
+turn K4 4
+wait 1000
+expect les_step 3
+press HOME
+wait 700
+release HOME
+wait 1000
+expect les_step 4
+expect env_page 1
+press HOME
+wait 700
+release HOME
+wait 1000
+expect les_step 5
+tap ENV
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+expect les=11 0
+wait 200
+expect les 11
+press ARP
+wait 700
+release ARP
+wait 100
+wait 1000
+expect les_step 1
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+wait 1000
+expect les_step 2
+tap ARP
+wait 1000
+expect les_step 3
+turn K2 2
+wait 1000
+expect les_step 4
+tap SEL
+wait 1000
+expect les_step 5
+key 7 down
+key 11 down
+wait 300
+key 7 up
+key 11 up
+wait 1000
+expect les_step 6
+press ARP
+wait 100
+tap REC
+wait 100
+release ARP
+wait 1000
+expect les_step 7
+expect one_on 1
+tap SEL
+wait 1000
+expect les_step 8
+key 2 down
+wait 60
+key 2 up
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+key 6 down
+wait 60
+key 6 up
+wait 60
+wait 1000
+expect les_step 9
+press ARP
+wait 100
+tap REC
+wait 100
+release ARP
+wait 1000
+expect les_step 10
+expect one_on 0
+press ARP
+wait 700
+release ARP
+wait 100
+wait 1000
+expect les_step 11
+tap LFO
+wait 1000
+expect les_step 12
+press LFO
+wait 700
+release LFO
+wait 100
+wait 1000
+expect les_step 13
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 60
+wait 1000
+expect les_step 14
+turn K1 1
+wait 1500
+expect les_step 15
+turn K2 2
+wait 1500
+expect les_step 16
+turn K3 2
+wait 1500
+expect les_step 17
+turn K4 2
+wait 1500
+expect les_step 18
+expect ui_overlap 0
+shot les_drift18.png
+turn PRESET 1
+wait 1500
+expect les_step 19
+press LFO
+wait 700
+release LFO
+wait 100
+wait 1500
+expect les_step 20
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 12
+tap FX
+wait 1000
+expect les_step 1
+turn K1 3
+wait 1000
+expect les_step 2
+turn K2 -2
+wait 1000
+expect les_step 3
+turn K3 2
+wait 1000
+expect les_step 4
+turn K4 4
+wait 1000
+expect les_step 5
+press FX
+wait 700
+release FX
+wait 100
+wait 1000
+expect les_step 6
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 13
+tap REC
+wait 1000
+expect les_step 1
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+wait 1000
+expect les_step 2
+turn K1 2
+wait 1000
+expect les_step 3
+expect quant 2
+key 7 down
+wait 130
+key 7 up
+wait 170
+key 9 down
+wait 90
+key 9 up
+wait 110
+key 11 down
+wait 70
+key 11 up
+wait 1000
+expect les_step 4
+turn K2 1
+wait 1000
+expect les_step 5
+turn K3 2
+wait 1000
+expect les_step 6
+turn K4 1
+wait 1000
+expect les_step 7
+expect ui_overlap 0
+shot les_rec7.png
+tap REC
+wait 1000
+expect les_step 8
+tap PLAY
+wait 1000
+expect les_step 9
+press PLAY
+wait 700
+release PLAY
+wait 100
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 14
+tap SEQ
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot les_seq.png
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 2 down
+wait 60
+key 2 up
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+key 6 down
+wait 60
+key 6 up
+wait 60
+wait 1000
+expect les_step 2
+tap SEL
+wait 1000
+expect les_step 3
+expect seq_view 1
+shot les_seqsteps.png
+tap PLAY
+wait 1000
+expect les_step 4
+key 0 down
+wait 900
+turn SELECT 2
+wait 100
+key 0 up
+wait 1000
+expect les_step 5
+key 2 down
+wait 900
+turn K1 2
+wait 100
+key 2 up
+wait 1000
+expect les_step 6
+tap PLAY
+wait 1000
+expect les_step 7
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 15
+tap SEQ
+wait 1000
+expect les_step 1
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 14 down
+wait 60
+key 14 up
+wait 60
+key 21 down
+wait 60
+key 21 up
+wait 60
+wait 1000
+expect les_step 2
+tap PLAY
+wait 1000
+expect les_step 3
+key 7 down
+wait 900
+turn SELECT 3
+wait 100
+key 7 up
+wait 1500
+expect les_step 4
+key 2 down
+wait 60
+key 2 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 16 down
+wait 60
+key 16 up
+wait 60
+wait 1500
+expect les_step 5
+key 2 down
+wait 900
+key 1 down
+wait 60
+key 1 up
+wait 100
+key 2 up
+wait 1500
+expect les_step 6
+key 9 down
+wait 900
+key 3 down
+wait 60
+key 3 up
+wait 100
+key 9 up
+wait 1500
+expect les_step 7
+key 16 down
+wait 900
+key 13 down
+wait 60
+key 13 up
+wait 100
+key 16 up
+wait 1500
+expect les_step 8
+key 2 down
+wait 900
+key 8 down
+wait 60
+key 8 up
+wait 100
+key 2 up
+wait 1500
+expect les_step 9
+key 23 down
+wait 900
+key 10 down
+wait 60
+key 10 up
+wait 100
+key 23 up
+wait 1500
+expect les_step 10
+key 20 down
+wait 60
+key 20 up
+wait 60
+wait 1500
+expect les_step 11
+key 22 down
+wait 60
+key 22 up
+wait 60
+wait 1500
+expect les_step 12
+key 0 down
+wait 900
+turn PRESET 2
+wait 300
+key 0 up
+wait 1500
+expect les_step 13
+expect ui_overlap 0
+shot les_tune13.png
+turn K2 2
+wait 1500
+expect les_step 14
+turn K4 17
+wait 2500
+expect les_step 15
+tap OCT+
+wait 2500
+expect les_step 16
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 7 down
+wait 60
+key 7 up
+wait 60
+wait 1500
+expect les_step 17
+tap OCT-
+wait 1000
+expect seq_pg 0
+expect les_step 18
+press SEQ
+wait 900
+release SEQ
+wait 1500
+expect les_step 19
+expect ui_overlap 0
+tap SEQ
+wait 1000
+expect les_step 20
+tap PLAY
+wait 1500
+expect les_step 21
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 16
+turn PRESET 1
+wait 1000
+expect les_step 1
+turn SELECT 1
+wait 1000
+turn PRESET 1
+wait 1000
+expect les_step 3
+expect ui_overlap 0
+shot les_songs.png
+turn K4 1
+wait 1000
+expect les_step 4
+turn K2 1
+wait 1500
+expect les_step 5
+turn PRESET 1
+wait 1500
+expect les_step 6
+turn K2 -1
+wait 1500
+expect les_step 7
+turn K3 -1
+wait 1500
+expect les_step 8
+turn K3 1
+wait 1500
+expect les_step 9
+tap HOME
+wait 1000
+expect les_step 10
+expect ui_overlap 0
+shot les_songscreen.png
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 2 down
+wait 60
+key 2 up
+wait 60
+key 4 down
+wait 60
+key 4 up
+wait 60
+wait 1000
+expect les_step 11
+turn K1 2
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+expect les=19 0
+wait 200
+expect les 19
+press SAVE
+wait 400
+expect ui_overlap 0
+shot les_save.png
+key 0 down
+wait 60
+key 0 up
+wait 300
+release SAVE
+wait 100
+wait 1000
+expect les_step 1
+expect slots 0
+press EDIT
+wait 100
+key 0 down
+wait 60
+key 0 up
+wait 60
+release EDIT
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 20
+press GLO
+wait 700
+release GLO
+wait 100
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot les_jam.png
+expect tm_sync 1
+expect fa_print 0
+press GLO
+wait 700
+release GLO
+wait 100
+wait 300
+expect live 1
+press FX
+wait 700
+release FX
+wait 100
+wait 1000
+expect les_step 2
+expect tm_sync 0
+key 0 down
+wait 60
+key 0 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 1000
+expect les_step 3
+expect dnote <65
+press FX
+wait 700
+release FX
+wait 100
+wait 1000
+expect les_step 4
+expect tm_sync 1
+press FX
+wait 700
+release FX
+wait 100
+wait 1000
+expect les_step 5
+expect tm_sync 0
+expect dnote 65
+expect v_skip 1
+# (0.3.55: ENV isn't this step's button: it does nothing in the lesson)
+tap ENV
+wait 200
+expect live_k 0
+expect fa_print 0
+turn K1 1
+wait 200
+expect fa_print 0
+turn K2 1
+wait 200
+turn K2 1
+wait 200
+turn K2 1
+wait 200
+expect fa_print 0
+shot les_done.png
+expect live_k 0
+wait 1000
+expect les_step 6
+turn K2 -1
+wait 200
+expect fa_print 0
+turn K3 40
+wait 300
+expect fa_print 0
+wait 1000
+expect les_step 7
+turn K4 1
+wait 200
+turn K4 1
+wait 200
+turn K4 1
+wait 200
+expect fa_print 0
+wait 1000
+expect les_step 8
+expect tm_sync 0
+shot les_jamtuned.png
+turn K2 1
+wait 200
+expect fa_print 0
+tap HOME
+wait 1000
+expect les_step 9
+turn K2 1
+wait 200
+turn K2 1
+wait 200
+turn K2 1
+wait 200
+wait 1000
+expect les_step 10
+turn K3 40
+wait 300
+wait 1000
+expect les_step 11
+turn K4 1
+wait 200
+turn K4 1
+wait 200
+turn K4 1
+wait 200
+wait 1000
+expect les_step 12
+expect fb_print 0
+tap HOME
+wait 1000
+expect les_step 13
+expect fa_print 0
+key 8 down
+wait 60
+key 8 up
+wait 150
+wait 1000
+expect les_step 14
+key 8 down
+wait 60
+key 8 up
+wait 150
+wait 1000
+expect les_step 15
+key 3 down
+wait 60
+key 3 up
+wait 150
+key 3 down
+wait 60
+key 3 up
+wait 150
+wait 1000
+expect les_step 16
+key 13 down
+wait 60
+key 13 up
+wait 150
+key 13 down
+wait 60
+key 13 up
+wait 150
+wait 1000
+expect les_step 17
+tap FX
+wait 1000
+expect les_step 18
+tap ENV
+wait 1000
+expect les_step 19
+tap ARP
+wait 1000
+expect les_step 20
+tap LFO
+wait 1000
+expect les_step 21
+tap LFO
+wait 1000
+expect les_step 22
+turn PRESET 1
+wait 1000
+expect les_step 23
+tap REC
+wait 1000
+expect les_step 24
+expect ui_overlap 0
+shot les_jamrec.png
+key 7 down
+wait 60
+key 7 up
+wait 200
+key 9 down
+wait 60
+key 9 up
+wait 1000
+expect les_step 25
+tap SEL
+wait 1000
+expect les_step 26
+key 11 down
+wait 60
+key 11 up
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 1000
+expect les_step 27
+press REC
+wait 200
+turn SELECT 2
+wait 200
+release REC
+wait 1500
+expect les_step 28
+expect quant 2
+expect loop 3
+key 7 down
+wait 130
+key 7 up
+wait 170
+key 9 down
+wait 90
+key 9 up
+wait 110
+key 11 down
+wait 70
+key 11 up
+wait 1500
+expect les_step 29
+tap REC
+wait 1000
+expect les_step 30
+tap SEQ
+wait 1000
+expect les_step 31
+press SEQ
+wait 200
+turn SELECT 2
+wait 200
+release SEQ
+wait 1000
+expect les_step 32
+expect seq_run 0
+tap PLAY
+wait 1000
+expect les_step 33
+press GLO
+wait 700
+release GLO
+wait 100
+wait 1000
+expect les_fin 1
+expect live 0
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 21
+wait 300
+expect live 1
+expect les_step 0
+expect ui_overlap 0
+shot les_tricks.png
+key 1 down
+wait 60
+key 1 up
+wait 150
+key 1 down
+wait 60
+key 1 up
+wait 150
+wait 1000
+expect les_step 1
+key 3 down
+wait 60
+key 3 up
+wait 150
+key 3 down
+wait 60
+key 3 up
+wait 150
+wait 1000
+expect les_step 2
+key 5 down
+wait 60
+key 5 up
+wait 150
+key 5 down
+wait 60
+key 5 up
+wait 150
+wait 1000
+expect les_step 3
+key 8 down
+wait 60
+key 8 up
+wait 150
+key 8 down
+wait 60
+key 8 up
+wait 150
+wait 1000
+expect les_step 4
+key 10 down
+wait 60
+key 10 up
+wait 150
+key 10 down
+wait 60
+key 10 up
+wait 150
+wait 1000
+expect les_step 5
+key 13 down
+wait 60
+key 13 up
+wait 150
+key 13 down
+wait 60
+key 13 up
+wait 150
+wait 1000
+expect les_step 6
+key 15 down
+wait 60
+key 15 up
+wait 150
+key 15 down
+wait 60
+key 15 up
+wait 150
+wait 1000
+expect les_step 7
+key 17 down
+wait 60
+key 17 up
+wait 150
+key 17 down
+wait 60
+key 17 up
+wait 150
+wait 1000
+expect les_step 8
+key 20 down
+wait 60
+key 20 up
+wait 150
+key 20 down
+wait 60
+key 20 up
+wait 150
+wait 1000
+expect les_step 9
+key 22 down
+wait 60
+key 22 up
+wait 150
+key 22 down
+wait 60
+key 22 up
+wait 150
+wait 1000
+expect les_step 10
+key 25 down
+wait 60
+key 25 up
+wait 150
+wait 1000
+expect les_step 11
+expect live_page 1
+expect ui_overlap 0
+shot les_tricks2.png
+key 1 down
+wait 60
+key 1 up
+wait 150
+key 1 down
+wait 60
+key 1 up
+wait 150
+wait 1000
+expect les_step 12
+key 3 down
+wait 60
+key 3 up
+wait 150
+key 3 down
+wait 60
+key 3 up
+wait 150
+wait 1000
+expect les_step 13
+key 5 down
+wait 60
+key 5 up
+wait 150
+key 5 down
+wait 60
+key 5 up
+wait 150
+wait 1000
+expect les_step 14
+key 8 down
+wait 60
+key 8 up
+wait 150
+key 8 down
+wait 60
+key 8 up
+wait 150
+wait 1000
+expect les_step 15
+key 10 down
+wait 60
+key 10 up
+wait 150
+key 10 down
+wait 60
+key 10 up
+wait 150
+wait 1000
+expect les_step 16
+key 13 down
+wait 60
+key 13 up
+wait 150
+key 13 down
+wait 60
+key 13 up
+wait 150
+wait 1000
+expect les_step 17
+key 15 down
+wait 60
+key 15 up
+wait 150
+key 15 down
+wait 60
+key 15 up
+wait 150
+wait 1000
+expect les_step 18
+key 17 down
+wait 60
+key 17 up
+wait 150
+wait 1000
+expect les_step 19
+key 20 down
+wait 60
+key 20 up
+wait 150
+wait 1000
+expect les_step 20
+key 22 down
+wait 60
+key 22 up
+wait 150
+wait 1000
+expect les_step 21
+key 1 down
+wait 500
+key 1 up
+wait 150
+wait 1000
+expect les_step 22
+expect live_fx 0
+key 25 down
+wait 60
+key 25 up
+wait 150
+wait 1000
+expect les_step 23
+expect live_page 2
+shot les_tricks3.png
+key 10 down
+wait 60
+key 10 up
+wait 150
+wait 1000
+expect les_step 24
+key 1 down
+wait 60
+key 1 up
+wait 150
+wait 1000
+expect les_step 25
+key 13 down
+wait 60
+key 13 up
+wait 150
+wait 1000
+expect les_step 26
+key 25 down
+wait 60
+key 25 up
+wait 150
+wait 1000
+expect les_step 27
+expect live_page 0
+press GLO
+wait 700
+release GLO
+wait 100
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 200
+expect les 22
+wait 300
+expect live 1
+expect les_step 0
+tap FX
+wait 1000
+expect les_step 1
+turn K1 2
+wait 1000
+expect les_step 2
+turn K2 -2
+wait 1000
+expect les_step 3
+turn K3 2
+wait 1000
+expect les_step 4
+turn K4 2
+wait 1000
+expect les_step 5
+turn SELECT 2
+wait 1000
+expect les_step 6
+tap ENV
+wait 1000
+expect les_step 7
+turn K1 3
+wait 1000
+expect les_step 8
+turn K2 2
+wait 1000
+expect les_step 9
+turn K3 2
+wait 1000
+expect les_step 10
+turn K4 2
+wait 1000
+expect les_step 11
+tap ARP
+wait 1000
+expect les_step 12
+press ARP
+wait 700
+release ARP
+wait 100
+wait 1000
+expect les_step 13
+turn K1 2
+wait 1000
+expect les_step 14
+turn K2 2
+wait 1000
+expect les_step 15
+turn K3 2
+wait 1000
+expect les_step 16
+turn K4 2
+wait 1000
+expect les_step 17
+press ARP
+wait 700
+release ARP
+wait 100
+wait 1000
+expect les_step 18
+tap LFO
+wait 1000
+expect les_step 19
+press LFO
+wait 700
+release LFO
+wait 100
+wait 1000
+expect les_step 20
+turn K1 2
+wait 1000
+expect les_step 21
+turn K2 2
+wait 1000
+expect les_step 22
+turn K3 2
+wait 1000
+expect les_step 23
+turn K4 2
+wait 1000
+expect les_step 24
+press LFO
+wait 700
+release LFO
+wait 100
+wait 1000
+expect les_step 25
+expect ui_overlap 0
+shot les_pages.png
+tap LFO
+wait 1000
+expect les_step 26
+press GLO
+wait 700
+release GLO
+wait 100
+wait 1000
+expect les_fin 1
+expect live 0
+tap OCT+
+wait 200
+expect les 23
+expect song_on 1
+shot ln_js0.png
+press GLO
+wait 700
+release GLO
+wait 1000
+expect les_step 1
+expect song_playing 1
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 1000
+expect les_step 2
+tap PLAY
+wait 1000
+expect les_step 3
+tap PLAY
+wait 1000
+expect les_step 4
+wait 12000
+expect les_step 5
+tap REC
+wait 4000
+expect les_step 6
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 1000
+expect les_step 7
+tap REC
+wait 4000
+expect les_step 8
+key 8 down
+wait 60
+key 8 up
+wait 4000
+key 8 down
+wait 60
+key 8 up
+wait 4000
+expect les_step 10
+tap EDIT
+wait 1000
+expect live_k 5
+expect les_step 11
+turn K2 3
+wait 1000
+expect les_step 12
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 1000
+expect les_step 13
+turn K1 1
+wait 1000
+expect les_step 14
+shot ln_js8.png
+key 7 down
+wait 60
+key 7 up
+wait 60
+key 9 down
+wait 60
+key 9 up
+wait 60
+key 11 down
+wait 60
+key 11 up
+wait 60
+key 12 down
+wait 60
+key 12 up
+wait 1000
+expect les_step 15
+tap REC
+wait 300
+key 0 down
+wait 80
+key 0 up
+wait 400
+key 4 down
+wait 80
+key 4 up
+wait 400
+key 9 down
+wait 80
+key 9 up
+wait 400
+wait 1000
+expect les_step 16
+expect jam_cuts >1
+tap REC
+wait 1000
+expect les_step 17
+press REC
+wait 100
+turn PRESET 1
+wait 100
+release REC
+wait 1000
+expect les_step 18
+press REC
+wait 100
+turn PRESET -1
+wait 100
+release REC
+wait 1000
+expect les_step 19
+key 25 down
+wait 60
+key 25 up
+wait 200
+key 25 down
+wait 60
+key 25 up
+wait 200
+key 25 down
+wait 60
+key 25 up
+wait 1000
+expect les_step 20
+key 8 down
+wait 60
+key 8 up
+wait 1000
+expect les_step 21
+key 10 down
+wait 60
+key 10 up
+wait 1000
+expect les_step 22
+key 25 down
+wait 60
+key 25 up
+wait 1000
+expect les_step 23
+turn K1 -1
+wait 1000
+expect les_step 24
+turn K4 2
+wait 1000
+expect les_step 25
+tap EDIT
+wait 1000
+expect les_step 26
+press GLO
+wait 700
+release GLO
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+tap OCT+
+wait 1500
+expect les 24
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 1300
+tap OCT+
+wait 600
+expect les_step 1
+shot pin_code.png
+key 5 down
+wait 80
+key 5 up
+wait 1300
+expect les_step 2
+key 5 down
+wait 80
+key 5 up
+wait 1300
+tap OCT+
+wait 600
+expect les_step 3
+key 25 down
+wait 80
+key 25 up
+wait 1300
+tap OCT+
+wait 600
+expect les_step 4
+key 8 down
+wait 80
+key 8 up
+wait 1300
+expect les_step 5
+expect live_fx 8192
+key 8 down
+wait 80
+key 8 up
+wait 1300
+expect les_step 6
+tap OCT+
+wait 1300
+expect les_step 7
+press HOME
+wait 200
+tap FX
+wait 100
+release HOME
+wait 1300
+tap OCT+
+wait 600
+expect les_step 8
+expect trk_pin 0
+tap HOME
+wait 1300
+expect les_fin 1
+tap OCT+
+wait 200
+expect les 25
+tap GLO
+wait 1000
+expect les_step 1
+expect ui_overlap 0
+shot les_set.png
+turn ALGO 2
+wait 1000
+expect les_step 2
+turn SELECT 1
+wait 1000
+expect les_step 3
+tap HOME
+wait 1000
+expect les_fin 1
+expect ui_overlap 0
+expect les_done 64255
+expect les_done2 64505
+shot les_alldone.png
+tap OCT+
+wait 300
+expect les -1
+expect les_list 1
+expect ui_overlap 0
+shot les_list.png
+tap HOME
+wait 300
+expect les_list 0
+expect les_prac 0
+expect octave 2
+expect seq_on 1
+expect live 0

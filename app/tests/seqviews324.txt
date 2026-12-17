@@ -1,0 +1,51 @@
+# 0.3.24 (the user's picks): the SEQ page's two views, SEL flips them: the PIANO ROLL (steps as bars by pitch, held
+# notes long, ratchet split, the play head, the step picked framed) and STEPS (4 x 4 pads, the step's card); the black
+# keys as E3's tiles with the SEQ symbols
+wait 4800
+tap SEQ
+expect seq_page 1
+expect seq_view 0
+key 0 down
+wait 50
+key 0 up
+wait 50
+key 4 down
+wait 50
+key 4 up
+wait 50
+key 7 down
+wait 50
+key 7 up
+wait 50
+key 11 down
+wait 50
+key 11 up
+wait 50
+expect seq_on 4
+# step 3 (key 4): its note up 4 with SELECT, a ratchet on it
+key 4 down
+wait 400
+turn SELECT 4
+wait 100
+key 4 up
+wait 100
+tapkey 1
+wait 100
+tap PLAY
+wait 600
+expect ui_overlap 0
+shot seqv_roll.png
+tap SEL
+wait 200
+expect seq_view 1
+expect seq_page 1
+expect ui_overlap 0
+shot seqv_steps.png
+key 4 down
+wait 500
+shot seqv_held.png
+key 4 up
+tap PLAY
+tap SEL
+wait 200
+expect seq_view 0

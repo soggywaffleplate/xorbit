@@ -1,0 +1,47 @@
+# 0.3.18 (the user's pick M3): a black key held in JAM shows its name and what it does over it, on every page
+# (TIME, FX, MAKE, LOOP) and on the page key
+wait 4800
+press GLO
+wait 700
+release GLO
+wait 400
+expect live 1
+key 13 down
+wait 400
+shot jp_time.png
+expect ui_overlap 0
+key 13 up
+wait 100
+key 13 down
+wait 60
+key 13 up
+wait 100
+key 25 down
+wait 60
+key 25 up
+wait 100
+key 25 down
+wait 60
+key 25 up
+wait 200
+expect live_page 2
+key 3 down
+wait 400
+shot jp_make.png
+expect ui_overlap 0
+key 3 up
+key 25 down
+wait 400
+shot jp_page.png
+key 25 up
+# 0.3.19 (the user): a tap under 0.2 s shows no popup; KEY NAMES off: none even held
+key 13 down
+wait 100
+shot jp_tap.png
+key 13 up
+expect keynames=0 0
+key 13 down
+wait 400
+shot jp_off.png
+key 13 up
+expect keynames=1 0
