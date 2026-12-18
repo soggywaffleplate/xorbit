@@ -24,6 +24,7 @@ button,select,textarea,input{font:inherit;color:inherit}
 .seg button{background:transparent;border:0;color:var(--lbl);font:24px/40px XS,monospace;padding:0 18px;min-height:44px;cursor:pointer}
 .seg button.on{background:var(--txt);color:#000}
 #conn{margin-left:auto;color:var(--ok)}
+#emuLink{margin-left:auto;color:var(--acct);text-decoration:none;font-size:.85em}#emuLink:hover{text-decoration:underline}#emuLink:not([hidden])+#conn{margin-left:14px}
 #conn.bad{color:var(--bad)}#conn.warn{color:var(--warn)}
 .cols{display:flex;gap:20px;flex-wrap:wrap}
 .left{flex:999 1 560px;display:flex;flex-direction:column;gap:10px}
@@ -70,6 +71,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px sol
   <button type="button" id="asSong" class="on" aria-pressed="true">SONG</button>
   <button type="button" id="asCode" aria-pressed="false">CODE</button>
  </div>
+ <a id="emuLink" href="../emu/" target="_blank" rel="noopener" hidden>OPEN THE EMULATOR</a>
  <span id="conn">LOOKING FOR THE FM1</span>
 </header>
 <div class="cols">
@@ -403,31 +405,56 @@ if (typeof document !== 'undefined') {
         'file is from an XORBIT that saves sounds differently).', 'good');
     } catch (e) { bkSay('Not put back: ' + e.message, 'bad'); }
   };
-  let access = null;
+  // (1.0.1) where it can go: Web MIDI's ports (the FM1 on USB) and, when this page is on the web next to the browser
+  // emulator (soggywaffleplate.github.io/xorbit/), the emulator open in another tab ("XORBIT (emulator)": fm1-base's
+  // emulator part "port", no permission asked, nothing leaves the browser). One access with both, for the send, the
+  // backup and the put back
+  let access = null, midiAcc = null, emuAcc = null, midiErr = '';
+  const onWeb = /^https?:$/.test(location.protocol);
   const say = (t, cls) => { st.textContent = t; st.className = cls || ''; };
-  const none = t => { out.innerHTML = '<option value="">(' + t + ')</option>'; send.disabled = true; };
+  const none = t => { const op = document.createElement('option'); op.value = ''; op.textContent = '(' + t + ')'; out.replaceChildren(op); send.disabled = true; };
+  function merge() {
+    const outputs = new Map(), inputs = new Map();
+    for (const a of [midiAcc, emuAcc]) if (a) {
+      for (const [k, v] of a.outputs) if (v.state !== 'disconnected') outputs.set(k, v);
+      for (const [k, v] of a.inputs) if (v.state !== 'disconnected') inputs.set(k, v);
+    }
+    access = { outputs, inputs };
+  }
   function fill() {
-    const outs = [...access.outputs.values()];
-    let fm1 = 0;
+    merge();
+    const outs = [...access.outputs.values()], was = out.value;
+    const isEmu = o => /\(emulator\)/i.test(o.name), isFm1 = o => /xorbit|fm-?1|m-vave/i.test(o.name) && !isEmu(o);
+    const pick = outs.find(o => o.id === was) || outs.find(isFm1) || outs.find(isEmu) || outs[0];
     out.innerHTML = '';
     for (const o of outs) {
       const op = document.createElement('option');
       op.value = o.id; op.textContent = o.name;
-      if (/xorbit|fm-?1|m-vave/i.test(o.name)) { op.selected = true; fm1++; }
+      if (o === pick) op.selected = true;
       out.appendChild(op);
     }
-    if (!outs.length) none('none');
+    if (!outs.length) none(midiErr || 'none');
     else send.disabled = false;
     bkSave.disabled = bkLoad.disabled = !outs.length;
     for (const i of access.inputs.values()) i.onmidimessage = bkHear;   // (0.3.00: the FM1's backup frames)
-    say(!outs.length ? 'No MIDI outputs: is the FM1 on USB with XORBIT running?' :
+    const fm1 = outs.some(isFm1), emu = outs.some(isEmu);
+    const open = onWeb ? ' Or open the emulator (link above) in another tab and switch it on: it shows up here by itself.' : '';
+    say(!outs.length ? (midiErr ? midiErr + '.' : 'No FM1 found: is it on USB with XORBIT running?') + open :
+        pick && isEmu(pick) ? 'Ready: the browser emulator. Pick a slot and send: it plays there (keep its tab open).' :
         fm1 ? 'Ready: the FM1 is connected. Pick a slot and send.' :
+        emu ? 'The browser emulator is open: pick XORBIT (emulator) under Send to.' :
         'The FM1 is not connected (no XORBIT FM-1 under Send to): plug it in with XORBIT running. ' +
-        'Send goes to the output picked there.', outs.length && fm1 ? '' : outs.length ? 'warn' : 'bad');
+        'Send goes to the output picked there.' + open, outs.length && (fm1 || emu) ? '' : outs.length ? 'warn' : 'bad');
   }
-  if (!navigator.requestMIDIAccess) { none('no Web MIDI'); say('This browser has no Web MIDI: use Chrome or Edge on a computer.', 'bad'); }
-  else navigator.requestMIDIAccess({ sysex: true }).then(a => { access = a; a.onstatechange = fill; fill(); },
-    e => { none('MIDI not allowed'); say('MIDI was not allowed (' + e.message + '): allow it for this page and reload.', 'bad'); });
+  if (onWeb) document.getElementById('emuLink').hidden = false;
+  if (onWeb) import('../emu/parts/port_client.js').then(m => {   // (on the site only: a saved copy of this page has none)
+    emuAcc = m.emuAccess();
+    emuAcc.addEventListener('statechange', fill);
+    fill();
+  }).catch(() => {});
+  if (!navigator.requestMIDIAccess) { midiErr = 'No Web MIDI in this browser (Chrome or Edge on a computer)'; fill(); }
+  else navigator.requestMIDIAccess({ sysex: true }).then(a => { midiAcc = a; a.onstatechange = fill; fill(); },
+    e => { midiErr = 'MIDI was not allowed (' + e.message + '): allow it for this page and reload'; fill(); });
   const codeEl = document.getElementById('code'), modeEl = document.getElementById('mode'), rateEl = document.getElementById('rate');
   async function takeLink() {                       // a link pasted: the box shows its code, mode and rate set
     try {
@@ -634,9 +661,12 @@ const pvLater = () => { clearTimeout(pvTimer); pvTimer = setTimeout(preview, 600
 (function () {
   const c = document.getElementById('conn'), o = document.getElementById('out');
   setInterval(() => {
-    const fm = [...o.options].some(x => /xorbit|fm-?1|m-vave/i.test(x.text)), any = o.options.length && o.options[0].value;
-    const t = fm ? 'FM1 ON USB' : any ? 'NO FM1 FOUND' : 'NO MIDI';
+    const sel = o.selectedOptions[0], emu = !!sel && /\(emulator\)/i.test(sel.text),   // (1.0.1: the browser emulator)
+          fm = !!sel && /xorbit|fm-?1|m-vave/i.test(sel.text), any = o.options.length && o.options[0].value;
+    const t = emu ? 'EMULATOR' : fm ? 'FM1 ON USB' : any ? 'NO FM1 FOUND' : 'NO MIDI';
     if (c.textContent !== t) { c.textContent = t; c.className = fm ? '' : any ? 'warn' : 'bad'; }
+    const sb = document.getElementById('send'), w = emu ? 'SEND TO THE EMULATOR' : 'SEND TO THE FM1';
+    if (sb.textContent !== w) sb.textContent = w;
   }, 500);
 })();
 // MY SOUNDS: the list of a backup (made or opened)

@@ -63,6 +63,11 @@ a:hover { text-decoration: underline; }
 .bar .keys input { appearance: none; -webkit-appearance: none; width: .9rem; height: .9rem; margin: 0; border: 1px solid var(--muted);
        border-radius: 0; background: #000; cursor: pointer; }
 .bar .keys input:checked { background: var(--accent); border-color: var(--accent); }
+/* (1.0.1) the midi part's cell (fm1-base parts/midi.js puts it in the bar): MIDI ports, then its two lists */
+.bar .midi { display: flex; flex-direction: column; gap: .35rem; }
+.bar .midi::after { content: "Play it from a MIDI keyboard; songs from the paste page come in by themselves"; color: var(--muted); font-size: .78rem; line-height: 1.4; text-transform: uppercase; }
+.bar .midi .keys { flex-wrap: wrap; font-size: .78rem; }
+.bar select { font: 600 .8rem var(--mono); color: var(--ink); background: #000; border: 1px solid #465056; border-radius: 0; padding: .15em .3em; max-width: 100%; }
 .state { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .8rem 0 0; color: var(--muted); font-size: .8rem;
          text-transform: uppercase; }
 .state #status { color: var(--ink); }
@@ -94,7 +99,7 @@ kbd { font: 600 .9em var(--mono); color: var(--ink); }
 <header>
   <h1>XORBIT</h1>
   <p>Bytebeat synth firmware for the M-VAVE FM-1, running in your browser</p>
-  <nav><a href="../editor/">Paste a song</a><a href="https://github.com/soggywaffleplate/xorbit">GitHub</a></nav>
+  <nav><a href="../editor/" target="_blank" rel="noopener">Paste a song</a><a href="https://github.com/soggywaffleplate/xorbit">GitHub</a></nav>
 </header>
 <main>
 <h2 class="sr">The FM-1</h2>
