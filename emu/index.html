@@ -9,23 +9,22 @@
 <meta name="description" content="XORBIT for the M-VAVE FM-1, in the browser: the same code the FM-1 runs.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-/* light: --muted, --accent and --teal darkened just enough for 4.5:1 on the cream */
-:root { --ground: #faf4e8; --ink: #48392f; --muted: #6e5c4b; --rule: #e6dccb; --accent: #b84a1e; --teal: #1b776e; --card: #fffaf1;
-        --bad: #a3271b; --focus: #1f6fd1; color-scheme: light; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b; --bad: #ff8a73; --focus: #79adff; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b; --bad: #ff8a73; --focus: #79adff; color-scheme: dark; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* XORBIT's own look (1.0.1, the user): black, plain terminal text, square controls, grey words under them */
+:root { --ground: #000; --ink: #ecf0f2; --muted: #8c969e; --rule: #1e2429; --accent: #1f8bff; --card: #05070a; --bad: #ff6a5a;
+        --focus: #1f8bff; color-scheme: dark;
+        --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-body { background: var(--ground); color: var(--ink); margin: 0; padding-inline: 16px; padding-block: 28px 48px;
-       font: 400 16px/1.55 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+body { background: var(--ground); color: var(--ink); margin: 0; padding-inline: 16px; padding-block: 22px 48px;
+       font: 400 14px/1.5 var(--mono); letter-spacing: .02em; }
 main, body > header { max-width: 1040px; margin: 0 auto; }
-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem; margin: 0 0 1rem; }
-h1 { font: 700 2rem/1.1 "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; }
-header p { margin: 0; color: var(--muted); }
-header nav { margin-left: auto; display: flex; gap: 1rem; }
-a { color: var(--accent); }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.4rem; margin: 0 0 1rem; padding: 0 0 .7rem;
+         border-bottom: 1px solid var(--rule); }
+h1 { font: 700 1.6rem/1.1 var(--mono); letter-spacing: .14em; margin: 0; }
+header p { margin: 0; color: var(--muted); text-transform: uppercase; font-size: .82rem; }
+header nav { margin-left: auto; display: flex; gap: 1.2rem; text-transform: uppercase; font-size: .85rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
 /* at phone width the drawn panel keeps its controls 24 px or more (WCAG 2.5.8): it keeps a minimum width and
    scrolls sideways in its own box, not the page */
 .devicebox { overflow-x: auto; overscroll-behavior-x: contain; }
@@ -33,52 +32,69 @@ a { color: var(--accent); }
 .device svg { pointer-events: none; }
 .hit { position: absolute; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 12px; }
 .hit.knob { cursor: ns-resize; border-radius: 50%; }
-.hit:focus-visible { outline: 3px solid #ffb48a; outline-offset: 2px; box-shadow: 0 0 0 6px #1b1d20; }
+.hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 5px #000; }
 .device svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .device canvas { position: absolute; left: 31.8%; top: 9.6875%; width: 20%; height: 31.25%; background: #000; border-radius: 2px; }
 .ctl { cursor: pointer; }
 .ctl.knob { cursor: ns-resize; }
-.held .btnface, .held .keyface { stroke: #f28a5a; stroke-width: 3; }
-.latched .btnface, .latched .keyface { stroke: #6fc3ff; stroke-width: 3; }
+.held .btnface, .held .keyface { stroke: var(--accent); stroke-width: 3; }
+.latched .btnface, .latched .keyface { stroke: #ecf0f2; stroke-width: 3; }
 .dim .btnface, .dim .keyface { opacity: var(--dimop, 1); }   /* the dim lights at the app's brightness (APP_DIM_LEVELS, plat_dim_ns): the frames' dimOp */
-.start { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10, 11, 13, .55); border-radius: 4.4% / 6.9%; }
-.start button { font: 600 1.25rem "Barlow Semi Condensed", "Barlow", sans-serif; letter-spacing: .04em; padding: .7em 1.6em;
-                border-radius: 999px; border: 0; background: #f28a5a; color: #2a140a; cursor: pointer; }
+.start { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .6); border-radius: 4.4% / 6.9%; }
+.start button { font: 700 1rem var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: .8em 1.8em;
+                border-radius: 0; border: 2px solid var(--accent); background: #000; color: var(--ink); cursor: pointer; }
+.start button:hover { background: #06121f; }
 .start[hidden] { display: none; }
-.turn { display: none; margin: 0 0 .8rem; color: var(--muted); font-size: .92rem; }
+.turn { display: none; margin: 0 0 .8rem; color: var(--muted); font-size: .85rem; text-transform: uppercase; }
 @media (orientation: portrait) and (max-width: 700px) { .turn { display: block; } }
 .start button:disabled { opacity: .6; cursor: progress; }
-.bar { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; margin: .9rem 0 0; color: var(--muted); font-size: .92rem; }
-.bar button, .speak button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--muted); border-radius: 8px; padding: .3em .8em; cursor: pointer; min-height: 2.2em; }
-.bar button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
-.speak button:disabled { opacity: .5; cursor: default; }
+/* the row under the panel: each control a square box, what it does in grey under it */
+.bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1rem 1.2rem; margin: 1rem 0 0;
+       padding: 1rem 0 0; border-top: 1px solid var(--rule); }
+.bar .cell { display: flex; flex-direction: column; gap: .35rem; }
+.bar .why { color: var(--muted); font-size: .78rem; line-height: 1.4; text-transform: uppercase; }
+.bar button, .speak button { font: 600 .85rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
+       background: #000; border: 1px solid #465056; border-radius: 0; padding: .45em .8em; cursor: pointer; min-height: 2.4em;
+       text-align: left; }
+.bar button:hover, .speak button:hover:not(:disabled) { border-color: var(--accent); }
+.bar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.bar .keys { display: flex; gap: .5rem; align-items: center; border: 1px solid #465056; padding: .45em .8em; min-height: 2.4em;
+       box-sizing: border-box; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.bar .keys input { appearance: none; -webkit-appearance: none; width: .9rem; height: .9rem; margin: 0; border: 1px solid var(--muted);
+       border-radius: 0; background: #000; cursor: pointer; }
+.bar .keys input:checked { background: var(--accent); border-color: var(--accent); }
+.state { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .8rem 0 0; color: var(--muted); font-size: .8rem;
+         text-transform: uppercase; }
+.state #status { color: var(--ink); }
+.speak button:disabled { opacity: .45; cursor: default; }
 #alert { color: var(--bad); font-weight: 600; flex-basis: 100%; }
 #alert:empty { display: none; }
-.speak { margin: 1.4rem 0 0; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
-.speak summary { cursor: pointer; }
-.speak summary h2 { display: inline; font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; }
+.keymap { margin: 1.4rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8rem;
+          text-transform: uppercase; }
+.keymap h2, .speak summary h2 { font: 700 .85rem var(--mono); letter-spacing: .12em; color: var(--ink); margin: 0 0 .5rem; }
+.keymap dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.2rem; margin: 0; }
+.keymap dt { color: var(--ink); }
+.keymap dd { margin: 0; }
+.speak { margin: 1.4rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); }
+.speak summary { cursor: pointer; color: var(--muted); text-transform: uppercase; }
+.speak summary h2 { display: inline; }
 .speak[open] summary { margin: 0 0 .6rem; }
-.bar .keys { display: inline-flex; gap: .4rem; align-items: center; }
-.speak fieldset { border: 0; margin: 0 0 .6rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
-.speak legend { font-weight: 600; padding: 0; margin: 0 0 .3rem; }
+.speak fieldset { border: 0; margin: 0 0 .6rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; text-transform: uppercase; font-size: .85rem; }
+.speak legend { font-weight: 700; padding: 0; margin: 0 0 .3rem; color: var(--muted); }
 .speak label { display: inline-flex; gap: .45rem; align-items: center; }
-.speak input { width: 1.1rem; height: 1.1rem; accent-color: var(--teal); }
+.speak input { width: 1rem; height: 1rem; accent-color: var(--accent); }
 .speak .row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .6rem 0 0; }
-#said { font-size: 1.25rem; margin: .2rem 0 0; min-height: 1.6em; overflow-wrap: anywhere; }
-#said:empty::before { content: "Nothing yet."; color: var(--muted); font-size: 1rem; }
-.speak p.note { color: var(--muted); margin: .4rem 0 0; font-size: .92rem; }
-.bar .cpu { font-variant-numeric: tabular-nums; }
-.help h2 { font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
-.help { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; }
-.help h2 { font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
-.help p, .help ul { margin: 0; max-width: 60ch; }
-.help ul { padding-left: 1.1rem; }
-kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0 .3em; color: var(--ink); }
+#said { font-size: 1.1rem; margin: .2rem 0 0; min-height: 1.6em; overflow-wrap: anywhere; }
+#said:empty::before { content: "NOTHING YET."; color: var(--muted); font-size: .85rem; }
+.state .cpu { font-variant-numeric: tabular-nums; }
+kbd { font: 600 .9em var(--mono); color: var(--ink); }
 </style>
 </head>
 <body>
 <header>
   <h1>XORBIT</h1>
+  <p>Bytebeat synth firmware for the M-VAVE FM-1, running in your browser</p>
+  <nav><a href="../editor/">Paste a song</a><a href="https://github.com/soggywaffleplate/xorbit">GitHub</a></nav>
 </header>
 <main>
 <h2 class="sr">The FM-1</h2>
@@ -95,17 +111,34 @@ kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); b
   Page Up and Page Down faster. Space or Enter holds a button or key down while you hold it; Shift and Enter keeps it down
   until you press it again (with a mouse: Shift-click or right-click).</p>
 
-<div class="bar">
+<div class="state">
   <span id="status" role="status">Off. Sound starts when you switch it on.</span>
-  <span id="alert" role="alert"></span>
-  <button id="mute" type="button" aria-pressed="false">Mute</button>
-  <label class="keys"><input type="checkbox" id="shortcuts" checked> Keyboard shortcuts</label>
   <span class="cpu" id="cpu"></span>
-  <button id="session" type="button" aria-describedby="session-why">Copy session</button>
-  <span id="session-why" class="sr">Copy what you played as a script for the simulator, to report a problem</span>
-  <button id="reset" type="button" aria-describedby="reset-why">Factory reset</button>
-  <span id="reset-why" class="sr">Forget what was saved and start again from the factory settings</span>
+  <span id="alert" role="alert"></span>
 </div>
+<div class="bar">
+  <div class="cell"><button id="mute" type="button" aria-pressed="false" aria-describedby="mute-why">Mute</button>
+    <span class="why" id="mute-why">Sound off, it keeps running</span></div>
+  <div class="cell"><label class="keys"><input type="checkbox" id="shortcuts" checked aria-describedby="keys-why"> Keyboard</label>
+    <span class="why" id="keys-why">Play it from the computer's keys (list below)</span></div>
+  <div class="cell"><button id="session" type="button" aria-describedby="session-why">Copy session</button>
+    <span class="why" id="session-why">What you played, as a script: paste it into a bug report</span></div>
+  <div class="cell"><button id="reset" type="button" aria-describedby="reset-why">Factory reset</button>
+    <span class="why" id="reset-why">Forget saved sounds and settings, start fresh</span></div>
+</div>
+
+<section class="keymap" aria-labelledby="keymap-h">
+  <h2 id="keymap-h">Keys</h2>
+  <dl>
+    <dt>Q W E R T Y U I</dt><dd>White keys 1-8</dd>
+    <dt>A S D F G H J K</dt><dd>White keys 9-16</dd>
+    <dt>1 - 0 and -</dt><dd>Black keys 1-11 (on a song: its tricks)</dd>
+    <dt>P / O / Esc</dt><dd>PLAY / REC / HOME</dd>
+    <dt>Z / X</dt><dd>OCT- / OCT+ (both: the lessons)</dd>
+    <dt>Up / Down</dt><dd>SELECT</dd>
+    <dt>Mouse</dt><dd>Drag a knob up / down; shift-click or right-click holds a button</dd>
+  </dl>
+</section>
 
 <details class="speak" id="speak">
   <summary><h2>Screen Reader</h2></summary>
