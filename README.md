@@ -38,7 +38,7 @@ XORBIT puts this on the FM1's keys:
 ## Install
 
 Download `xorbit-VERSION.fwsc` from [Releases](../../releases) and install it with M-Flasher, or install it from
-XORBIT's page on [The Firmware Hub](https://thefirmwarehub.com/).
+XORBIT's page on [The Firmware Hub](https://thefirmwarehub.com/firmware/xorbit/).
 
 ## How to use it
 
