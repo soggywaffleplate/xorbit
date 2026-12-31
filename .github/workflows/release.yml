@@ -1,0 +1,17 @@
+# A version tag (v1.0.1) builds XORBIT on GitHub from this commit with the Firmware Hub's shared workflow
+# (zvenson/fm1-build, the tag the hub trusts: v1), signs the package and makes the tag's release with it.
+# The hub then shows "Built from source on GitHub". Don't add or replace the .fwsc on the release by hand.
+name: release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write          # the release
+      id-token: write          # the signing certificate
+      attestations: write      # the attestation
+    with:
+      build: bash build.sh --release "${GITHUB_REF_NAME#v}"   # (bash: Windows git keeps no executable bit)
+      packages: build/*.fwsc

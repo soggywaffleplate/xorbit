@@ -10,6 +10,7 @@ cpu2_stack = 4096             # (0.2.00: the song engine on the second core: its
 ble = false
 backlight = false             # always full: a dimmed backlight broke most keys on the user's FM1 (0.1.36)
 companion = false
+emu = ["midi", "port"]           # (1.0.1: the browser emulator as a MIDI port: the paste page on the same site sends songs into it; MIDI ports on its page)
 crash_history = true          # (1.1: crashes kept in flash across power-offs, with each stack's room)
 title = "XORBIT"                # the name the hubs show (else usb_manufacturer)
 tagline = "a bytebeat synth for the FM1"

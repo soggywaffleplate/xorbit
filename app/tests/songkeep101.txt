@@ -1,0 +1,26 @@
+# 1.0.1 (the user): in the browser emulator, a song kept from the presets menu (K4) then HOME left the menu on screen:
+# draw_song_page's top line ("LOOP ITS OWN  48000 HZ", 22 characters) ran past its 16-byte buffer every frame and broke
+# draw()'s strips in the browser build. The same steps here; the ASan host build (CC with -fsanitize=address) stops on
+# any overflow on the way
+wait 4800
+expect lesw=1 0
+wait 100
+tap HOME
+wait 400
+turn PRESET 1
+wait 300
+turn SELECT 1
+wait 300
+turn PRESET 1
+wait 2000
+expect song_on 1
+turn K4 1
+wait 500
+tap HOME
+wait 1000
+expect lib_on 0
+expect song_play 1
+expect env_page 5
+shot songkeep101.png
+wait 3000
+expect lib_on 0

@@ -4,7 +4,7 @@
 #include "plat.h"
 
 #define APP_NAME "XORBIT"
-#define XORBIT_VERSION "1.0.0"            /* shown small at the top of the settings (bump it with each build) */
+#define XORBIT_VERSION "1.0.1"            /* shown small at the top of the settings (bump it with each build) */
 #define APP_SPLASH_RGB RGB(63, 182, 220)
 #define APP_SPLASH                        /* the boot screen: black, the intro grows out of it (not the name on paper) */
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms at 44.1 kHz */

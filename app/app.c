@@ -1341,6 +1341,7 @@ static const char *les_kb_want(void);
 static uint32_t les_step_want(void);
 static int les_card_up(void);
 static int e8s_has(const char *a, const char *b);
+static int les_pre(const char *p, const char *w);
 static uint16_t les_kglow(int i);
 static uint32_t les_od_t;                          /* (0.3.62: OCT- down in a lesson, since; 0 none) */
 static uint8_t les_pass;                           /* (0.3.62: OCT-'s own job, let through) */
@@ -12713,8 +12714,10 @@ static void draw_song_page(void)                   /* the SONG page: time, the s
 {
     int g = song_pg(), i;
     song_t *sg;
-    char t[16];
-    int32_t y0 = 17, H = 151, x;                   /* (0.2.00, the user: the top compact, the scope taller; 0.2.02 the
+    char t[40];                                    /* (1.0.1: was 16: "LOOP ITS OWN  48000 HZ" ran 7 bytes past it every
+                                                    * frame; in the browser that broke draw()'s strips: the presets menu
+                                                    * stayed on screen after a song was kept) */
+    int32_t y0 = 17, H = 151, x;                  /* (0.2.00, the user: the top compact, the scope taller; 0.2.02 the
                                                     * title in the bar, its row gone; 0.3.33, the user's pick S9: from
                                                     * the top bar down, its words over its top) */
     uint32_t spp;
@@ -13880,7 +13883,7 @@ static void draw_kb_keys(void)                     /* (0.3.16, the user's pick: 
         for (i = 0; i < 16; i++) {
             int32_t x = i < 8 ? 6 : 124, y = y0 + (i % 8) * ys, on = (ui.keys & (1u << WHITE[i])) != 0;
             e8s_int(t, i + 1);
-            if (want && memcmp(want, KB_WORDS[kb_wl][i], (unsigned)e8s_len(KB_WORDS[kb_wl][i])) == 0) {   /* (0.3.62: the lesson's
+            if (want && les_pre(want, KB_WORDS[kb_wl][i])) {   /* (0.3.62: the lesson's
                                                     * word; 0.3.63: it blinks; 0.3.72, the user: sin( in *sin(t/99): the
                                                     * word that starts what is left to type) */
                 frame(x - 3, y - 2, 116, 15, plat_ms() / 250u & 1u ? LES_GREEN : C_TXT);
@@ -13917,7 +13920,7 @@ static void draw_kb_keys(void)                     /* (0.3.16, the user's pick: 
         if (pg == 2) {
             e8s_int(t, i + 1);
             w = t;
-            if (want && memcmp(want, KB_WORDS[kb_wl][i], (unsigned)e8s_len(KB_WORDS[kb_wl][i])) == 0) {   /* (0.3.63: below too) */
+            if (want && les_pre(want, KB_WORDS[kb_wl][i])) {   /* (0.3.63: below too) */
                 uint16_t bc = plat_ms() / 250u & 1u ? LES_GREEN : C_TXT;
                 frame(x, 208, 15, 32, bc);
                 frame(x + 1, 209, 13, 30, bc);
@@ -13936,7 +13939,7 @@ static void draw_kb_keys(void)                     /* (0.3.16, the user's pick: 
         f = code_font(w);
         otxt(x + (15 - text_w(f, w)) / 2, 225, f, w, tc);
         if (want && pg != 2 && w[0] && w[0] != '\n' && !(pg < 2 && i == 15) &&
-            (want[0] == '#' ? w[0] >= '0' && w[0] <= '9' && !w[1] : memcmp(want, w, (unsigned)e8s_len(w)) == 0)) {
+            (want[0] == '#' ? w[0] >= '0' && w[0] <= '9' && !w[1] : les_pre(want, w))) {
             uint16_t bc = plat_ms() / 250u & 1u ? LES_GREEN : C_TXT;
             frame(x, 208, 15, 32, bc);
             frame(x + 1, 209, 13, 30, bc);
@@ -13962,7 +13965,7 @@ static void draw_kb_keys(void)                     /* (0.3.16, the user's pick: 
         kb_tile(x, 202, 13, 17, on ? C_TXT : own, on);
         f = code_font(k);
         otxt(x + (13 - text_w(f, k)) / 2, 205, f, k, on ? C_BLACK : e_mix(own, C_TXT, 120));
-        if (want && k[0] && memcmp(want, k, (unsigned)e8s_len(k)) == 0) {
+        if (want && k[0] && les_pre(want, k)) {
             frame(x - 1, 201, 15, 19, plat_ms() / 250u & 1u ? LES_GREEN : C_TXT);   /* (0.3.62: the lesson's sign; blinks) */
             ui.redraw = 1;
         }
@@ -17648,6 +17651,13 @@ static int les_kb_pin(void)                        /* (0.3.52, the user: a step 
     return v == LV_HASMUL || v == LV_HASANDT || v == LV_HASORT || v == LV_HASXOR || v == LV_HASMOD || v == LV_HASPAREN ||
            v == LV_HASPILL || v == LV_HASPLUS || v == LV_KBWL || v == LV_HASMINUS || v == LV_HASSHL;
 }
+static int les_pre(const char *p, const char *w)    /* (1.0.1: p starts with w; memcmp read past a short p) */
+{
+    while (*w)
+        if (*p++ != *w++)
+            return 0;
+    return 1;
+}
 static int les_kb_page(int *wl)                    /* (0.3.62, the user: the keyboard taken to the page with the step's
                                                     * keys: a word's on WORDS (its list), the rest on CODE) */
 {
@@ -17666,18 +17676,18 @@ static int les_kb_page(int *wl)                    /* (0.3.62, the user: the key
         return 0;                                  /* (a number: the CODE page's digits) */
     for (l = 0; l < 2; l++)
         for (i = 0; i < 16; i++)
-            if (KB_WORDS[l][i][0] && memcmp(p, KB_WORDS[l][i], (unsigned)e8s_len(KB_WORDS[l][i])) == 0) {
+            if (KB_WORDS[l][i][0] && les_pre(p, KB_WORDS[l][i])) {
                 *wl = l;
                 return 2;
             }
     for (i = 0; i < 11; i++)                       /* (0.3.63: a sign only the SIGNS page has: there) */
-        if (KB_BLK[0][i][0] && memcmp(p, KB_BLK[0][i], (unsigned)e8s_len(KB_BLK[0][i])) == 0)
+        if (KB_BLK[0][i][0] && les_pre(p, KB_BLK[0][i]))
             return 0;
     for (i = 0; i < 16; i++)
-        if (KB_WHT[0][i][0] && memcmp(p, KB_WHT[0][i], (unsigned)e8s_len(KB_WHT[0][i])) == 0)
+        if (KB_WHT[0][i][0] && les_pre(p, KB_WHT[0][i]))
             return 0;
     for (i = 0; i < 11; i++)
-        if (KB_BLK[1][i][0] && memcmp(p, KB_BLK[1][i], (unsigned)e8s_len(KB_BLK[1][i])) == 0)
+        if (KB_BLK[1][i][0] && les_pre(p, KB_BLK[1][i]))
             return 1;
     return 0;
 }
@@ -19191,18 +19201,18 @@ static void les_lights(uint32_t *b, uint32_t *k, uint32_t *db, uint32_t *dk)   /
             int q;
             if (kb_pg == 2) {
                 for (q = 0; q < 16; q++)
-                    if (memcmp(wk, KB_WORDS[kb_wl][q], (unsigned)e8s_len(KB_WORDS[kb_wl][q])) == 0)
+                    if (les_pre(wk, KB_WORDS[kb_wl][q]))
                         want |= 1u << WHITE[q];
             } else {
                 for (q = 0; q < 16; q++) {
                     const char *w = KB_WHT[kb_pg][q];
                     if (w[0] && w[0] != '\n' && !(kb_pg < 2 && q == 15) &&
-                        (wk[0] == '#' ? w[0] >= '0' && w[0] <= '9' && !w[1] : memcmp(wk, w, (unsigned)e8s_len(w)) == 0))
+                        (wk[0] == '#' ? w[0] >= '0' && w[0] <= '9' && !w[1] : les_pre(wk, w)))
                         want |= 1u << WHITE[q];
                 }
                 for (q = 0; q < 11; q++) {
                     const char *w = KB_BLK[kb_pg][q];
-                    if (w[0] && memcmp(wk, w, (unsigned)e8s_len(w)) == 0)
+                    if (w[0] && les_pre(wk, w))
                         want |= 1u << BLACK[q];
                 }
             }
